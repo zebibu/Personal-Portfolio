@@ -56,7 +56,7 @@ export function ScaledFrame({
   return (
     <div
       ref={ref}
-      className={cn('theme-dark relative w-full overflow-hidden', className)}
+      className={cn('relative w-full overflow-hidden', className)}
       style={{ aspectRatio: `${width} / ${height}`, maxWidth: maxScale < 1 ? width * maxScale : undefined }}
     >
       <div
@@ -73,14 +73,14 @@ export function ScaledFrame({
 
 export function BrowserFrame({ url, children, className }: { url: string; children: ReactNode; className?: string }) {
   return (
-    <div className={cn('theme-dark overflow-hidden rounded-xl border border-line-strong bg-[#0b0d10] shadow-[0_30px_80px_-24px_rgba(15,20,30,0.45)]', className)}>
-      <div className="flex h-9 items-center gap-3 border-b border-line bg-[#111317] px-3.5">
+    <div className={cn('overflow-hidden rounded-xl border border-line-strong bg-white shadow-[0_30px_80px_-24px_rgba(15,20,30,0.3)]', className)}>
+      <div className="flex h-9 items-center gap-3 border-b border-line bg-[#f3f4f6] px-3.5">
         <div className="flex gap-1.5" aria-hidden="true">
-          <span className="size-2.5 rounded-full bg-white/15" />
-          <span className="size-2.5 rounded-full bg-white/15" />
-          <span className="size-2.5 rounded-full bg-white/15" />
+          <span className="size-2.5 rounded-full bg-fg/15" />
+          <span className="size-2.5 rounded-full bg-fg/15" />
+          <span className="size-2.5 rounded-full bg-fg/15" />
         </div>
-        <div className="mx-auto flex h-5.5 w-full max-w-[280px] items-center justify-center gap-1.5 rounded-md bg-white/[0.05] px-3 font-mono text-[10.5px] text-subtle">
+        <div className="mx-auto flex h-5.5 w-full max-w-[280px] items-center justify-center gap-1.5 rounded-md bg-white px-3 ring-1 ring-line font-mono text-[10.5px] text-subtle">
           <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
             <rect x="5" y="11" width="14" height="10" rx="2" />
             <path d="M8 11V7a4 4 0 0 1 8 0v4" />
@@ -98,11 +98,11 @@ export function PhoneFrame({ children, className }: { children: ReactNode; class
   return (
     <div
       className={cn(
-        'theme-dark relative rounded-[46px] border border-black/20 bg-[#050506] p-[10px] shadow-[0_40px_80px_-24px_rgba(15,20,30,0.5),inset_0_0_0_1px_rgba(255,255,255,0.06)]',
+        'relative rounded-[46px] border border-black/20 bg-[#050506] p-[10px] shadow-[0_40px_80px_-24px_rgba(15,20,30,0.5),inset_0_0_0_1px_rgba(255,255,255,0.06)]',
         className,
       )}
     >
-      <div className="relative overflow-hidden rounded-[37px] bg-black">
+      <div className="relative overflow-hidden rounded-[37px] bg-white">
         <div className="absolute left-1/2 top-2.5 z-20 h-[26px] w-[92px] -translate-x-1/2 rounded-full bg-black" aria-hidden="true" />
         {children}
       </div>

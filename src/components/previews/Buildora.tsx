@@ -11,7 +11,7 @@ export const buildoraViews: View[] = [
 
 const INK = '#16140f'
 const STONE = '#efe9df'
-const BRONZE = '#b0773c'
+const BRONZE = '#8a5622'
 
 /** Architectural line illustration used as hero/case imagery. */
 function Structure({ variant = 0, className }: { variant?: number; className?: string }) {
@@ -34,7 +34,7 @@ function Structure({ variant = 0, className }: { variant?: number; className?: s
         <g key={i}>
           <rect x={x} y={y} width={w} height={h} fill={i % 2 ? '#2a261e' : '#3a342a'} />
           {Array.from({ length: Math.floor(h / 22) }, (_, r) => (
-            <line key={r} x1={x + 6} x2={x + w - 6} y1={y + 14 + r * 22} y2={y + 14 + r * 22} stroke="#b0773c" strokeOpacity=".35" />
+            <line key={r} x1={x + 6} x2={x + w - 6} y1={y + 14 + r * 22} y2={y + 14 + r * 22} stroke="#8a5622" strokeOpacity=".35" />
           ))}
           <line x1={x + w / 2} x2={x + w / 2} y1={y} y2={y + h} stroke="#efe9df" strokeOpacity=".08" />
         </g>
@@ -79,7 +79,7 @@ export function BuildoraPreview({ view = 'home', onViewChange, interactive }: Pr
       </button>
       <nav className="ml-14 flex gap-8 text-[13px]" aria-label="Buildora navigation">
         {[['Solutions', 'home'], ['Case studies', 'work'], ['Company', 'home'], ['Careers', 'home']].map(([l, v]) => (
-          <button key={l} type="button" tabIndex={t} onClick={() => onViewChange?.(v)} className={cn('transition-opacity hover:opacity-100', (v === view && l !== 'Company' && l !== 'Careers') ? 'opacity-100' : 'opacity-55')}>
+          <button key={l} type="button" tabIndex={t} onClick={() => onViewChange?.(v)} className={cn('transition-opacity hover:opacity-100', (v === view && l !== 'Company' && l !== 'Careers') ? 'opacity-100' : 'opacity-75')}>
             {l}
           </button>
         ))}
@@ -113,7 +113,7 @@ export function BuildoraPreview({ view = 'home', onViewChange, interactive }: Pr
               <Structure variant={0} className="h-[400px] w-full object-cover" />
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl bg-[#efe9df]/90 px-4 py-3 backdrop-blur">
                 <div>
-                  <p className="text-[11px] opacity-55">Featured project</p>
+                  <p className="text-[11px] opacity-75">Featured project</p>
                   <p className="text-[13.5px] font-medium">Smart grid substation retrofit</p>
                 </div>
                 <span className="grid size-9 place-items-center rounded-full" style={{ background: INK, color: STONE }}><Icon name="arrowUpRight" size={15} /></span>
@@ -124,11 +124,11 @@ export function BuildoraPreview({ view = 'home', onViewChange, interactive }: Pr
             {[['140+', 'Projects delivered'], ['12', 'Countries'], ['38%', 'Average energy saving'], ['24/7', 'Operations support']].map(([v, l]) => (
               <div key={l}>
                 <p className="text-[34px] font-medium tracking-[-0.04em]">{v}</p>
-                <p className="mt-1 text-[12.5px] opacity-55">{l}</p>
+                <p className="mt-1 text-[12.5px] opacity-75">{l}</p>
               </div>
             ))}
           </div>
-          <p className="mt-3 font-mono text-[10px] opacity-40">Fictional company · illustrative figures</p>
+          <p className="mt-3 font-mono text-[10px] opacity-70">Fictional company · illustrative figures</p>
         </div>
       )}
 
@@ -161,11 +161,11 @@ export function BuildoraPreview({ view = 'home', onViewChange, interactive }: Pr
                   <div className="overflow-hidden rounded-2xl">
                     <Structure variant={c.v} className="h-[220px] w-full transition-transform duration-700 group-hover:scale-[1.04]" />
                   </div>
-                  <div className="mt-3 flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] opacity-55">
+                  <div className="mt-3 flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] opacity-75">
                     <span>{c.sector}</span>·<span>{c.year}</span>
                   </div>
                   <p className="mt-1.5 text-[16px] font-medium tracking-[-0.02em]">{c.title}</p>
-                  <p className="text-[12.5px] opacity-55">{c.client}</p>
+                  <p className="text-[12.5px] opacity-75">{c.client}</p>
                 </article>
               ))}
           </div>
@@ -177,7 +177,7 @@ export function BuildoraPreview({ view = 'home', onViewChange, interactive }: Pr
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em]" style={{ color: BRONZE }}>Contact</p>
             <h4 className="mt-4 text-[60px] font-medium leading-[0.98] tracking-[-0.05em]">Let’s talk about<br />your next project.</h4>
-            <p className="mt-6 max-w-[380px] text-[14.5px] leading-relaxed opacity-60">Tell us about your goals. A senior engineer will reply within two working days.</p>
+            <p className="mt-6 max-w-[380px] text-[14.5px] leading-relaxed opacity-75">Tell us about your goals. A senior engineer will reply within two working days.</p>
             <div className="mt-10 space-y-4 text-[13px]">
               <p className="flex items-center gap-3"><Icon name="mail" size={16} /> hello@buildora.example</p>
               <p className="flex items-center gap-3"><Icon name="mapPin" size={16} /> Milan · Munich · Rotterdam</p>
@@ -188,7 +188,7 @@ export function BuildoraPreview({ view = 'home', onViewChange, interactive }: Pr
               <div className="flex h-full flex-col items-center justify-center text-center">
                 <span className="grid size-14 place-items-center rounded-full text-[#efe9df]" style={{ background: INK }}><Icon name="check" size={24} /></span>
                 <p className="mt-5 text-[20px] font-medium tracking-tight">Thanks, {form.name.split(' ')[0]}.</p>
-                <p className="mt-2 text-[13px] opacity-60">Demo only — in production this routes to the sales CRM.</p>
+                <p className="mt-2 text-[13px] opacity-75">Demo only — in production this routes to the sales CRM.</p>
                 <button type="button" tabIndex={t} onClick={() => { setSent(false); setForm({ name: '', email: '', message: '' }) }} className="mt-6 text-[13px] underline underline-offset-4">Send another</button>
               </div>
             ) : (

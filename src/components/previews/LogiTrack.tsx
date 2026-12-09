@@ -4,7 +4,7 @@ import { Icon } from '@/components/ui/Icon'
 import { cn } from '@/lib/cn'
 import { AppShell, Kpi, PageTitle, Panel, Status, type PreviewProps, type View } from './kit'
 
-const HUE = '#38c6e8'
+const HUE = '#0a7ea0'
 
 export const logitrackViews: View[] = [
   { id: 'fleet', label: 'Live fleet', icon: 'truck' },
@@ -86,7 +86,7 @@ export function LogiTrackPreview({ view = 'fleet', onViewChange, interactive }: 
               <Kpi label="Deliveries today" value="182" delta={6} />
               <Kpi label="Exceptions" value="3" />
             </div>
-            <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl border border-white/[0.06] bg-[#0a1216]">
+            <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl border border-fg/[0.09] bg-[#eef3f6]">
               <svg viewBox="0 0 620 420" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Live fleet map (simulated)">
                 <defs>
                   <pattern id="lt-grid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -95,14 +95,14 @@ export function LogiTrackPreview({ view = 'fleet', onViewChange, interactive }: 
                 </defs>
                 <rect width="620" height="420" fill="url(#lt-grid)" />
                 {/* stylised terrain: Alps + sea */}
-                <path d="M0 0h620v70c-60 20-110 0-170 18s-120 10-180-4S120 60 60 90 0 110 0 110Z" fill="rgba(255,255,255,0.025)" />
+                <path d="M0 0h620v70c-60 20-110 0-170 18s-120 10-180-4S120 60 60 90 0 110 0 110Z" fill="rgba(15,20,30,0.04)" />
                 <path d="M0 380c60-20 110-5 170-40s80 10 120 40 0 40 0 40H0Z" fill="rgba(56,198,232,0.06)" />
                 <path d="M560 200c20 60 40 120 60 160v60h-80c10-60 0-140 20-220Z" fill="rgba(56,198,232,0.06)" />
                 {/* highways */}
                 {[
                   ['Turin', 'Milan'], ['Milan', 'Bergamo'], ['Bergamo', 'Brescia'], ['Brescia', 'Verona'], ['Verona', 'Venice'], ['Milan', 'Bologna'], ['Verona', 'Bologna'], ['Milan', 'Genoa'], ['Turin', 'Genoa'],
                 ].map(([a, b]) => (
-                  <line key={a + b} x1={cities[a as City][0]} y1={cities[a as City][1]} x2={cities[b as City][0]} y2={cities[b as City][1]} stroke="rgba(255,255,255,0.09)" strokeWidth="2" />
+                  <line key={a + b} x1={cities[a as City][0]} y1={cities[a as City][1]} x2={cities[b as City][0]} y2={cities[b as City][1]} stroke="rgba(15,20,30,0.09)" strokeWidth="2" />
                 ))}
                 {routes.map((rt, i) => {
                   const pts = pathPoints(rt)
@@ -112,7 +112,7 @@ export function LogiTrackPreview({ view = 'fleet', onViewChange, interactive }: 
                       key={rt.id}
                       points={pts.map((p) => p.join(',')).join(' ')}
                       fill="none"
-                      stroke={rt.status === 'Delayed' ? '#f5b84b' : HUE}
+                      stroke={rt.status === 'Delayed' ? '#b45309' : HUE}
                       strokeWidth={active ? 3 : 1.5}
                       strokeOpacity={active ? 0.9 : 0.35}
                       strokeDasharray={active ? undefined : '4 5'}
@@ -121,23 +121,23 @@ export function LogiTrackPreview({ view = 'fleet', onViewChange, interactive }: 
                 })}
                 {Object.entries(cities).map(([n, [x, y]]) => (
                   <g key={n}>
-                    <circle cx={x} cy={y} r="3.5" fill="#0a1216" stroke="rgba(255,255,255,0.6)" strokeWidth="1.5" />
-                    <text x={x + 8} y={y - 7} fill="rgba(255,255,255,0.55)" fontSize="11" fontFamily="Geist Variable, sans-serif">{n}</text>
+                    <circle cx={x} cy={y} r="3.5" fill="#eef3f6" stroke="rgba(15,20,30,0.6)" strokeWidth="1.5" />
+                    <text x={x + 8} y={y - 7} fill="rgba(15,20,30,0.68)" fontSize="11" fontFamily="Geist Variable, sans-serif">{n}</text>
                   </g>
                 ))}
                 {routes.map((rt, i) => {
                   const [x, y] = pointAt(pathPoints(rt), progress[i])
-                  const c = rt.status === 'Delayed' ? '#f5b84b' : HUE
+                  const c = rt.status === 'Delayed' ? '#b45309' : HUE
                   return (
                     <g key={rt.id} transform={`translate(${x} ${y})`} onClick={() => interactive && setSelected(i)} style={{ cursor: interactive ? 'pointer' : 'default' }}>
                       <circle r={i === selected ? 14 : 10} fill={c} opacity="0.18" />
-                      <circle r="6" fill={c} stroke="#0a1216" strokeWidth="2" />
+                      <circle r="6" fill={c} stroke="#eef3f6" strokeWidth="2" />
                     </g>
                   )
                 })}
               </svg>
-              <div className="absolute bottom-3 left-3 flex items-center gap-2 rounded-lg border border-white/10 bg-black/50 px-2.5 py-1.5 text-[11px] text-white/60 backdrop-blur">
-                <span className="size-1.5 rounded-full bg-[#3ecf8e]" /> Simulated GPS feed
+              <div className="absolute bottom-3 left-3 flex items-center gap-2 rounded-lg border border-fg/10 bg-white/85 px-2.5 py-1.5 text-[11px] text-fg/66 backdrop-blur">
+                <span className="size-1.5 rounded-full bg-[#0d8050]" /> Simulated GPS feed
               </div>
             </div>
           </div>
@@ -150,22 +150,22 @@ export function LogiTrackPreview({ view = 'fleet', onViewChange, interactive }: 
                       type="button"
                       tabIndex={t}
                       onClick={() => setSelected(i)}
-                      className={cn('w-full rounded-lg px-3 py-2.5 text-left transition', i === selected ? 'bg-white/[0.07]' : 'hover:bg-white/[0.03]')}
+                      className={cn('w-full rounded-lg px-3 py-2.5 text-left transition', i === selected ? 'bg-fg/[0.07]' : 'hover:bg-fg/[0.03]')}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[11.5px] text-white/80">{rt.id}</span>
+                        <span className="font-mono text-[11.5px] text-fg/82">{rt.id}</span>
                         <Status tone={statusTone[rt.status]}>{rt.status}</Status>
                       </div>
-                      <p className="mt-1 text-[11.5px] text-white/60">{rt.from} → {rt.to}</p>
+                      <p className="mt-1 text-[11.5px] text-fg/66">{rt.from} → {rt.to}</p>
                     </button>
                   </li>
                 ))}
               </ul>
             </Panel>
             <Panel title={r.id} className="flex-1">
-              <p className="text-[12px] text-white/50">{r.load}</p>
-              <div className="mt-3 h-1.5 rounded-full bg-white/[0.06]"><div className="h-full rounded-full" style={{ width: `${progress[selected] * 100}%`, background: HUE }} /></div>
-              <p className="mt-1.5 flex justify-between text-[11px] text-white/58"><span>{Math.round(progress[selected] * 100)}% of route</span><span>ETA {r.eta}</span></p>
+              <p className="text-[12px] text-fg/60">{r.load}</p>
+              <div className="mt-3 h-1.5 rounded-full bg-fg/[0.06]"><div className="h-full rounded-full" style={{ width: `${progress[selected] * 100}%`, background: HUE }} /></div>
+              <p className="mt-1.5 flex justify-between text-[11px] text-fg/64"><span>{Math.round(progress[selected] * 100)}% of route</span><span>ETA {r.eta}</span></p>
               <ol className="mt-4 flex flex-col gap-3 text-[12px]">
                 {[
                   ['Picked & packed', `${r.from} DC · 07:12`, true],
@@ -174,17 +174,17 @@ export function LogiTrackPreview({ view = 'fleet', onViewChange, interactive }: 
                   ['Out for delivery', `${r.to}`, progress[selected] > 0.85],
                 ].map(([l, s, ok]) => (
                   <li key={l as string} className="flex gap-3">
-                    <span className={cn('mt-0.5 grid size-4 shrink-0 place-items-center rounded-full', ok ? 'text-black' : 'border border-white/20')} style={ok ? { background: HUE } : undefined}>
+                    <span className={cn('mt-0.5 grid size-4 shrink-0 place-items-center rounded-full', ok ? 'text-white' : 'border border-fg/20')} style={ok ? { background: HUE } : undefined}>
                       {ok && <Icon name="check" size={10} strokeWidth={3} />}
                     </span>
                     <div>
-                      <p className={ok ? 'text-white/90' : 'text-white/60'}>{l}</p>
-                      <p className="text-[11px] text-white/55">{s}</p>
+                      <p className={ok ? 'text-fg/90' : 'text-fg/66'}>{l}</p>
+                      <p className="text-[11px] text-fg/62">{s}</p>
                     </div>
                   </li>
                 ))}
               </ol>
-              <p className="mt-4 text-[11px] text-white/58">Driver · {r.driver}</p>
+              <p className="mt-4 text-[11px] text-fg/64">Driver · {r.driver}</p>
             </Panel>
           </div>
         </div>
@@ -205,13 +205,13 @@ export function LogiTrackPreview({ view = 'fleet', onViewChange, interactive }: 
             </Panel>
             <Panel title="Zone utilisation">
               <div className="flex justify-center">
-                <Donut size={130} segments={[{ value: 42, color: HUE }, { value: 26, color: '#7090ff' }, { value: 18, color: '#a78bff' }, { value: 14, color: 'rgba(255,255,255,0.12)' }]}>
-                  <div><p className="text-[18px] font-semibold">78%</p><p className="text-[10px] text-white/58">used</p></div>
+                <Donut size={130} segments={[{ value: 42, color: HUE }, { value: 26, color: '#3352e6' }, { value: 18, color: '#6a3fe0' }, { value: 14, color: 'rgba(15,20,30,0.12)' }]}>
+                  <div><p className="text-[18px] font-semibold">78%</p><p className="text-[10px] text-fg/64">used</p></div>
                 </Donut>
               </div>
               <ul className="mt-4 space-y-2 text-[12px]">
-                {[['Ambient', '42%', HUE], ['Chilled', '26%', '#7090ff'], ['Bulk', '18%', '#a78bff'], ['Free', '14%', 'rgba(255,255,255,0.3)']].map(([l, v, c]) => (
-                  <li key={l} className="flex items-center gap-2"><span className="size-2 rounded-full" style={{ background: c }} /><span className="text-white/60">{l}</span><span className="ml-auto tabular-nums">{v}</span></li>
+                {[['Ambient', '42%', HUE], ['Chilled', '26%', '#3352e6'], ['Bulk', '18%', '#6a3fe0'], ['Free', '14%', 'rgba(15,20,30,0.3)']].map(([l, v, c]) => (
+                  <li key={l} className="flex items-center gap-2"><span className="size-2 rounded-full" style={{ background: c }} /><span className="text-fg/66">{l}</span><span className="ml-auto tabular-nums">{v}</span></li>
                 ))}
               </ul>
             </Panel>
@@ -219,9 +219,9 @@ export function LogiTrackPreview({ view = 'fleet', onViewChange, interactive }: 
           <Panel title="Dock schedule">
             <div className="grid grid-cols-6 gap-2">
               {['D1 · Inbound', 'D2 · Inbound', 'D3 · Outbound', 'D4 · Outbound', 'D5 · Outbound', 'D6 · Returns'].map((d, i) => (
-                <div key={d} className="rounded-lg bg-white/[0.025] p-2.5">
-                  <p className="text-[11px] text-white/60">{d}</p>
-                  <p className="mt-1 text-[12px] text-white/85">{['Unloading', 'Free', 'Loading', 'Loading', 'Free', 'Unloading'][i]}</p>
+                <div key={d} className="rounded-lg bg-fg/[0.025] p-2.5">
+                  <p className="text-[11px] text-fg/66">{d}</p>
+                  <p className="mt-1 text-[12px] text-fg/86">{['Unloading', 'Free', 'Loading', 'Loading', 'Free', 'Unloading'][i]}</p>
                   <div className="mt-2 h-[28px]"><BarChart data={[3, 5, 4, 6, 5, 2].map((v) => v + i)} color={HUE} height={28} /></div>
                 </div>
               ))}
@@ -233,9 +233,9 @@ export function LogiTrackPreview({ view = 'fleet', onViewChange, interactive }: 
       {view === 'shipments' && (
         <div className="flex h-full flex-col">
           <PageTitle title="Shipments" sub="Exceptions pinned first" />
-          <div className="overflow-hidden rounded-xl border border-white/[0.06]">
+          <div className="overflow-hidden rounded-xl border border-fg/[0.09]">
             <table className="w-full text-left text-[12.5px]">
-              <thead className="bg-white/[0.025] text-[11px] uppercase tracking-wide text-white/58">
+              <thead className="bg-fg/[0.025] text-[11px] uppercase tracking-wide text-fg/64">
                 <tr>{['Shipment', 'Route', 'Carrier', 'Load', 'ETA', 'Status'].map((h) => <th key={h} className="px-4 py-2.5 font-medium">{h}</th>)}</tr>
               </thead>
               <tbody>
@@ -249,11 +249,11 @@ export function LogiTrackPreview({ view = 'fleet', onViewChange, interactive }: 
                   ['SHP-7701', 'Verona → Padua', 'Own fleet', '14 pallets', '09:45', 'Delivered'],
                   ['SHP-7698', 'Milan → Como', 'Own fleet', '7 pallets', '08:30', 'Delivered'],
                 ].map(([id, route, carrier, load, eta, st]) => (
-                  <tr key={id} className="border-t border-white/[0.05]">
-                    <td className="px-4 py-3 font-mono text-[11.5px] text-white/70">{id}</td>
-                    <td className="px-4 py-3 text-white/90">{route}</td>
-                    <td className="px-4 py-3 text-white/55">{carrier}</td>
-                    <td className="px-4 py-3 text-white/55">{load}</td>
+                  <tr key={id} className="border-t border-fg/[0.08]">
+                    <td className="px-4 py-3 font-mono text-[11.5px] text-fg/74">{id}</td>
+                    <td className="px-4 py-3 text-fg/90">{route}</td>
+                    <td className="px-4 py-3 text-fg/62">{carrier}</td>
+                    <td className="px-4 py-3 text-fg/62">{load}</td>
                     <td className="px-4 py-3 tabular-nums">{eta}</td>
                     <td className="px-4 py-3"><Status tone={statusTone[st as keyof typeof statusTone]}>{st}</Status></td>
                   </tr>

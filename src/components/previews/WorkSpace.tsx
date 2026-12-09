@@ -4,7 +4,7 @@ import { Icon } from '@/components/ui/Icon'
 import { cn } from '@/lib/cn'
 import { AppShell, Avatar, Btn, Kpi, PageTitle, Panel, type PreviewProps, type View } from './kit'
 
-const HUE = '#ff8a65'
+const HUE = '#c2410c'
 
 export const workspaceViews: View[] = [
   { id: 'board', label: 'Board', icon: 'layout' },
@@ -14,14 +14,14 @@ export const workspaceViews: View[] = [
 
 type Task = { id: number; title: string; col: string; who: string; due: string; prio: 'High' | 'Medium' | 'Low'; label: string; files?: number; comments?: number; sub?: [number, number] }
 
-const people: Record<string, string> = { 'Amira Hassan': '#ffb59c', 'Davide Russo': '#93abff', 'Lena Weber': '#7fe3b5', 'Tomás Silva': '#f7c56b' }
+const people: Record<string, string> = { 'Amira Hassan': '#c2410c', 'Davide Russo': '#2c49d8', 'Lena Weber': '#0a6e45', 'Tomás Silva': '#8a5208' }
 const cols = [
   { id: 'todo', label: 'To do' },
   { id: 'doing', label: 'In progress' },
   { id: 'review', label: 'In review' },
   { id: 'done', label: 'Done' },
 ]
-const prioTone = { High: 'text-[#f58b8b] bg-[#f16d6d]/12', Medium: 'text-[#f7c56b] bg-[#f5b84b]/12', Low: 'text-white/55 bg-white/[0.06]' }
+const prioTone = { High: 'text-[#a82727] bg-[#c62f2f]/12', Medium: 'text-[#8a5208] bg-[#b45309]/12', Low: 'text-fg/62 bg-fg/[0.06]' }
 
 const initialTasks: Task[] = [
   { id: 1, title: 'Define onboarding flow for new clients', col: 'todo', who: 'Amira Hassan', due: 'Dec 14', prio: 'High', label: 'UX', comments: 3 },
@@ -34,14 +34,14 @@ const initialTasks: Task[] = [
 ]
 
 const deadlines: Record<number, { t: string; c: string }[]> = {
-  6: [{ t: 'Sprint review', c: '#93abff' }],
+  6: [{ t: 'Sprint review', c: '#2c49d8' }],
   11: [{ t: 'Rate limiting', c: HUE }],
-  12: [{ t: 'Invoice export', c: '#f16d6d' }],
-  13: [{ t: 'Empty states', c: '#7fe3b5' }],
-  14: [{ t: 'Onboarding flow', c: '#f16d6d' }, { t: 'Client call', c: '#93abff' }],
-  16: [{ t: 'Staging env', c: '#f7c56b' }],
+  12: [{ t: 'Invoice export', c: '#c62f2f' }],
+  13: [{ t: 'Empty states', c: '#0a6e45' }],
+  14: [{ t: 'Onboarding flow', c: '#c62f2f' }, { t: 'Client call', c: '#2c49d8' }],
+  16: [{ t: 'Staging env', c: '#8a5208' }],
   19: [{ t: 'Release 2.4', c: HUE }],
-  23: [{ t: 'Holiday freeze', c: '#6c727d' }],
+  23: [{ t: 'Holiday freeze', c: '#5b6271' }],
 }
 
 export function WorkSpacePreview({ view = 'board', onViewChange, interactive }: PreviewProps) {
@@ -67,20 +67,20 @@ export function WorkSpacePreview({ view = 'board', onViewChange, interactive }: 
             sub={`Sprint 15 · ${done}/${tasks.length} tasks complete · ends Dec 19`}
             actions={
               <div className="flex -space-x-1.5">
-                {Object.entries(people).map(([n, c]) => <span key={n} className="rounded-full ring-2 ring-[#0b0d10]"><Avatar name={n} color={c} /></span>)}
+                {Object.entries(people).map(([n, c]) => <span key={n} className="rounded-full ring-2 ring-[#ffffff]"><Avatar name={n} color={c} /></span>)}
               </div>
             }
           />
           <div className="grid min-h-0 flex-1 grid-cols-4 gap-3">
             {cols.map((c) => (
-              <div key={c.id} className="flex min-h-0 flex-col rounded-xl border border-white/[0.05] bg-white/[0.015] p-2.5">
+              <div key={c.id} className="flex min-h-0 flex-col rounded-xl border border-fg/[0.08] bg-fg/[0.015] p-2.5">
                 <div className="mb-2.5 flex items-center gap-2 px-1">
-                  <span className="text-[12px] font-medium text-white/80">{c.label}</span>
-                  <span className="rounded bg-white/[0.06] px-1.5 font-mono text-[10.5px] text-white/60">{tasks.filter((x) => x.col === c.id).length}</span>
+                  <span className="text-[12px] font-medium text-fg/82">{c.label}</span>
+                  <span className="rounded bg-fg/[0.06] px-1.5 font-mono text-[10.5px] text-fg/66">{tasks.filter((x) => x.col === c.id).length}</span>
                 </div>
                 {c.id === 'todo' && (
                   <form onSubmit={addTask} className="mb-2">
-                    <label className="flex items-center gap-2 rounded-lg border border-dashed border-white/10 px-2.5 py-2 text-white/58 focus-within:border-[color:var(--hue)]">
+                    <label className="flex items-center gap-2 rounded-lg border border-dashed border-fg/10 px-2.5 py-2 text-fg/64 focus-within:border-[color:var(--hue)]">
                       <Icon name="plus" size={13} />
                       <span className="sr-only">New task title</span>
                       <input
@@ -88,7 +88,7 @@ export function WorkSpacePreview({ view = 'board', onViewChange, interactive }: 
                         onChange={(e) => setDraft(e.target.value)}
                         tabIndex={t}
                         placeholder="Add a task and press Enter"
-                        className="w-full bg-transparent text-[12px] text-white placeholder:text-white/55 focus:outline-none"
+                        className="w-full bg-transparent text-[12px] text-fg placeholder:text-fg/62 focus:outline-none"
                       />
                     </label>
                   </form>
@@ -97,9 +97,9 @@ export function WorkSpacePreview({ view = 'board', onViewChange, interactive }: 
                   {tasks
                     .filter((x) => x.col === c.id)
                     .map((x) => (
-                      <article key={x.id} className="rounded-lg border border-white/[0.07] bg-[#13161b] p-3">
+                      <article key={x.id} className="rounded-lg border border-fg/[0.1] bg-[#ffffff] p-3">
                         <div className="flex items-center gap-1.5">
-                          <span className="rounded bg-white/[0.06] px-1.5 py-0.5 text-[10px] text-white/55">{x.label}</span>
+                          <span className="rounded bg-fg/[0.06] px-1.5 py-0.5 text-[10px] text-fg/62">{x.label}</span>
                           <span className={cn('rounded px-1.5 py-0.5 text-[10px] font-medium', prioTone[x.prio])}>{x.prio}</span>
                         </div>
                         <div className="mt-2 flex items-start gap-2">
@@ -108,18 +108,18 @@ export function WorkSpacePreview({ view = 'board', onViewChange, interactive }: 
                             tabIndex={t}
                             onClick={() => toggleDone(x.id)}
                             aria-label={x.col === 'done' ? `Mark ${x.title} as not done` : `Mark ${x.title} as done`}
-                            className={cn('mt-0.5 grid size-4 shrink-0 place-items-center rounded-full border transition', x.col === 'done' ? 'border-transparent bg-[#3ecf8e] text-black' : 'border-white/25 hover:border-white/60')}
+                            className={cn('mt-0.5 grid size-4 shrink-0 place-items-center rounded-full border transition', x.col === 'done' ? 'border-transparent bg-[#0d8050] text-white' : 'border-fg/25 hover:border-fg/60')}
                           >
                             {x.col === 'done' && <Icon name="check" size={10} strokeWidth={3} />}
                           </button>
-                          <p className={cn('text-[12.5px] leading-snug', x.col === 'done' ? 'text-white/60 line-through' : 'text-white/90')}>{x.title}</p>
+                          <p className={cn('text-[12.5px] leading-snug', x.col === 'done' ? 'text-fg/66 line-through' : 'text-fg/90')}>{x.title}</p>
                         </div>
                         {x.sub && (
-                          <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-white/[0.06]">
+                          <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-fg/[0.06]">
                             <div className="h-full rounded-full" style={{ width: `${(x.sub[0] / x.sub[1]) * 100}%`, background: HUE }} />
                           </div>
                         )}
-                        <div className="mt-3 flex items-center gap-2.5 text-white/55">
+                        <div className="mt-3 flex items-center gap-2.5 text-fg/62">
                           <Avatar name={x.who} color={people[x.who]} />
                           <span className="flex items-center gap-1 text-[10.5px]"><Icon name="clock" size={11} />{x.due}</span>
                           {x.comments && <span className="flex items-center gap-1 text-[10.5px]"><Icon name="mail" size={11} />{x.comments}</span>}
@@ -137,7 +137,7 @@ export function WorkSpacePreview({ view = 'board', onViewChange, interactive }: 
       {view === 'calendar' && (
         <div className="flex h-full flex-col">
           <PageTitle title="December 2026" sub="Deadlines across all projects" actions={<Btn hue={HUE} interactive={interactive}><Icon name="plus" size={13} /> Event</Btn>} />
-          <div className="grid grid-cols-7 border-b border-white/[0.06] pb-2 text-[11px] uppercase tracking-wide text-white/55">
+          <div className="grid grid-cols-7 border-b border-fg/[0.09] pb-2 text-[11px] uppercase tracking-wide text-fg/62">
             {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <span key={d} className="px-2">{d}</span>)}
           </div>
           <div className="grid flex-1 grid-cols-7 grid-rows-5">
@@ -146,15 +146,15 @@ export function WorkSpacePreview({ view = 'board', onViewChange, interactive }: 
               const d = i >= 1 && i <= 31 ? i : null
               const today = d === 9
               return (
-                <div key={i} className={cn('border-b border-r border-white/[0.04] p-1.5', i % 7 === 0 && 'border-l')}>
+                <div key={i} className={cn('border-b border-r border-fg/[0.07] p-1.5', i % 7 === 0 && 'border-l')}>
                   {d && (
                     <>
-                      <span className={cn('inline-grid size-6 place-items-center rounded-full text-[11.5px]', today ? 'font-semibold text-black' : 'text-white/55')} style={today ? { background: HUE } : undefined}>
+                      <span className={cn('inline-grid size-6 place-items-center rounded-full text-[11.5px]', today ? 'font-semibold text-white' : 'text-fg/62')} style={today ? { background: HUE } : undefined}>
                         {d}
                       </span>
                       <div className="mt-1 flex flex-col gap-1">
                         {deadlines[d]?.map((e) => (
-                          <span key={e.t} className="truncate rounded px-1.5 py-0.5 text-[10.5px]" style={{ background: `${e.c}22`, color: e.c }}>{e.t}</span>
+                          <span key={e.t} className="truncate rounded px-1.5 py-0.5 text-[10.5px]" style={{ background: `${e.c}22`, color: `color-mix(in oklab, ${e.c} 72%, black)` }}>{e.t}</span>
                         ))}
                       </div>
                     </>
@@ -179,18 +179,18 @@ export function WorkSpacePreview({ view = 'board', onViewChange, interactive }: 
             <Panel title="Active projects" className="col-span-2">
               <ul className="flex flex-col">
                 {[
-                  ['Client Portal v2', 68, 'Dec 19', '#ff8a65'],
-                  ['Mobile app redesign', 42, 'Jan 30', '#93abff'],
-                  ['Data warehouse migration', 85, 'Dec 22', '#7fe3b5'],
-                  ['Marketing site refresh', 23, 'Feb 14', '#f7c56b'],
+                  ['Client Portal v2', 68, 'Dec 19', '#c2410c'],
+                  ['Mobile app redesign', 42, 'Jan 30', '#2c49d8'],
+                  ['Data warehouse migration', 85, 'Dec 22', '#0a6e45'],
+                  ['Marketing site refresh', 23, 'Feb 14', '#8a5208'],
                 ].map(([n, p, d, c]) => (
-                  <li key={n as string} className="flex items-center gap-4 border-t border-white/[0.05] py-3.5 first:border-0">
+                  <li key={n as string} className="flex items-center gap-4 border-t border-fg/[0.08] py-3.5 first:border-0">
                     <div className="relative">
                       <Ring value={(p as number) / 100} color={c as string} size={40} thickness={5} />
                     </div>
                     <div className="flex-1">
-                      <p className="text-[13px] text-white/90">{n}</p>
-                      <p className="text-[11px] text-white/58">Due {d}</p>
+                      <p className="text-[13px] text-fg/90">{n}</p>
+                      <p className="text-[11px] text-fg/64">Due {d}</p>
                     </div>
                     <span className="text-[13px] font-medium tabular-nums">{p}%</span>
                   </li>
@@ -202,13 +202,13 @@ export function WorkSpacePreview({ view = 'board', onViewChange, interactive }: 
                 <div key={n} className="mb-3.5 flex items-center gap-2.5">
                   <Avatar name={n} color={c} />
                   <div className="flex-1">
-                    <div className="flex justify-between text-[12px]"><span className="text-white/80">{n}</span><span className="tabular-nums text-white/50">{[32, 38, 27, 41][i]}h</span></div>
-                    <div className="mt-1.5 h-1.5 rounded-full bg-white/[0.06]"><div className="h-full rounded-full" style={{ width: `${([32, 38, 27, 41][i] / 45) * 100}%`, background: [32, 38, 27, 41][i] > 40 ? '#f16d6d' : HUE }} /></div>
+                    <div className="flex justify-between text-[12px]"><span className="text-fg/82">{n}</span><span className="tabular-nums text-fg/60">{[32, 38, 27, 41][i]}h</span></div>
+                    <div className="mt-1.5 h-1.5 rounded-full bg-fg/[0.06]"><div className="h-full rounded-full" style={{ width: `${([32, 38, 27, 41][i] / 45) * 100}%`, background: [32, 38, 27, 41][i] > 40 ? '#c62f2f' : HUE }} /></div>
                   </div>
                 </div>
               ))}
               <div className="mt-4 h-[80px]"><BarChart data={[9, 14, 12, 16, 13, 4, 2]} color={HUE} height={80} highlight={3} /></div>
-              <p className="mt-1 font-mono text-[10px] text-white/55">Tasks completed · Mon–Sun</p>
+              <p className="mt-1 font-mono text-[10px] text-fg/62">Tasks completed · Mon–Sun</p>
             </Panel>
           </div>
         </div>

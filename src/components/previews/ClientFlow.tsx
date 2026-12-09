@@ -4,7 +4,7 @@ import { Icon } from '@/components/ui/Icon'
 import { cn } from '@/lib/cn'
 import { AppShell, Avatar, Btn, Kpi, PageTitle, Panel, Status, eur, type PreviewProps, type View } from './kit'
 
-const HUE = '#a78bff'
+const HUE = '#6a3fe0'
 
 export const clientflowViews: View[] = [
   { id: 'pipeline', label: 'Pipeline', icon: 'layout' },
@@ -13,11 +13,11 @@ export const clientflowViews: View[] = [
 ]
 
 const stages = [
-  { id: 'lead', label: 'New lead', color: '#8b93a1' },
-  { id: 'qualified', label: 'Qualified', color: '#7090ff' },
-  { id: 'proposal', label: 'Proposal', color: '#a78bff' },
-  { id: 'negotiation', label: 'Negotiation', color: '#f5b84b' },
-  { id: 'won', label: 'Won', color: '#3ecf8e' },
+  { id: 'lead', label: 'New lead', color: '#5b6271' },
+  { id: 'qualified', label: 'Qualified', color: '#3352e6' },
+  { id: 'proposal', label: 'Proposal', color: '#6a3fe0' },
+  { id: 'negotiation', label: 'Negotiation', color: '#b45309' },
+  { id: 'won', label: 'Won', color: '#0d8050' },
 ]
 
 type Deal = { id: string; company: string; value: number; owner: string; stage: string; days: number; tag?: string }
@@ -34,7 +34,7 @@ const initialDeals: Deal[] = [
   { id: 'd9', company: 'Lumezzane Steel', value: 64000, owner: 'Sara Conti', stage: 'won', days: 2 },
 ]
 
-const ownerColor: Record<string, string> = { 'Sara Conti': '#c4b5ff', 'Luca Moretti': '#93abff', 'Marco Ferri': '#7fe3b5' }
+const ownerColor: Record<string, string> = { 'Sara Conti': '#6236d8', 'Luca Moretti': '#2c49d8', 'Marco Ferri': '#0a6e45' }
 
 const timeline = [
   { icon: 'phone' as const, title: 'Call with Giulia Rossi (Head of Ops)', body: 'Discussed rollout for 3 warehouses. Wants pricing for 40 seats.', time: 'Today · 10:24', who: 'Sara Conti' },
@@ -98,16 +98,16 @@ export function ClientFlowPreview({ view = 'pipeline', onViewChange, interactive
                   onDragLeave={() => setOver((o) => (o === s.id ? null : o))}
                   onDrop={(e) => onDrop(e, s.id)}
                   className={cn(
-                    'flex min-h-0 flex-col rounded-xl border bg-white/[0.015] p-2.5 transition-colors',
-                    over === s.id ? 'border-[color:var(--hue)]/60 bg-white/[0.04]' : 'border-white/[0.05]',
+                    'flex min-h-0 flex-col rounded-xl border bg-fg/[0.015] p-2.5 transition-colors',
+                    over === s.id ? 'border-[color:var(--hue)]/60 bg-fg/[0.04]' : 'border-fg/[0.08]',
                   )}
                 >
                   <div className="mb-2.5 flex items-center gap-2 px-1">
                     <span className="size-2 rounded-full" style={{ background: s.color }} />
-                    <span className="text-[12px] font-medium text-white/80">{s.label}</span>
-                    <span className="ml-auto rounded bg-white/[0.06] px-1.5 font-mono text-[10.5px] text-white/60">{col.length}</span>
+                    <span className="text-[12px] font-medium text-fg/82">{s.label}</span>
+                    <span className="ml-auto rounded bg-fg/[0.06] px-1.5 font-mono text-[10.5px] text-fg/66">{col.length}</span>
                   </div>
-                  <p className="mb-2 px-1 font-mono text-[10.5px] text-white/55">{eur(col.reduce((t, d) => t + d.value, 0))}</p>
+                  <p className="mb-2 px-1 font-mono text-[10.5px] text-fg/62">{eur(col.reduce((t, d) => t + d.value, 0))}</p>
                   <div className="flex flex-col gap-2">
                     {col.map((d) => (
                       <article
@@ -119,20 +119,20 @@ export function ClientFlowPreview({ view = 'pipeline', onViewChange, interactive
                         }}
                         onDragEnd={() => setDragId(null)}
                         className={cn(
-                          'group rounded-lg border border-white/[0.07] bg-[#13161b] p-3 shadow-sm transition',
-                          interactive && 'cursor-grab active:cursor-grabbing hover:border-white/15',
+                          'group rounded-lg border border-fg/[0.1] bg-[#ffffff] p-3 shadow-sm transition',
+                          interactive && 'cursor-grab active:cursor-grabbing hover:border-fg/15',
                           dragId === d.id && 'opacity-40',
                         )}
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <p className="text-[12.5px] font-medium leading-snug text-white">{d.company}</p>
+                          <p className="text-[12.5px] font-medium leading-snug text-fg">{d.company}</p>
                           {s.id !== 'won' && (
                             <button
                               type="button"
                               tabIndex={interactive ? 0 : -1}
                               onClick={() => advance(d)}
                               aria-label={`Move ${d.company} to next stage`}
-                              className="grid size-5 shrink-0 place-items-center rounded text-white/50 opacity-0 transition group-hover:opacity-100 hover:bg-white/10 hover:text-white focus-visible:opacity-100"
+                              className="grid size-5 shrink-0 place-items-center rounded text-fg/60 opacity-0 transition group-hover:opacity-100 hover:bg-fg/[0.06] hover:text-fg focus-visible:opacity-100"
                             >
                               <Icon name="arrowRight" size={12} />
                             </button>
@@ -141,8 +141,8 @@ export function ClientFlowPreview({ view = 'pipeline', onViewChange, interactive
                         <p className="mt-1 text-[13px] font-semibold tabular-nums" style={{ color: s.color }}>{eur(d.value)}</p>
                         <div className="mt-2.5 flex items-center gap-2">
                           <Avatar name={d.owner} color={ownerColor[d.owner]} />
-                          {d.tag && <span className="rounded bg-white/[0.06] px-1.5 py-0.5 text-[10px] text-white/55">{d.tag}</span>}
-                          <span className="ml-auto font-mono text-[10px] text-white/50">{d.days}d</span>
+                          {d.tag && <span className="rounded bg-fg/[0.06] px-1.5 py-0.5 text-[10px] text-fg/62">{d.tag}</span>}
+                          <span className="ml-auto font-mono text-[10px] text-fg/60">{d.days}d</span>
                         </div>
                       </article>
                     ))}
@@ -158,10 +158,10 @@ export function ClientFlowPreview({ view = 'pipeline', onViewChange, interactive
         <div className="grid h-full grid-cols-[300px_1fr] gap-4">
           <Panel className="flex flex-col">
             <div className="flex items-center gap-3">
-              <span className="grid size-12 place-items-center rounded-xl text-[16px] font-bold text-black" style={{ background: HUE }}>VE</span>
+              <span className="grid size-12 place-items-center rounded-xl text-[16px] font-bold text-white" style={{ background: HUE }}>VE</span>
               <div>
                 <p className="text-[15px] font-semibold">Valcamonica Energy</p>
-                <p className="text-[11.5px] text-white/60">Renewable energy · 220 employees</p>
+                <p className="text-[11.5px] text-fg/66">Renewable energy · 220 employees</p>
               </div>
             </div>
             <div className="mt-4 flex gap-2">
@@ -178,22 +178,22 @@ export function ClientFlowPreview({ view = 'pipeline', onViewChange, interactive
                 ['Source', 'Referral'],
               ].map(([k, v]) => (
                 <div key={k}>
-                  <dt className="text-white/58">{k}</dt>
-                  <dd className="mt-0.5 text-white/90">{v}</dd>
+                  <dt className="text-fg/64">{k}</dt>
+                  <dd className="mt-0.5 text-fg/90">{v}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mb-2 mt-6 text-[11px] uppercase tracking-wide text-white/55">Contacts</p>
+            <p className="mb-2 mt-6 text-[11px] uppercase tracking-wide text-fg/62">Contacts</p>
             {[
               ['Giulia Rossi', 'Head of Operations'],
               ['Paolo Bianchi', 'IT Manager'],
               ['Elena Galli', 'CFO'],
             ].map(([n, r]) => (
-              <div key={n} className="flex items-center gap-2.5 border-t border-white/[0.05] py-2.5">
-                <Avatar name={n} color="#c4b5ff" />
+              <div key={n} className="flex items-center gap-2.5 border-t border-fg/[0.08] py-2.5">
+                <Avatar name={n} color="#6236d8" />
                 <div>
-                  <p className="text-[12px] text-white/90">{n}</p>
-                  <p className="text-[11px] text-white/58">{r}</p>
+                  <p className="text-[12px] text-fg/90">{n}</p>
+                  <p className="text-[11px] text-fg/64">{r}</p>
                 </div>
               </div>
             ))}
@@ -205,18 +205,18 @@ export function ClientFlowPreview({ view = 'pipeline', onViewChange, interactive
               <Kpi label="Days in stage" value="4" />
             </div>
             <Panel title="Activity timeline" className="min-h-0 flex-1">
-              <ol className="relative ml-2 border-l border-white/[0.08]">
+              <ol className="relative ml-2 border-l border-fg/[0.11]">
                 {timeline.map((t) => (
                   <li key={t.title} className="relative mb-5 pl-6 last:mb-0">
-                    <span className="absolute -left-[13px] top-0 grid size-6 place-items-center rounded-full border border-white/10 bg-[#13161b]" style={{ color: HUE }}>
+                    <span className="absolute -left-[13px] top-0 grid size-6 place-items-center rounded-full border border-fg/10 bg-[#ffffff]" style={{ color: HUE }}>
                       <Icon name={t.icon} size={12} />
                     </span>
                     <div className="flex items-baseline justify-between gap-4">
-                      <p className="text-[12.5px] font-medium text-white/90">{t.title}</p>
-                      <span className="shrink-0 font-mono text-[10.5px] text-white/55">{t.time}</span>
+                      <p className="text-[12.5px] font-medium text-fg/90">{t.title}</p>
+                      <span className="shrink-0 font-mono text-[10.5px] text-fg/62">{t.time}</span>
                     </div>
-                    <p className="mt-1 text-[12px] text-white/50">{t.body}</p>
-                    <p className="mt-1 text-[11px] text-white/50">{t.who}</p>
+                    <p className="mt-1 text-[12px] text-fg/60">{t.body}</p>
+                    <p className="mt-1 text-[11px] text-fg/60">{t.who}</p>
                   </li>
                 ))}
               </ol>
@@ -248,20 +248,20 @@ export function ClientFlowPreview({ view = 'pipeline', onViewChange, interactive
                   <li key={n as string}>
                     <div className="flex items-center gap-2">
                       <Avatar name={n as string} color={ownerColor[n as string]} />
-                      <span className="text-[12.5px] text-white/85">{n}</span>
+                      <span className="text-[12.5px] text-fg/86">{n}</span>
                       <span className="ml-auto text-[12px] tabular-nums">€{v}K</span>
                     </div>
-                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-fg/[0.06]">
                       <div className="h-full rounded-full" style={{ width: `${((v as number) / 142) * 100}%`, background: HUE }} />
                     </div>
-                    <p className="mt-1 text-[10.5px] text-white/55">{a} activities this week</p>
+                    <p className="mt-1 text-[10.5px] text-fg/62">{a} activities this week</p>
                   </li>
                 ))}
               </ul>
               <div className="mt-5 h-[80px]">
                 <BarChart data={[24, 31, 28, 35, 40, 22, 12]} color={HUE} height={80} highlight={4} />
               </div>
-              <p className="mt-1 font-mono text-[10px] text-white/55">Activities · Mon–Sun</p>
+              <p className="mt-1 font-mono text-[10px] text-fg/62">Activities · Mon–Sun</p>
             </Panel>
           </div>
         </div>

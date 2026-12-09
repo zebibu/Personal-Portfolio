@@ -4,7 +4,7 @@ import { Icon } from '@/components/ui/Icon'
 import { cn } from '@/lib/cn'
 import { AppShell, Kpi, PageTitle, Panel, Status, type PreviewProps, type View } from './kit'
 
-const HUE = '#f5b84b'
+const HUE = '#b45309'
 
 export const factoryViews: View[] = [
   { id: 'floor', label: 'Shop floor', icon: 'factory' },
@@ -27,16 +27,16 @@ const initialMachines: Machine[] = [
 ]
 
 const stateMeta: Record<MState, { label: string; tone: 'green' | 'amber' | 'red'; color: string; icon: 'play' | 'clock' | 'alert' }> = {
-  running: { label: 'Running', tone: 'green', color: '#3ecf8e', icon: 'play' },
-  idle: { label: 'Idle', tone: 'amber', color: '#f5b84b', icon: 'clock' },
-  down: { label: 'Down', tone: 'red', color: '#f16d6d', icon: 'alert' },
+  running: { label: 'Running', tone: 'green', color: '#0d8050', icon: 'play' },
+  idle: { label: 'Idle', tone: 'amber', color: '#b45309', icon: 'clock' },
+  down: { label: 'Down', tone: 'red', color: '#c62f2f', icon: 'alert' },
 }
 
 const schedule = [
-  { line: 'Line 1', jobs: [{ id: 'MO-3312', product: 'Sparkling water 0.5L', start: 0, len: 5, tone: HUE }, { id: 'MO-3318', product: 'Still water 1.5L', start: 5.5, len: 4, tone: '#7090ff' }] },
-  { line: 'Line 2', jobs: [{ id: 'MO-3315', product: 'Lemon soda 0.33L', start: 0.5, len: 6, tone: '#3ecf8e' }, { id: 'CIP', product: 'Clean-in-place', start: 6.8, len: 1.2, tone: '#6c727d' }, { id: 'MO-3320', product: 'Iced tea 0.5L', start: 8.2, len: 3.5, tone: '#a78bff' }] },
-  { line: 'Line 3', jobs: [{ id: 'MO-3310', product: 'Tonic water 0.2L', start: 0, len: 3, tone: '#38c6e8' }, { id: 'CO', product: 'Changeover', start: 3, len: 0.8, tone: '#6c727d' }, { id: 'MO-3317', product: 'Cola 0.33L', start: 4, len: 7, tone: '#f16d6d' }] },
-  { line: 'Line 4', jobs: [{ id: 'MAINT', product: 'Planned maintenance', start: 0, len: 2.5, tone: '#6c727d' }, { id: 'MO-3319', product: 'Orange juice 1L', start: 3, len: 6, tone: HUE }] },
+  { line: 'Line 1', jobs: [{ id: 'MO-3312', product: 'Sparkling water 0.5L', start: 0, len: 5, tone: HUE }, { id: 'MO-3318', product: 'Still water 1.5L', start: 5.5, len: 4, tone: '#3352e6' }] },
+  { line: 'Line 2', jobs: [{ id: 'MO-3315', product: 'Lemon soda 0.33L', start: 0.5, len: 6, tone: '#0d8050' }, { id: 'CIP', product: 'Clean-in-place', start: 6.8, len: 1.2, tone: '#5b6271' }, { id: 'MO-3320', product: 'Iced tea 0.5L', start: 8.2, len: 3.5, tone: '#6a3fe0' }] },
+  { line: 'Line 3', jobs: [{ id: 'MO-3310', product: 'Tonic water 0.2L', start: 0, len: 3, tone: '#0a7ea0' }, { id: 'CO', product: 'Changeover', start: 3, len: 0.8, tone: '#5b6271' }, { id: 'MO-3317', product: 'Cola 0.33L', start: 4, len: 7, tone: '#c62f2f' }] },
+  { line: 'Line 4', jobs: [{ id: 'MAINT', product: 'Planned maintenance', start: 0, len: 2.5, tone: '#5b6271' }, { id: 'MO-3319', product: 'Orange juice 1L', start: 3, len: 6, tone: HUE }] },
 ]
 const hours = ['06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17']
 
@@ -80,10 +80,10 @@ export function FactoryOSPreview({ view = 'floor', onViewChange, interactive }: 
             title="Shop floor · Plant Brescia"
             sub="Shift B · 14:00 – 22:00 · live telemetry"
             actions={
-              <span className="flex items-center gap-2 rounded-lg border border-white/[0.07] px-3 py-1.5 text-[11.5px] text-white/60">
+              <span className="flex items-center gap-2 rounded-lg border border-fg/[0.1] px-3 py-1.5 text-[11.5px] text-fg/66">
                 <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#3ecf8e] opacity-60" />
-                  <span className="relative inline-flex size-2 rounded-full bg-[#3ecf8e]" />
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#0d8050] opacity-60" />
+                  <span className="relative inline-flex size-2 rounded-full bg-[#0d8050]" />
                 </span>
                 Live · updated {tick === 0 ? 'just now' : `${tick * 1.6 < 60 ? (tick * 1.6).toFixed(0) + 's' : '1m+'} ago`}
               </span>
@@ -99,8 +99,8 @@ export function FactoryOSPreview({ view = 'floor', onViewChange, interactive }: 
                 <span className="absolute inset-0 grid place-items-center text-[13px] font-semibold tabular-nums">{Math.round(avgOee * 100)}%</span>
               </div>
               <div>
-                <p className="text-[11.5px] text-white/60">Plant OEE</p>
-                <p className="mt-0.5 text-[11px] text-white/55">Target 85% · world-class</p>
+                <p className="text-[11.5px] text-fg/66">Plant OEE</p>
+                <p className="mt-0.5 text-[11px] text-fg/62">Target 85% · world-class</p>
               </div>
             </Panel>
           </div>
@@ -116,28 +116,28 @@ export function FactoryOSPreview({ view = 'floor', onViewChange, interactive }: 
                   onClick={() => toggleState(m.id)}
                   title={interactive ? 'Click to cycle machine state (simulation)' : undefined}
                   className={cn(
-                    'flex flex-col rounded-xl border bg-white/[0.02] p-3.5 text-left transition',
-                    m.state === 'down' ? 'border-[#f16d6d]/35' : 'border-white/[0.06]',
-                    interactive && 'hover:border-white/15',
+                    'flex flex-col rounded-xl border bg-fg/[0.02] p-3.5 text-left transition',
+                    m.state === 'down' ? 'border-[#c62f2f]/35' : 'border-fg/[0.09]',
+                    interactive && 'hover:border-fg/15',
                   )}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10.5px] text-white/58">{m.id} · {m.line}</span>
+                    <span className="font-mono text-[10.5px] text-fg/64">{m.id} · {m.line}</span>
                     <span className="grid size-6 place-items-center rounded-md" style={{ background: `${meta.color}22`, color: meta.color }}>
                       <Icon name={meta.icon} size={12} />
                     </span>
                   </div>
-                  <p className="mt-1.5 text-[14px] font-medium text-white">{m.name}</p>
+                  <p className="mt-1.5 text-[14px] font-medium text-fg">{m.name}</p>
                   <div className="mt-1"><Status tone={meta.tone}>{meta.label}</Status></div>
                   <div className="mt-auto pt-3">
-                    <div className="flex justify-between text-[11px] text-white/60">
+                    <div className="flex justify-between text-[11px] text-fg/66">
                       <span>{m.order}</span>
-                      <span className="tabular-nums text-white/75">{Math.round(pct * 100)}%</span>
+                      <span className="tabular-nums text-fg/78">{Math.round(pct * 100)}%</span>
                     </div>
-                    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+                    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-fg/[0.06]">
                       <div className="h-full rounded-full transition-[width] duration-700" style={{ width: `${pct * 100}%`, background: meta.color }} />
                     </div>
-                    <div className="mt-2 flex justify-between font-mono text-[10.5px] text-white/55">
+                    <div className="mt-2 flex justify-between font-mono text-[10.5px] text-fg/62">
                       <span>OEE {Math.round(m.oee * 100)}%</span>
                       <span>{m.temp}°C</span>
                     </div>
@@ -154,25 +154,25 @@ export function FactoryOSPreview({ view = 'floor', onViewChange, interactive }: 
           <PageTitle title="Production plan" sub="Tuesday · 4 lines · capacity 92% allocated" />
           <Panel className="flex-1">
             <div className="relative grid grid-cols-[90px_1fr]">
-              <div className="pointer-events-none absolute bottom-0 top-6 z-10 w-px bg-[#f16d6d]" style={{ left: `calc(90px + (100% - 90px) * ${8.5 / 12})` }}>
-                <span className="absolute -top-1 -translate-x-1/2 rounded bg-[#f16d6d] px-1 font-mono text-[9px] text-black">now</span>
+              <div className="pointer-events-none absolute bottom-0 top-6 z-10 w-px bg-[#c62f2f]" style={{ left: `calc(90px + (100% - 90px) * ${8.5 / 12})` }}>
+                <span className="absolute -top-1 -translate-x-1/2 rounded bg-[#c62f2f] px-1 font-mono text-[9px] text-white">now</span>
               </div>
               <div />
-              <div className="grid grid-cols-12 border-b border-white/[0.06] pb-2 font-mono text-[10.5px] text-white/55">
+              <div className="grid grid-cols-12 border-b border-fg/[0.09] pb-2 font-mono text-[10.5px] text-fg/62">
                 {hours.map((h) => <span key={h}>{h}:00</span>)}
               </div>
               {schedule.map((row) => (
                 <div key={row.line} className="contents">
-                  <div className="flex items-center border-b border-white/[0.04] py-5 text-[12px] text-white/70">{row.line}</div>
-                  <div className="relative border-b border-white/[0.04]">
+                  <div className="flex items-center border-b border-fg/[0.07] py-5 text-[12px] text-fg/74">{row.line}</div>
+                  <div className="relative border-b border-fg/[0.07]">
                     {row.jobs.map((j) => (
                       <div
                         key={j.id}
                         className="absolute top-1/2 flex h-11 -translate-y-1/2 flex-col justify-center overflow-hidden rounded-lg border px-2.5"
                         style={{ left: `${(j.start / 12) * 100}%`, width: `${(j.len / 12) * 100 - 0.5}%`, background: `${j.tone}1f`, borderColor: `${j.tone}55` }}
                       >
-                        <span className="truncate font-mono text-[10px]" style={{ color: j.tone }}>{j.id}</span>
-                        <span className="truncate text-[11.5px] text-white/85">{j.product}</span>
+                        <span className="truncate font-mono text-[10px]" style={{ color: `color-mix(in oklab, ${j.tone} 72%, black)` }}>{j.id}</span>
+                        <span className="truncate text-[11.5px] text-fg/86">{j.product}</span>
                       </div>
                     ))}
                   </div>
@@ -181,19 +181,19 @@ export function FactoryOSPreview({ view = 'floor', onViewChange, interactive }: 
             </div>
             <div className="mt-6 grid grid-cols-3 gap-3">
               {[
-                ['Raw material — PET preforms', '82%', 'Sufficient for 2.4 days', '#3ecf8e'],
-                ['Raw material — Lemon concentrate', '18%', 'Shortage forecast: Thu 06:00', '#f16d6d'],
-                ['Packaging — Shrink film', '46%', 'Reorder suggested', '#f5b84b'],
+                ['Raw material — PET preforms', '82%', 'Sufficient for 2.4 days', '#0d8050'],
+                ['Raw material — Lemon concentrate', '18%', 'Shortage forecast: Thu 06:00', '#c62f2f'],
+                ['Packaging — Shrink film', '46%', 'Reorder suggested', '#b45309'],
               ].map(([n, v, s, c]) => (
-                <div key={n} className="rounded-lg bg-white/[0.025] p-3">
+                <div key={n} className="rounded-lg bg-fg/[0.025] p-3">
                   <div className="flex justify-between text-[12px]">
-                    <span className="text-white/80">{n}</span>
+                    <span className="text-fg/82">{n}</span>
                     <span className="tabular-nums" style={{ color: c }}>{v}</span>
                   </div>
-                  <div className="mt-2 h-1.5 rounded-full bg-white/[0.06]">
+                  <div className="mt-2 h-1.5 rounded-full bg-fg/[0.06]">
                     <div className="h-full rounded-full" style={{ width: v, background: c }} />
                   </div>
-                  <p className="mt-1.5 text-[11px] text-white/58">{s}</p>
+                  <p className="mt-1.5 text-[11px] text-fg/64">{s}</p>
                 </div>
               ))}
             </div>
@@ -208,14 +208,14 @@ export function FactoryOSPreview({ view = 'floor', onViewChange, interactive }: 
             <Panel title="Fill volume — SPC chart (ml)" action={<Status tone="amber">1 point near UCL</Status>}>
               <div className="relative">
                 <AreaChart data={fillVolume} color={HUE} height={220} width={700} grid={false} />
-                <div className="pointer-events-none absolute inset-x-0 top-[8%] border-t border-dashed border-[#f16d6d]/60">
-                  <span className="absolute right-0 -top-4 font-mono text-[10px] text-[#f16d6d]">UCL 501.8</span>
+                <div className="pointer-events-none absolute inset-x-0 top-[8%] border-t border-dashed border-[#c62f2f]/60">
+                  <span className="absolute right-0 -top-4 font-mono text-[10px] text-[#cf3434]">UCL 501.8</span>
                 </div>
-                <div className="pointer-events-none absolute inset-x-0 top-[50%] border-t border-white/15">
-                  <span className="absolute right-0 -top-4 font-mono text-[10px] text-white/58">Target 500.0</span>
+                <div className="pointer-events-none absolute inset-x-0 top-[50%] border-t border-fg/15">
+                  <span className="absolute right-0 -top-4 font-mono text-[10px] text-fg/64">Target 500.0</span>
                 </div>
-                <div className="pointer-events-none absolute inset-x-0 top-[90%] border-t border-dashed border-[#f16d6d]/60">
-                  <span className="absolute right-0 -top-4 font-mono text-[10px] text-[#f16d6d]">LCL 498.2</span>
+                <div className="pointer-events-none absolute inset-x-0 top-[90%] border-t border-dashed border-[#c62f2f]/60">
+                  <span className="absolute right-0 -top-4 font-mono text-[10px] text-[#cf3434]">LCL 498.2</span>
                 </div>
               </div>
             </Panel>
@@ -229,23 +229,23 @@ export function FactoryOSPreview({ view = 'floor', onViewChange, interactive }: 
             <ul className="flex flex-col gap-2">
               {['Cap torque within 1.2–1.8 Nm', 'Label alignment ±1mm', 'CO₂ content 6.0–6.5 g/L', 'Seal integrity — 5 samples'].map((c, i) => (
                 <li key={c}>
-                  <label className={cn('flex items-center gap-3 rounded-lg border border-white/[0.06] p-3 text-[12.5px]', interactive && 'cursor-pointer hover:bg-white/[0.03]')}>
+                  <label className={cn('flex items-center gap-3 rounded-lg border border-fg/[0.09] p-3 text-[12.5px]', interactive && 'cursor-pointer hover:bg-fg/[0.03]')}>
                     <input
                       type="checkbox"
                       checked={checks[i]}
                       tabIndex={interactive ? 0 : -1}
                       onChange={() => setChecks((cs) => cs.map((v, j) => (j === i ? !v : v)))}
-                      className="size-4 accent-[#f5b84b]"
+                      className="size-4 accent-[#b45309]"
                     />
-                    <span className={checks[i] ? 'text-white/50 line-through' : 'text-white/85'}>{c}</span>
+                    <span className={checks[i] ? 'text-fg/60 line-through' : 'text-fg/86'}>{c}</span>
                   </label>
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-[11.5px] text-white/60">{checks.filter(Boolean).length} of {checks.length} checks complete</p>
-            <div className="mt-6 rounded-lg border border-[#f16d6d]/25 bg-[#f16d6d]/[0.06] p-3">
-              <p className="flex items-center gap-2 text-[12px] font-medium text-[#f58b8b]"><Icon name="alert" size={13} /> Deviation flagged</p>
-              <p className="mt-1 text-[11.5px] text-white/55">Filler B stopped at 13:42 — nozzle 7 pressure drop. Maintenance ticket MT-882 opened.</p>
+            <p className="mt-4 text-[11.5px] text-fg/66">{checks.filter(Boolean).length} of {checks.length} checks complete</p>
+            <div className="mt-6 rounded-lg border border-[#c62f2f]/25 bg-[#c62f2f]/[0.06] p-3">
+              <p className="flex items-center gap-2 text-[12px] font-medium text-[#a82727]"><Icon name="alert" size={13} /> Deviation flagged</p>
+              <p className="mt-1 text-[11.5px] text-fg/62">Filler B stopped at 13:42 — nozzle 7 pressure drop. Maintenance ticket MT-882 opened.</p>
             </div>
           </Panel>
         </div>

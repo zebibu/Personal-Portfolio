@@ -4,7 +4,7 @@ import { Icon } from '@/components/ui/Icon'
 import { cn } from '@/lib/cn'
 import { AppShell, Kpi, PageTitle, Panel, Status, eur, type PreviewProps, type View } from './kit'
 
-const HUE = '#3ecf8e'
+const HUE = '#0d8050'
 
 export const marketlyViews: View[] = [
   { id: 'store', label: 'Storefront', icon: 'home' },
@@ -153,10 +153,10 @@ export function MarketlyPreview({ view = 'store', onViewChange, interactive }: P
               ].map(([l, v, p]) => (
                 <div key={l as string} className="mb-3">
                   <div className="flex justify-between text-[12px]">
-                    <span className="text-white/70">{l}</span>
-                    <span className="tabular-nums text-white/90">{(v as number).toLocaleString('en-US')}</span>
+                    <span className="text-fg/74">{l}</span>
+                    <span className="tabular-nums text-fg/90">{(v as number).toLocaleString('en-US')}</span>
                   </div>
-                  <div className="mt-1.5 h-2 rounded-full bg-white/[0.05]">
+                  <div className="mt-1.5 h-2 rounded-full bg-fg/[0.05]">
                     <div className="h-full rounded-full" style={{ width: `${Math.max(p as number, 3)}%`, background: HUE, opacity: 0.35 + (p as number) / 160 }} />
                   </div>
                 </div>
@@ -171,10 +171,10 @@ export function MarketlyPreview({ view = 'store', onViewChange, interactive }: P
                   ['#10481', 'Matteo R.', '1 item', 899, 'Fulfilled'],
                   ['#10480', 'Anna V.', '3 items', 162, 'Paid'],
                 ].map(([id, c, i, v, s]) => (
-                  <tr key={id as string} className="border-t border-white/[0.05] first:border-0">
-                    <td className="py-2 font-mono text-[11.5px] text-white/55">{id}</td>
-                    <td className="py-2 text-white/85">{c}</td>
-                    <td className="py-2 text-white/50">{i}</td>
+                  <tr key={id as string} className="border-t border-fg/[0.08] first:border-0">
+                    <td className="py-2 font-mono text-[11.5px] text-fg/62">{id}</td>
+                    <td className="py-2 text-fg/86">{c}</td>
+                    <td className="py-2 text-fg/60">{i}</td>
                     <td className="py-2 tabular-nums">{eur(v as number)}</td>
                     <td className="py-2 text-right"><Status tone={s === 'Paid' ? 'blue' : 'green'}>{s}</Status></td>
                   </tr>
@@ -194,10 +194,10 @@ export function MarketlyPreview({ view = 'store', onViewChange, interactive }: P
           <span className="grid size-7 place-items-center rounded-lg bg-neutral-900 text-[13px] text-[#3ecf8e]">M</span>
           Marketly
         </button>
-        <nav className="flex gap-6 text-[13px] text-neutral-500" aria-label="Store categories">
-          {['New in', 'Audio', 'Home', 'Apparel', 'Sale'].map((n) => <span key={n} className={n === 'Sale' ? 'text-[#e5484d]' : ''}>{n}</span>)}
+        <nav className="flex gap-6 text-[13px] text-neutral-600" aria-label="Store categories">
+          {['New in', 'Audio', 'Home', 'Apparel', 'Sale'].map((n) => <span key={n} className={n === 'Sale' ? 'text-[#c62f2f]' : ''}>{n}</span>)}
         </nav>
-        <div className="ml-auto flex h-9 w-[260px] items-center gap-2 rounded-full bg-neutral-100 px-4 text-neutral-500">
+        <div className="ml-auto flex h-9 w-[260px] items-center gap-2 rounded-full bg-neutral-100 px-4 text-neutral-600">
           <Icon name="search" size={14} /> <span className="text-[12.5px]">Search products</span>
         </div>
         <button type="button" tabIndex={t} onClick={() => onViewChange?.('checkout')} className="relative grid size-9 place-items-center rounded-full hover:bg-neutral-100" aria-label={`Cart, ${count} items`}>
@@ -232,7 +232,7 @@ export function MarketlyPreview({ view = 'store', onViewChange, interactive }: P
                 </button>
               ))}
             </div>
-            <label className="flex items-center gap-2 text-[12px] text-neutral-500">
+            <label className="flex items-center gap-2 text-[12px] text-neutral-600">
               Sort
               <select tabIndex={t} value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="rounded-lg bg-white px-2 py-1.5 text-neutral-800 ring-1 ring-black/[0.08]">
                 <option value="featured">Featured</option>
@@ -260,7 +260,7 @@ export function MarketlyPreview({ view = 'store', onViewChange, interactive }: P
                 <div className="mt-2.5 flex items-start justify-between gap-2">
                   <div>
                     <p className="text-[13px] font-medium leading-snug">{p.name}</p>
-                    <div className="mt-1 flex items-center gap-2"><Stars value={p.rating} /><span className="text-[11px] text-neutral-500">({p.reviews.toLocaleString('en-US')})</span></div>
+                    <div className="mt-1 flex items-center gap-2"><Stars value={p.rating} /><span className="text-[11px] text-neutral-600">({p.reviews.toLocaleString('en-US')})</span></div>
                   </div>
                   <p className="text-[13.5px] font-semibold tabular-nums">€{p.price}</p>
                 </div>
@@ -280,7 +280,7 @@ export function MarketlyPreview({ view = 'store', onViewChange, interactive }: P
                     type="button"
                     tabIndex={t}
                     onClick={() => setStep(i + 1)}
-                    className={cn('flex items-center gap-2', step >= i + 1 ? 'text-neutral-900' : 'text-neutral-500')}
+                    className={cn('flex items-center gap-2', step >= i + 1 ? 'text-neutral-900' : 'text-neutral-600')}
                   >
                     <span className={cn('grid size-6 place-items-center rounded-full text-[11px] font-semibold', step > i + 1 ? 'bg-[#3ecf8e] text-neutral-900' : step === i + 1 ? 'bg-neutral-900 text-white' : 'bg-neutral-200')}>
                       {step > i + 1 ? '✓' : i + 1}
@@ -295,11 +295,11 @@ export function MarketlyPreview({ view = 'store', onViewChange, interactive }: P
               {step === 1 && (
                 <>
                   <p className="text-[16px] font-semibold">Contact information</p>
-                  <p className="mt-1 text-[12px] text-neutral-500">Checkout as a guest — no account needed.</p>
+                  <p className="mt-1 text-[12px] text-neutral-600">Checkout as a guest — no account needed.</p>
                   <div className="mt-5 grid grid-cols-2 gap-3">
                     {[['Email', 'chiara.lombardi@example.com', 2], ['First name', 'Chiara', 1], ['Last name', 'Lombardi', 1], ['Phone (optional)', '+39 333 000 0000', 2]].map(([l, v, span]) => (
                       <div key={l as string} className={span === 2 ? 'col-span-2' : ''}>
-                        <p className="mb-1 text-[11.5px] text-neutral-500">{l}</p>
+                        <p className="mb-1 text-[11.5px] text-neutral-600">{l}</p>
                         <div className="rounded-lg px-3 py-2.5 text-[13px] ring-1 ring-black/[0.1]">{v}</div>
                       </div>
                     ))}
@@ -315,7 +315,7 @@ export function MarketlyPreview({ view = 'store', onViewChange, interactive }: P
                         <span className={cn('size-4 rounded-full ring-1 ring-neutral-400', i === 0 && 'border-4 border-neutral-900 ring-0')} />
                         <div>
                           <p className="text-[13px] font-medium">{n}</p>
-                          <p className="text-[11.5px] text-neutral-500">{d}</p>
+                          <p className="text-[11.5px] text-neutral-600">{d}</p>
                         </div>
                         <span className="ml-auto text-[13px] font-medium">{p}</span>
                       </div>
@@ -327,9 +327,9 @@ export function MarketlyPreview({ view = 'store', onViewChange, interactive }: P
               {step === 3 && (
                 <>
                   <p className="text-[16px] font-semibold">Payment</p>
-                  <p className="mt-1 text-[12px] text-neutral-500">Payments are processed securely. This is a demo — no real payment is taken.</p>
+                  <p className="mt-1 text-[12px] text-neutral-600">Payments are processed securely. This is a demo — no real payment is taken.</p>
                   <div className="mt-5 rounded-xl p-4 ring-1 ring-black/[0.1]">
-                    <p className="mb-1 text-[11.5px] text-neutral-500">Card number</p>
+                    <p className="mb-1 text-[11.5px] text-neutral-600">Card number</p>
                     <p className="font-mono text-[13px] tracking-wider">4242 4242 4242 4242</p>
                     <div className="mt-3 grid grid-cols-2 gap-3 font-mono text-[13px]"><span>12 / 28</span><span>•••</span></div>
                   </div>
@@ -348,7 +348,7 @@ export function MarketlyPreview({ view = 'store', onViewChange, interactive }: P
           <aside className="h-fit rounded-2xl bg-white p-6 ring-1 ring-black/[0.05]">
             <p className="text-[14px] font-semibold">Order summary</p>
             <ul className="mt-4 flex flex-col gap-4">
-              {lines.length === 0 && <li className="text-[12.5px] text-neutral-500">Your cart is empty.</li>}
+              {lines.length === 0 && <li className="text-[12.5px] text-neutral-600">Your cart is empty.</li>}
               {lines.map(({ p, q }) => (
                 <li key={p.id} className="flex items-center gap-3">
                   <span className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-lg" style={{ background: p.bg }}>{p.art}</span>
@@ -365,11 +365,11 @@ export function MarketlyPreview({ view = 'store', onViewChange, interactive }: P
               ))}
             </ul>
             <dl className="mt-5 space-y-2 border-t border-black/[0.06] pt-4 text-[12.5px]">
-              <div className="flex justify-between"><dt className="text-neutral-500">Subtotal</dt><dd className="tabular-nums">€{subtotal.toFixed(2)}</dd></div>
-              <div className="flex justify-between"><dt className="text-neutral-500">Shipping</dt><dd>Free</dd></div>
+              <div className="flex justify-between"><dt className="text-neutral-600">Subtotal</dt><dd className="tabular-nums">€{subtotal.toFixed(2)}</dd></div>
+              <div className="flex justify-between"><dt className="text-neutral-600">Shipping</dt><dd>Free</dd></div>
               <div className="flex justify-between text-[14px] font-semibold"><dt>Total</dt><dd className="tabular-nums">€{subtotal.toFixed(2)}</dd></div>
             </dl>
-            <p className="mt-4 flex items-center gap-2 text-[11.5px] text-neutral-500"><Icon name="truck" size={13} /> Arrives Thu 12 – Mon 16 Dec · 30-day returns</p>
+            <p className="mt-4 flex items-center gap-2 text-[11.5px] text-neutral-600"><Icon name="truck" size={13} /> Arrives Thu 12 – Mon 16 Dec · 30-day returns</p>
           </aside>
         </div>
       )}
