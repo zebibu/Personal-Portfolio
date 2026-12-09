@@ -289,8 +289,87 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'nexus-erp',
+    slug: 'evangadi-forum',
     index: '04',
+    kind: 'live',
+    name: 'Evangadi Forum',
+    category: 'Q&A Community Platform · Full-stack',
+    platform: 'web',
+    tagline: 'A question-and-answer forum for developers, with an AI assistant.',
+    summary:
+      'A full-stack Q&A forum where developers ask questions, answer each other and join topic groups, with an AI assistant powered by Google Gemini built into every signed-in page.',
+    hue: '#1d4ed8',
+    stack: ['React', 'React Router', 'Axios', 'CSS Modules', 'Node.js', 'Express', 'MySQL', 'JWT', 'Gemini API'],
+    links: { live: 'https://evangadi-forum-ten-iota.vercel.app/' },
+    role: 'Full-stack development',
+    status: 'Live on Vercel',
+    note: 'This is a live project. The screenshots were taken from the deployed site; the signed-in screens show sample questions and answers.',
+    outcomesIntro:
+      'I don’t have usage figures to share for this forum, so I won’t quote any. These are the measures I would use to judge it:',
+    shots: [
+      { id: 'home', label: 'Questions', src: '/images/work/evangadi/home.webp', width: 1800, height: 1125, url: 'evangadi-forum-ten-iota.vercel.app' },
+      { id: 'answer', label: 'Question & answers', src: '/images/work/evangadi/answer.webp', width: 1800, height: 1125, url: 'evangadi-forum-ten-iota.vercel.app/home/answers' },
+      { id: 'ai', label: 'AI assistant', src: '/images/work/evangadi/ai.webp', width: 1800, height: 1125, url: 'evangadi-forum-ten-iota.vercel.app' },
+      { id: 'ask', label: 'Ask a question', src: '/images/work/evangadi/ask.webp', width: 1800, height: 1125, url: 'evangadi-forum-ten-iota.vercel.app/question' },
+      { id: 'login', label: 'Sign in', src: '/images/work/evangadi/login.webp', width: 1800, height: 1125, url: 'evangadi-forum-ten-iota.vercel.app/login' },
+      { id: 'mobile', label: 'Mobile', src: '/images/work/evangadi/mobile.webp', width: 780, height: 1328, url: 'evangadi-forum-ten-iota.vercel.app', device: 'phone' },
+    ],
+    overview:
+      'Evangadi Forum is a community Q&A site for developers and students, in the spirit of Stack Overflow. Members sign up, post questions, answer other people’s questions and join topic groups. A Gemini-powered assistant sits in a side panel on every signed-in page, so people can get a quick explanation before, or instead of, posting publicly.',
+    problem:
+      'People learning to code get stuck often and need answers quickly. General forums are noisy and intimidating for beginners, and waiting hours for a reply breaks the flow of learning.',
+    problemPoints: [
+      'Beginners hesitate to post questions in large public forums.',
+      'Waiting for a human reply slows learning down.',
+      'Answers to common questions get scattered and repeated.',
+      'Learners need a simple place to find peers with the same interests.',
+    ],
+    solution:
+      'A focused forum with a clean ask-and-answer flow, guidance on writing a good question, searchable question lists and topic groups, plus an AI assistant that answers instantly in a side panel. Accounts are protected with hashed passwords and JWT sessions, and members can reset a forgotten password by email.',
+    features: [
+      { title: 'Accounts & sessions', body: 'Sign-up and login with bcrypt-hashed passwords and JWT tokens; protected routes redirect signed-out visitors to the login page.' },
+      { title: 'Ask a question', body: 'A question form with a title and description, plus tips on writing a good question.' },
+      { title: 'Answers', body: 'Each question has its own page listing community answers, with a form to add one.' },
+      { title: 'Search', body: 'Filter the question list by title as you type.' },
+      { title: 'AI assistant', body: 'A chat panel that sends prompts to Google Gemini through the API and shows the reply with a copy button.' },
+      { title: 'Community groups', body: 'Browse topic groups and join or leave them, with member counts.' },
+      { title: 'Password reset', body: 'Forgot-password and reset-password flows that send a reset link by email with Nodemailer.' },
+      { title: 'Responsive layout', body: 'A mobile menu and single-column layout for phones.' },
+    ],
+    architecture: {
+      layers: [
+        { name: 'Client', items: ['React + Vite', 'React Router with protected routes', 'Axios API client'] },
+        { name: 'API', items: ['Node.js + Express REST API', 'JWT auth middleware', 'Gemini AI endpoint'] },
+        { name: 'Data', items: ['MySQL (users, questions, answers, groups)', 'SSL connection to a hosted database', 'SQL schema & install route'] },
+        { name: 'Hosting', items: ['Client on Vercel', 'API on Render', 'Email via Nodemailer'] },
+      ],
+      notes: [
+        'The client and server live in separate folders and deploy separately.',
+        'Every protected API route checks the JWT in the Authorization header.',
+        'The AI key stays on the server: the browser only talks to the forum’s own /ai/ask endpoint.',
+        'The schema covers users, questions, answers, groups and group membership.',
+      ],
+    },
+    decisions: [
+      { title: 'AI next to the community, not instead of it', body: 'The assistant gives a quick first answer, while questions and answers from people stay the heart of the forum.' },
+      { title: 'Keep secrets on the server', body: 'The Gemini key and database credentials never reach the browser; the client calls the forum API only.' },
+      { title: 'Help people ask better questions', body: 'The ask page explains how to write a clear question, which leads to better answers.' },
+    ],
+    challenges: [
+      { title: 'Session handling', body: 'Keeping users signed in across pages with a stored token, and sending them to login when it is missing or invalid.' },
+      { title: 'Relational data', body: 'Linking users, questions, answers and group memberships cleanly in MySQL.' },
+      { title: 'Calling an AI model safely', body: 'Proxying prompts through the API, handling failures gracefully and showing a clear message when the AI is unavailable.' },
+    ],
+    metrics: [
+      'Questions asked and share that receive an answer.',
+      'Time to first answer.',
+      'How often the AI assistant is used before posting.',
+      'Group joins and returning members.',
+    ],
+  },
+  {
+    slug: 'nexus-erp',
+    index: '05',
     name: 'NexusERP',
     category: 'Enterprise Resource Planning',
     platform: 'web',
@@ -353,7 +432,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'clientflow',
-    index: '05',
+    index: '06',
     name: 'ClientFlow',
     category: 'Customer Relationship Management',
     platform: 'web',
@@ -413,7 +492,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'factory-os',
-    index: '06',
+    index: '07',
     name: 'FactoryOS',
     category: 'Manufacturing & Production',
     platform: 'web',
@@ -474,7 +553,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'marketly',
-    index: '07',
+    index: '08',
     name: 'Marketly',
     category: 'E-commerce & Marketplace',
     platform: 'web',
@@ -536,7 +615,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'workspace',
-    index: '08',
+    index: '09',
     name: 'WorkSpace',
     category: 'Project & Workforce Management',
     platform: 'web',
@@ -596,7 +675,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'logitrack',
-    index: '09',
+    index: '10',
     name: 'LogiTrack',
     category: 'Logistics & Warehouse',
     platform: 'web',
@@ -655,7 +734,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'fittrack',
-    index: '10',
+    index: '11',
     name: 'FitTrack',
     category: 'Mobile Application',
     platform: 'mobile',
@@ -714,7 +793,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'buildora',
-    index: '11',
+    index: '12',
     name: 'Buildora',
     category: 'Corporate Website & Platform',
     platform: 'web',
