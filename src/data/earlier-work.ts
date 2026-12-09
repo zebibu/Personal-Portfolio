@@ -28,11 +28,4 @@ export const earlierWork: EarlierWork[] = [
     image: '/images/work/netflix-clone.webp',
     stack: ['React', 'TMDB API', 'Firebase'],
   },
-  {
-    name: 'Evangadi Forum',
-    description:
-      'Full-stack Q&A community forum with user registration, authentication, questions and answers.',
-    image: '/images/work/evangadi-forum.webp',
-    stack: ['React', 'Node.js', 'Express', 'MySQL'],
-  },
 ]

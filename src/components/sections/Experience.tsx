@@ -26,8 +26,8 @@ export function Experience() {
           id="experience-title"
           index="04"
           eyebrow="Experience & education"
-          title="Engineering roots, software focus."
-          description="An engineering education, hands-on industrial experience and focused full-stack training."
+          title="Six years of building software."
+          description="Web, mobile and cloud systems since 2019, alongside an engineering education in Ethiopia, Italy and Portugal."
         />
 
         <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_340px] lg:gap-16">

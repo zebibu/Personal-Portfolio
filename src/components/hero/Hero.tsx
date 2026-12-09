@@ -87,7 +87,10 @@ export function Hero() {
         <div className="flex w-max animate-marquee gap-12 hover:[animation-play-state:paused]">
           {[...coreStack, ...coreStack].map((s, i) => (
             <span key={i} className="flex items-center gap-12 whitespace-nowrap font-mono text-[13px] uppercase tracking-[0.14em] text-subtle" aria-hidden={i >= coreStack.length}>
-              {s}
+              <span className="flex items-center gap-2.5">
+                <img src={s.logo} alt="" width={18} height={18} loading="lazy" decoding="async" className="size-[18px]" />
+                {s.name}
+              </span>
               <span className="size-1 rounded-full bg-line-strong" />
             </span>
           ))}
