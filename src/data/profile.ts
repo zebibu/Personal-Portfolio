@@ -40,7 +40,8 @@ export const profile = {
     "I'm a software developer with 6+ years of experience building web, mobile and cloud systems: delivery and logistics platforms, ERP and CRM applications, e-commerce and e-learning.",
 
   about: [
-    "I'm a full-stack developer based in Brescia, Italy, building since 2019. My work spans a real-time delivery and logistics platform, ERP and CRM applications, e-commerce and e-learning platforms, with React and React Native on the front and Node.js, Express and PostgreSQL or MySQL behind them, deployed on cloud infrastructure such as AWS.",
+    "I'm a full-stack developer based in Brescia, Italy, building web, mobile and cloud systems since 2019.",
+    'My work spans a real-time delivery and logistics platform, ERP and CRM applications, e-commerce and e-learning platforms. I use React and React Native on the front end, Node.js, Express, PostgreSQL and MySQL behind them, and deploy on cloud infrastructure such as AWS.',
     'I hold a BSc in Electrical and Computer Engineering from Samara University and I am completing an MSc in Communication Technology and Multimedia at the University of Brescia, with an Erasmus+ semester in Software Engineering at the Polytechnic Institute of Bragança.',
     'I care about the space where technology meets business: understanding the workflow first, then designing secure, reliable and scalable systems that make people’s work easier. I’m especially interested in real-time mobile-cloud systems, distributed systems and cloud infrastructure.',
   ],
