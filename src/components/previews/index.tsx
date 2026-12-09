@@ -17,6 +17,7 @@ import { AgriLinkPreview, agriViews } from './AgriLink'
 import { PlantCorePreview, plantViews } from './PlantCore'
 import { HomeFixPreview, homefixViews } from './HomeFix'
 import { MartCirclePreview, martViews } from './MartCircle'
+import { MedLinkPreview, medViews } from './MedLink'
 
 export type PreviewEntry = {
   Component: ComponentType<PreviewProps>
@@ -46,5 +47,6 @@ export const previews: Record<string, PreviewEntry> = {
   plantcore: { Component: PlantCorePreview, views: plantViews, width: PREVIEW_W, height: PREVIEW_H, url: 'erp.plantcore.demo/plants', cover: 'plants' },
   homefix: { Component: HomeFixPreview, views: homefixViews, width: PREVIEW_W, height: PREVIEW_H, url: 'pos.homefix.demo/counter', cover: 'counter' },
   martcircle: { Component: MartCirclePreview, views: martViews, width: PREVIEW_W, height: PREVIEW_H, url: 'crm.martcircle.demo/customers', cover: 'customers' },
+  medlink: { Component: MedLinkPreview, views: medViews, width: PREVIEW_W, height: PREVIEW_H, url: 'app.medlink.demo/overview', cover: 'overview' },
   buildora: { Component: BuildoraPreview, views: buildoraViews, width: PREVIEW_W, height: PREVIEW_H, url: 'buildora.example', cover: 'home' },
 }
