@@ -1,0 +1,11 @@
+{
+  "name": "Zebibu Beyene — Full-Stack Software Developer",
+  "short_name": "Zebibu Beyene",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ],
+  "theme_color": "#08090b",
+  "background_color": "#08090b",
+  "display": "standalone"
+}
