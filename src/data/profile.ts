@@ -15,7 +15,7 @@ export const profile = {
   siteUrl: 'https://zebibub.com',
 
   /** Public contact details (shown on the site). */
-  email: 'z.beyene@studenti.unibs.it',
+  email: 'zebibubeyene446@gmail.com',
   phone: '+39 379 213 5778',
 
   cvUrl: '/cv/zebibu-beyene-cv.pdf',
@@ -37,18 +37,18 @@ export const profile = {
 
   headline: 'Building Digital Products That Solve Real Business Problems.',
   intro:
-    "I'm a software developer focused on building modern web applications, scalable business systems, and intuitive digital experiences.",
+    "I'm a software developer with 6+ years of experience building web, mobile and cloud systems: delivery and logistics platforms, ERP and CRM applications, e-commerce and e-learning.",
 
   about: [
-    "I'm a full-stack developer based in Brescia, Italy. I build responsive, user-friendly applications with React, Node.js and relational databases — from the data model and API to the last pixel of the interface.",
-    'My background is in engineering: a Bachelor’s in Electrical and Computer Engineering from Samara University and a Master’s in Communication Technologies and Multimedia from the University of Brescia. Before moving fully into software, I worked in machine control at a beverage production plant — which taught me how real operations run, and why the software behind them has to be reliable, clear and fast.',
-    'I care about the space where technology meets business: understanding the workflow first, then designing systems that make people’s work measurably easier.',
+    "I'm a full-stack developer based in Brescia, Italy, building since 2019. My work spans a real-time delivery and logistics platform, ERP and CRM applications, e-commerce and e-learning platforms, with React and React Native on the front and Node.js, Express and PostgreSQL or MySQL behind them, deployed on cloud infrastructure such as AWS.",
+    'I hold a BSc in Electrical and Computer Engineering from Samara University and I am completing an MSc in Communication Technology and Multimedia at the University of Brescia, with an Erasmus+ semester in Software Engineering at the Polytechnic Institute of Bragança.',
+    'I care about the space where technology meets business: understanding the workflow first, then designing secure, reliable and scalable systems that make people’s work easier. I’m especially interested in real-time mobile-cloud systems, distributed systems and cloud infrastructure.',
   ],
 
   languages: [
     { name: 'Amharic', level: 'Native' },
-    { name: 'English', level: 'Fluent' },
-    { name: 'Italian', level: 'A2 (certified)' },
+    { name: 'English', level: 'C1' },
+    { name: 'Italian', level: 'B1' },
   ],
 } as const
 

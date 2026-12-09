@@ -10,10 +10,10 @@ const capabilities: { icon: IconName; title: string; body: string }[] = [
   { icon: 'server', title: 'Backend development', body: 'Node.js & Express services and APIs.' },
   { icon: 'database', title: 'Database architecture', body: 'Relational models built for integrity.' },
   { icon: 'code', title: 'API integration', body: 'REST, auth and third-party services.' },
-  { icon: 'briefcase', title: 'Business applications', body: 'Dashboards and tools for real operations.' },
+  { icon: 'briefcase', title: 'ERP, CRM & POS', body: 'Business systems for real operations.' },
   { icon: 'sparkle', title: 'UI/UX implementation', body: 'Pixel-accurate, accessible interfaces.' },
-  { icon: 'globe', title: 'Responsive web', body: 'Mobile-first layouts for every screen.' },
-  { icon: 'target', title: 'Problem-solving', body: 'Understand the workflow, then build.' },
+  { icon: 'smartphone', title: 'Mobile apps', body: 'React Native & Expo apps that share the API.' },
+  { icon: 'cloud', title: 'Cloud (AWS)', body: 'EC2, S3 and IAM, secured and monitored.' },
   { icon: 'wrench', title: 'Software architecture', body: 'Clear modules that scale with the product.' },
 ]
 

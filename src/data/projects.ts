@@ -143,7 +143,7 @@ export const projects: Project[] = [
     hue: '#e8590c',
     stack: ['HTML', 'CSS', 'JavaScript', 'JSON-LD', 'Vercel'],
     links: { live: 'https://guzo-group.com/' },
-    role: 'Website design & development',
+    role: 'Full-stack & mobile development',
     status: 'Live at guzo-group.com',
     note: 'This is a live website. The screenshots on this page were taken from guzo-group.com.',
     outcomesIntro:
@@ -156,7 +156,7 @@ export const projects: Project[] = [
       { id: 'amharic', label: 'Amharic (mobile)', src: '/images/work/guzo/mobile-amharic.webp', width: 780, height: 1688, url: 'guzo-group.com/am', device: 'phone' },
     ],
     overview:
-      'GUZO (ጉዞ, “journey” in Amharic) is a delivery and transport platform made for Ethiopia: food and package delivery are live in Adama, with rides and more cities on the way. The website is GUZO’s public face. It explains the services to customers, recruits restaurants, shops and riders, and works in five languages.',
+      'GUZO (ጉዞ, “journey” in Amharic) is a delivery and transport platform made for Ethiopia: food and package delivery are live in Adama, with rides and more cities on the way. I built the GUZO platform (customer and courier mobile apps, web platforms for merchants and administrators) and this website, its public face. The site explains the services to customers, recruits restaurants, shops and riders, and works in five languages.',
     problem:
       'A new delivery service has to earn trust with people used to phone calls and cash. Its website has to explain several services at once, speak to customers, businesses and riders, and work for visitors who read Amharic, Afaan Oromo, Tigrinya, Somali or English.',
     problemPoints: [
@@ -503,7 +503,7 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript', 'Node.js', 'WebSockets', 'PostgreSQL', 'TimescaleDB', 'Tailwind CSS'],
     links: {},
     overview:
-      'FactoryOS gives production managers and line supervisors a live view of the plant: what is being made, which machines are running, where materials are short, and how quality is trending. The concept draws on my time in machine control at a beverage plant, where downtime and quality drift were daily concerns.',
+      'FactoryOS gives production managers and line supervisors a live view of the plant: what is being made, which machines are running, where materials are short, and how quality is trending.',
     problem:
       'On many production floors, status lives on whiteboards and in operators’ heads. Downtime is discovered late, material shortages stop lines unexpectedly, and quality issues are spotted after batches are complete.',
     problemPoints: [
