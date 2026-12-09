@@ -88,27 +88,6 @@
   }
 }
 
-/* Product demos keep their dark app styling: re-scope the tokens inside device frames. */
-.theme-dark {
-  color-scheme: dark;
-  color: var(--color-fg);
-  --color-bg: #08090b;
-  --color-surface: #0e1013;
-  --color-surface-2: #14171c;
-  --color-surface-3: #1b1f26;
-  --color-line: rgb(255 255 255 / 0.07);
-  --color-line-strong: rgb(255 255 255 / 0.13);
-  --color-fg: #eef0f3;
-  --color-muted: #a1a7b1;
-  --color-subtle: #868c96;
-  --color-accent: #7090ff;
-  --color-accent-strong: #5576ff;
-  --color-accent-soft: rgb(112 144 255 / 0.14);
-  --color-success: #3ecf8e;
-  --color-warning: #f5b84b;
-  --color-danger: #f16d6d;
-}
-
 /* ───────────────────────── Utilities ───────────────────────── */
 @utility container-x {
   width: 100%;

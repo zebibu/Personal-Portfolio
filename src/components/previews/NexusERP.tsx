@@ -3,7 +3,7 @@ import { AreaChart, BarChart, Donut, Sparkline } from '@/components/charts/Chart
 import { Icon } from '@/components/ui/Icon'
 import { AppShell, Btn, Kpi, PageTitle, Panel, Seg, Status, eur, fmt, type PreviewProps, type View } from './kit'
 
-const HUE = '#7090ff'
+const HUE = '#3352e6'
 
 export const nexusViews: View[] = [
   { id: 'dashboard', label: 'Dashboard', icon: 'chart' },
@@ -72,18 +72,18 @@ export function NexusERPPreview({ view = 'dashboard', onViewChange, interactive 
             <Kpi label="Revenue" value="€2.62M" delta={12.4} hue={HUE}>
               <Sparkline data={revenue[range]} color={HUE} />
             </Kpi>
-            <Kpi label="Gross margin" value="34.8%" delta={2.1} hue="#3ecf8e">
-              <Sparkline data={[30, 31, 31.5, 32, 31.8, 33, 33.4, 34, 34.8]} color="#3ecf8e" />
+            <Kpi label="Gross margin" value="34.8%" delta={2.1} hue="#0d8050">
+              <Sparkline data={[30, 31, 31.5, 32, 31.8, 33, 33.4, 34, 34.8]} color="#0d8050" />
             </Kpi>
-            <Kpi label="Open sales orders" value="148" delta={-3.2} hue="#f5b84b">
-              <Sparkline data={[160, 158, 162, 155, 150, 152, 149, 148]} color="#f5b84b" />
+            <Kpi label="Open sales orders" value="148" delta={-3.2} hue="#b45309">
+              <Sparkline data={[160, 158, 162, 155, 150, 152, 149, 148]} color="#b45309" />
             </Kpi>
-            <Kpi label="Inventory value" value="€612K" delta={4.6} hue="#a78bff">
-              <Sparkline data={[560, 572, 580, 575, 590, 598, 604, 612]} color="#a78bff" />
+            <Kpi label="Inventory value" value="€612K" delta={4.6} hue="#6a3fe0">
+              <Sparkline data={[560, 572, 580, 575, 590, 598, 604, 612]} color="#6a3fe0" />
             </Kpi>
           </div>
           <div className="grid min-h-0 flex-1 grid-cols-3 gap-3">
-            <Panel title="Revenue vs. prior period" className="col-span-2" action={<span className="font-mono text-[10.5px] text-white/55">EUR thousands</span>}>
+            <Panel title="Revenue vs. prior period" className="col-span-2" action={<span className="font-mono text-[10.5px] text-fg/62">EUR thousands</span>}>
               <AreaChart
                 data={revenue[range]}
                 compare={prior}
@@ -99,26 +99,26 @@ export function NexusERPPreview({ view = 'dashboard', onViewChange, interactive 
                   size={128}
                   segments={[
                     { value: 46, color: HUE },
-                    { value: 28, color: '#a78bff' },
-                    { value: 16, color: '#3ecf8e' },
-                    { value: 10, color: '#f5b84b' },
+                    { value: 28, color: '#6a3fe0' },
+                    { value: 16, color: '#0d8050' },
+                    { value: 10, color: '#b45309' },
                   ]}
                 >
                   <div>
                     <p className="text-[17px] font-semibold">1,284</p>
-                    <p className="text-[10px] text-white/58">orders</p>
+                    <p className="text-[10px] text-fg/64">orders</p>
                   </div>
                 </Donut>
                 <ul className="flex flex-col gap-2 text-[12px]">
                   {[
                     ['Direct B2B', '46%', HUE],
-                    ['Distributors', '28%', '#a78bff'],
-                    ['E-commerce', '16%', '#3ecf8e'],
-                    ['Field sales', '10%', '#f5b84b'],
+                    ['Distributors', '28%', '#6a3fe0'],
+                    ['E-commerce', '16%', '#0d8050'],
+                    ['Field sales', '10%', '#b45309'],
                   ].map(([l, v, c]) => (
                     <li key={l} className="flex items-center gap-2">
                       <span className="size-2 rounded-full" style={{ background: c }} />
-                      <span className="text-white/60">{l}</span>
+                      <span className="text-fg/66">{l}</span>
                       <span className="ml-auto pl-3 tabular-nums">{v}</span>
                     </li>
                   ))}
@@ -127,7 +127,7 @@ export function NexusERPPreview({ view = 'dashboard', onViewChange, interactive 
               <div className="mt-5 h-[70px]">
                 <BarChart data={[42, 55, 48, 61, 70, 66, 78]} color={HUE} height={70} highlight={6} />
               </div>
-              <p className="mt-1 font-mono text-[10px] text-white/55">Orders · last 7 days</p>
+              <p className="mt-1 font-mono text-[10px] text-fg/62">Orders · last 7 days</p>
             </Panel>
           </div>
           <Panel title="Low-stock alerts" action={<span className="text-[11px]" style={{ color: HUE }}>View all →</span>}>
@@ -138,10 +138,10 @@ export function NexusERPPreview({ view = 'dashboard', onViewChange, interactive 
                 .map((s) => {
                   const st = stockStatus(s.qty, s.reorder)
                   return (
-                    <div key={s.sku} className="flex items-center justify-between rounded-lg bg-white/[0.025] px-3 py-2.5">
+                    <div key={s.sku} className="flex items-center justify-between rounded-lg bg-fg/[0.025] px-3 py-2.5">
                       <div className="min-w-0">
-                        <p className="truncate text-[12px] text-white/85">{s.name}</p>
-                        <p className="font-mono text-[10.5px] text-white/55">{s.sku} · {s.wh}</p>
+                        <p className="truncate text-[12px] text-fg/86">{s.name}</p>
+                        <p className="font-mono text-[10.5px] text-fg/62">{s.sku} · {s.wh}</p>
                       </div>
                       <Status tone={st.tone}>{s.qty} left</Status>
                     </div>
@@ -169,7 +169,7 @@ export function NexusERPPreview({ view = 'dashboard', onViewChange, interactive 
             }
           />
           <div className="mb-3 flex items-center gap-3">
-            <label className="flex h-8 w-[260px] items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 text-white/58">
+            <label className="flex h-8 w-[260px] items-center gap-2 rounded-lg border border-fg/[0.11] bg-fg/[0.03] px-3 text-fg/64">
               <Icon name="search" size={13} />
               <span className="sr-only">Search inventory</span>
               <input
@@ -177,14 +177,14 @@ export function NexusERPPreview({ view = 'dashboard', onViewChange, interactive 
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search SKU or name"
                 tabIndex={interactive ? 0 : -1}
-                className="w-full bg-transparent text-[12px] text-white placeholder:text-white/55 focus:outline-none"
+                className="w-full bg-transparent text-[12px] text-fg placeholder:text-fg/62 focus:outline-none"
               />
             </label>
             <Seg options={['All', 'Milan', 'Brescia', 'Verona']} value={wh} onChange={setWh} interactive={interactive} />
           </div>
-          <div className="min-h-0 flex-1 overflow-hidden rounded-xl border border-white/[0.06]">
+          <div className="min-h-0 flex-1 overflow-hidden rounded-xl border border-fg/[0.09]">
             <table className="w-full text-left text-[12.5px]">
-              <thead className="bg-white/[0.025] text-[11px] uppercase tracking-wide text-white/58">
+              <thead className="bg-fg/[0.025] text-[11px] uppercase tracking-wide text-fg/64">
                 <tr>
                   {['SKU', 'Item', 'Warehouse', 'On hand', 'Reorder pt.', 'Value', 'Status'].map((h) => (
                     <th key={h} className="px-4 py-2.5 font-medium">{h}</th>
@@ -195,12 +195,12 @@ export function NexusERPPreview({ view = 'dashboard', onViewChange, interactive 
                 {rows.map((s) => {
                   const st = stockStatus(s.qty, s.reorder)
                   return (
-                    <tr key={s.sku} className="border-t border-white/[0.05] hover:bg-white/[0.02]">
-                      <td className="px-4 py-2.5 font-mono text-[11.5px] text-white/50">{s.sku}</td>
-                      <td className="px-4 py-2.5 text-white/90">{s.name}</td>
-                      <td className="px-4 py-2.5 text-white/60">{s.wh}</td>
+                    <tr key={s.sku} className="border-t border-fg/[0.08] hover:bg-fg/[0.02]">
+                      <td className="px-4 py-2.5 font-mono text-[11.5px] text-fg/60">{s.sku}</td>
+                      <td className="px-4 py-2.5 text-fg/90">{s.name}</td>
+                      <td className="px-4 py-2.5 text-fg/66">{s.wh}</td>
                       <td className="px-4 py-2.5 tabular-nums">{fmt(s.qty)}</td>
-                      <td className="px-4 py-2.5 tabular-nums text-white/50">{fmt(s.reorder)}</td>
+                      <td className="px-4 py-2.5 tabular-nums text-fg/60">{fmt(s.reorder)}</td>
                       <td className="px-4 py-2.5 tabular-nums">{eur(s.value)}</td>
                       <td className="px-4 py-2.5"><Status tone={st.tone}>{st.label}</Status></td>
                     </tr>
@@ -208,7 +208,7 @@ export function NexusERPPreview({ view = 'dashboard', onViewChange, interactive 
                 })}
                 {rows.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="px-4 py-10 text-center text-white/58">No items match your filters.</td>
+                    <td colSpan={7} className="px-4 py-10 text-center text-fg/64">No items match your filters.</td>
                   </tr>
                 )}
               </tbody>
@@ -226,34 +226,34 @@ export function NexusERPPreview({ view = 'dashboard', onViewChange, interactive 
           />
           <div className="mb-4 grid grid-cols-4 gap-3">
             {[
-              ['Awaiting approval', pos.filter((p) => p.status === 'Pending').length, '#f5b84b'],
+              ['Awaiting approval', pos.filter((p) => p.status === 'Pending').length, '#b45309'],
               ['Approved', pos.filter((p) => p.status === 'Approved').length, HUE],
-              ['In transit value', eur(pos.filter((p) => p.status !== 'Received').reduce((s, p) => s + p.total, 0)), '#a78bff'],
-              ['Supplier on-time rate', '94.2%', '#3ecf8e'],
+              ['In transit value', eur(pos.filter((p) => p.status !== 'Received').reduce((s, p) => s + p.total, 0)), '#6a3fe0'],
+              ['Supplier on-time rate', '94.2%', '#0d8050'],
             ].map(([l, v, c]) => (
               <Panel key={l as string}>
-                <p className="text-[11.5px] text-white/60">{l}</p>
+                <p className="text-[11.5px] text-fg/66">{l}</p>
                 <p className="mt-1 text-[20px] font-semibold tabular-nums" style={{ color: c as string }}>{v}</p>
               </Panel>
             ))}
           </div>
-          <div className="overflow-hidden rounded-xl border border-white/[0.06]">
+          <div className="overflow-hidden rounded-xl border border-fg/[0.09]">
             <table className="w-full text-left text-[12.5px]">
-              <thead className="bg-white/[0.025] text-[11px] uppercase tracking-wide text-white/58">
+              <thead className="bg-fg/[0.025] text-[11px] uppercase tracking-wide text-fg/64">
                 <tr>
                   {['PO', 'Supplier', 'Lines', 'Total', 'ETA', 'Status', ''].map((h) => (
-                    <th key={h} className="px-4 py-2.5 font-medium">{h}</th>
+                    <th key={h} className="px-4 py-2.5 font-medium">{h || <span className="sr-only">Actions</span>}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {pos.map((p) => (
-                  <tr key={p.id} className="border-t border-white/[0.05]">
-                    <td className="px-4 py-3 font-mono text-[11.5px] text-white/60">{p.id}</td>
-                    <td className="px-4 py-3 text-white/90">{p.supplier}</td>
-                    <td className="px-4 py-3 tabular-nums text-white/60">{p.items}</td>
+                  <tr key={p.id} className="border-t border-fg/[0.08]">
+                    <td className="px-4 py-3 font-mono text-[11.5px] text-fg/66">{p.id}</td>
+                    <td className="px-4 py-3 text-fg/90">{p.supplier}</td>
+                    <td className="px-4 py-3 tabular-nums text-fg/66">{p.items}</td>
                     <td className="px-4 py-3 tabular-nums">{eur(p.total)}</td>
-                    <td className="px-4 py-3 text-white/60">{p.eta}</td>
+                    <td className="px-4 py-3 text-fg/66">{p.eta}</td>
                     <td className="px-4 py-3">
                       <Status tone={p.status === 'Pending' ? 'amber' : p.status === 'Approved' ? 'blue' : p.status === 'Received' ? 'green' : 'violet'}>
                         {p.status}
@@ -265,13 +265,13 @@ export function NexusERPPreview({ view = 'dashboard', onViewChange, interactive 
                           type="button"
                           tabIndex={interactive ? 0 : -1}
                           onClick={() => setPos((all) => all.map((x) => (x.id === p.id ? { ...x, status: 'Approved' } : x)))}
-                          className="rounded-md px-2.5 py-1 text-[11.5px] font-medium text-black transition hover:brightness-110"
+                          className="rounded-md px-2.5 py-1 text-[11.5px] font-medium text-white transition hover:brightness-110"
                           style={{ background: HUE }}
                         >
                           Approve
                         </button>
                       ) : (
-                        <span className="text-[11px] text-white/50">—</span>
+                        <span className="text-[11px] text-fg/60">—</span>
                       )}
                     </td>
                   </tr>

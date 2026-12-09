@@ -56,19 +56,19 @@ export function AreaChart({
       </defs>
       {grid &&
         [0.25, 0.5, 0.75].map((t) => (
-          <line key={t} x1="0" x2={width} y1={height * t} y2={height * t} stroke="rgba(255,255,255,0.06)" strokeDasharray="3 5" />
+          <line key={t} x1="0" x2={width} y1={height * t} y2={height * t} stroke="rgba(15,20,30,0.06)" strokeDasharray="3 5" />
         ))}
-      {compare && <path d={smoothPath(norm(compare))} fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="1.5" strokeDasharray="4 4" />}
+      {compare && <path d={smoothPath(norm(compare))} fill="none" stroke="rgba(15,20,30,0.22)" strokeWidth="1.5" strokeDasharray="4 4" />}
       <path d={`${line} L${width},${height} L0,${height} Z`} fill={`url(#g${id})`} />
       <path d={line} fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" />
-      <circle cx={pts[pts.length - 1][0]} cy={pts[pts.length - 1][1]} r="4" fill={color} stroke="#0b0d10" strokeWidth="2" />
+      <circle cx={pts[pts.length - 1][0]} cy={pts[pts.length - 1][1]} r="4" fill={color} stroke="#ffffff" strokeWidth="2" />
       {labels &&
         labels.map((l, i) => (
           <text
             key={l + i}
             x={(i / (labels.length - 1)) * width}
             y={height + 18}
-            fill="rgba(255,255,255,0.35)"
+            fill="rgba(15,20,30,0.55)"
             fontSize="10.5"
             fontFamily="Geist Mono Variable, monospace"
             textAnchor={i === 0 ? 'start' : i === labels.length - 1 ? 'end' : 'middle'}
@@ -144,7 +144,7 @@ export function Donut({
   return (
     <div className="relative" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" aria-hidden="true">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={thickness} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(15,20,30,0.06)" strokeWidth={thickness} />
         {segments.map((s, i) => {
           const len = (s.value / total) * c
           const el = (
@@ -170,7 +170,7 @@ export function Donut({
   )
 }
 
-export function Ring({ value, color, size = 80, thickness = 9, track = 'rgba(255,255,255,0.08)' }: { value: number; color: string; size?: number; thickness?: number; track?: string }) {
+export function Ring({ value, color, size = 80, thickness = 9, track = 'rgba(15,20,30,0.08)' }: { value: number; color: string; size?: number; thickness?: number; track?: string }) {
   const r = (size - thickness) / 2
   const c = 2 * Math.PI * r
   return (
