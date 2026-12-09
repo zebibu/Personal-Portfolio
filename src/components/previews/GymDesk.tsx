@@ -37,7 +37,7 @@ const initialMembers: Member[] = [
 const status = (d: number) => (d < 0 ? 'expired' : d <= 7 ? 'expiring' : 'active')
 const statusTone = { active: 'green', expiring: 'amber', expired: 'red' } as const
 const statusLabel = { active: 'Active', expiring: 'Expiring', expired: 'Expired' }
-const left = (d: number) => (d < 0 ? `Expired ${-d}d ago` : d === 0 ? 'Expires today' : `${d} days left`)
+const left = (d: number) => (d < 0 ? `Expired ${-d}d ago` : d === 0 ? 'Expires today' : d === 1 ? '1 day left' : `${d} days left`)
 
 export function GymDeskPreview({ view = 'overview', onViewChange, interactive }: PreviewProps) {
   const [members, setMembers] = useState(initialMembers)
@@ -117,7 +117,7 @@ export function GymDeskPreview({ view = 'overview', onViewChange, interactive }:
           </div>
           <div className="grid min-h-0 flex-1 grid-cols-[1.25fr_1fr] gap-3">
             <Panel title="Check-ins by hour · today">
-              <BarChart data={[4, 12, 18, 9, 6, 5, 7, 14, 22, 26, 15, 6]} color={HUE} height={190} highlight={9} />
+              <div className="h-[190px]"><BarChart data={[4, 12, 18, 9, 6, 5, 7, 14, 22, 26, 15, 6]} color={HUE} height={190} highlight={9} /></div>
               <div className="mt-1 flex justify-between font-mono text-[10px] text-fg/62">
                 <span>06:00</span><span>12:00</span><span>17:00</span><span>22:00</span>
               </div>
