@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { GitHubIcon, Icon } from '@/components/ui/Icon'
-import { ProductPreview } from '@/components/ui/ProductPreview'
+import { ProjectVisual } from '@/components/ui/ProductPreview'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Tag } from '@/components/ui/Tag'
@@ -13,8 +13,8 @@ import { useMediaQuery } from '@/lib/useMediaQuery'
 
 const groups = {
   All: () => true,
-  'Business systems': (p: Project) => ['nexus-erp', 'clientflow', 'factory-os', 'workspace', 'logitrack'].includes(p.slug),
-  'Commerce & web': (p: Project) => ['marketly', 'buildora'].includes(p.slug),
+  'Business systems': (p: Project) => ['restaurant-os', 'nexus-erp', 'clientflow', 'factory-os', 'workspace', 'logitrack'].includes(p.slug),
+  'Commerce & web': (p: Project) => ['shemeta', 'guzo', 'marketly', 'buildora'].includes(p.slug),
   Mobile: (p: Project) => p.platform === 'mobile',
 } as const
 type Group = keyof typeof groups
@@ -25,6 +25,7 @@ function ProjectRow({ project, flip }: { project: Project; flip: boolean }) {
   const desktop = useMediaQuery('(min-width: 1024px)')
   const y = useTransform(scrollYProgress, [0, 1], desktop ? [50, -50] : [0, 0])
   const href = `/projects/${project.slug}`
+  const live = project.kind === 'live'
 
   return (
     <motion.article
@@ -43,13 +44,20 @@ function ProjectRow({ project, flip }: { project: Project; flip: boolean }) {
             <span className="font-mono text-sm text-accent">{project.index}</span>
             <span className="h-px w-8 bg-line-strong" aria-hidden="true" />
             <span className="eyebrow">{project.category}</span>
+            {live ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/[0.08] px-2 py-0.5 text-[11px] font-medium text-[#0a6e45]">
+                <span className="size-1.5 rounded-full bg-success" aria-hidden="true" /> Live
+              </span>
+            ) : (
+              <span className="rounded-full border border-line-strong px-2 py-0.5 text-[11px] text-muted">Concept</span>
+            )}
           </div>
           <h3 id={`p-${project.slug}`} className="mt-5 text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.045em]">
             {project.name}
           </h3>
           <p className="mt-3 text-lg text-fg/90">{project.tagline}</p>
           <p className="mt-4 leading-relaxed text-muted">{project.summary}</p>
-          <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Proposed technology stack">
+          <ul className="mt-6 flex flex-wrap gap-1.5" aria-label={live ? 'Technology stack' : 'Proposed technology stack'}>
             {project.stack.slice(0, 6).map((s) => (
               <li key={s}><Tag>{s}</Tag></li>
             ))}
@@ -59,12 +67,14 @@ function ProjectRow({ project, flip }: { project: Project; flip: boolean }) {
               View case study
               <Icon name="arrowRight" size={15} className="transition-transform duration-300 group-hover:translate-x-0.5" />
             </Link>
-            <Link to={`${href}#demo`} className="inline-flex items-center gap-1.5 text-sm text-muted transition hover:text-fg">
-              <Icon name="play" size={14} /> Interactive demo
-            </Link>
+            {!live && (
+              <Link to={`${href}#demo`} className="inline-flex items-center gap-1.5 text-sm text-muted transition hover:text-fg">
+                <Icon name="play" size={14} /> Interactive demo
+              </Link>
+            )}
             {project.links.live && (
               <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-muted transition hover:text-fg">
-                <Icon name="external" size={14} /> Live
+                <Icon name="external" size={14} /> {live ? 'Visit live site' : 'Live'}
               </a>
             )}
             {project.links.github && (
@@ -84,7 +94,7 @@ function ProjectRow({ project, flip }: { project: Project; flip: boolean }) {
             style={{ background: `radial-gradient(closest-side, ${project.hue}40, transparent)` }}
           />
           <div className="transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.01]">
-            <ProductPreview slug={project.slug} />
+            <ProjectVisual project={project} />
           </div>
           <Link to={href} tabIndex={-1} aria-hidden="true" className="absolute inset-0 z-10 rounded-xl" />
           <span className="pointer-events-none absolute right-4 top-12 z-20 inline-flex translate-y-2 items-center gap-1.5 rounded-full bg-fg px-3 py-1.5 text-xs font-medium text-bg opacity-0 shadow-xl transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
@@ -110,7 +120,7 @@ export function Projects() {
             index="02"
             eyebrow="Selected projects"
             title="Products companies actually need."
-            description="Eight product concepts across ERP, CRM, manufacturing, commerce, logistics and mobile, each with a full case study and a working interactive demo. They are portfolio concepts built on realistic demo data, not client engagements."
+            description="Three live projects (RestaurantOS, the Shemeta marketplace and the GUZO website), followed by eight product concepts across ERP, CRM, manufacturing, commerce, logistics and mobile. Every project has a full case study. Concepts are labelled as such: each has a working interactive demo built on realistic demo data, and none is a client engagement."
           />
           <Reveal delay={0.1}>
             <div role="tablist" aria-label="Filter projects" className="scrollbar-none -mx-1 flex max-w-full gap-1.5 overflow-x-auto rounded-full border border-line bg-fg/[0.02] p-1">

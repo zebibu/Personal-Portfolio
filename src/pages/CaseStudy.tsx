@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { previews } from '@/components/previews'
 import { GitHubIcon, Icon } from '@/components/ui/Icon'
-import { ProductPreview } from '@/components/ui/ProductPreview'
+import { ProductPreview, ProjectVisual, ShotView } from '@/components/ui/ProductPreview'
 import { Reveal, RevealItem, Stagger } from '@/components/ui/Reveal'
 import { SplitText } from '@/components/ui/SplitText'
 import { Tag } from '@/components/ui/Tag'
@@ -17,7 +17,7 @@ const toc = [
   { id: 'problem', label: 'Business problem' },
   { id: 'solution', label: 'Solution' },
   { id: 'features', label: 'Main features' },
-  { id: 'demo', label: 'Interactive demo' },
+  { id: 'demo', label: 'Demo' },
   { id: 'architecture', label: 'Architecture' },
   { id: 'design', label: 'UI/UX decisions' },
   { id: 'screens', label: 'Screens' },
@@ -58,19 +58,23 @@ export function CaseStudy() {
   const idx = projects.findIndex((p) => p.slug === slug)
   const project = projects[idx]
   const entry = previews[slug]
-  const [demoView, setDemoView] = useState(entry?.cover ?? '')
+  const live = project?.kind === 'live'
+  const views = entry?.views ?? project?.shots?.map((s) => ({ id: s.id, label: s.label })) ?? []
+  const cover = entry?.cover ?? views[0]?.id ?? ''
+  const [demoView, setDemoView] = useState(cover)
   const { scrollTo } = useSmoothScroll()
   const active = useActiveToc()
 
   useEffect(() => {
-    if (entry) setDemoView(entry.cover)
-  }, [slug, entry])
+    setDemoView(cover)
+  }, [slug, cover])
 
-  if (!project || !entry) return <NotFound />
+  if (!project || (!entry && !project.shots?.length)) return <NotFound />
 
   const prev = projects[(idx - 1 + projects.length) % projects.length]
   const next = projects[(idx + 1) % projects.length]
-  const otherViews = entry.views.filter((v) => v.id !== entry.cover)
+  const otherViews = views.filter((v) => v.id !== cover)
+  const shotFor = (id: string) => project.shots?.find((s) => s.id === id)
 
   return (
     <article className="relative">
@@ -88,7 +92,13 @@ export function CaseStudy() {
             <span className="font-mono text-sm text-accent">{project.index}</span>
             <span className="h-px w-8 bg-line-strong" aria-hidden="true" />
             <span className="eyebrow">{project.category}</span>
-            <span className="rounded-full border border-warning/30 bg-warning/[0.08] px-2.5 py-0.5 text-xs text-warning">Portfolio concept</span>
+            {live ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/[0.08] px-2.5 py-0.5 text-xs text-[#0a6e45]">
+                <span className="size-1.5 rounded-full bg-success" aria-hidden="true" /> Live project
+              </span>
+            ) : (
+              <span className="rounded-full border border-warning/30 bg-warning/[0.08] px-2.5 py-0.5 text-xs text-warning">Portfolio concept</span>
+            )}
           </div>
           <SplitText as="h1" text={project.name} delay={0.1} className="mt-5 text-[clamp(3rem,9vw,7rem)] font-semibold leading-[0.95] tracking-[-0.055em]" />
           <p className="enter mt-6 max-w-2xl text-xl leading-relaxed text-muted sm:text-2xl" style={{ animationDelay: '0.3s' }}>
@@ -102,18 +112,20 @@ export function CaseStudy() {
             </div>
             <div>
               <dt className="eyebrow">Role</dt>
-              <dd className="mt-2 text-sm">Product design & full-stack development</dd>
+              <dd className="mt-2 text-sm">{project.role ?? 'Product design & full-stack development'}</dd>
             </div>
             <div>
               <dt className="eyebrow">Status</dt>
-              <dd className="mt-2 text-sm">Concept with interactive prototype</dd>
+              <dd className="mt-2 text-sm">{project.status ?? 'Concept with interactive prototype'}</dd>
             </div>
             <div>
               <dt className="eyebrow">Links</dt>
               <dd className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                <a href="#demo" onClick={(e) => { e.preventDefault(); scrollTo('#demo') }} className="inline-flex items-center gap-1.5 underline decoration-line-strong underline-offset-4 hover:decoration-accent">
-                  <Icon name="play" size={13} /> Demo
-                </a>
+                {!live && (
+                  <a href="#demo" onClick={(e) => { e.preventDefault(); scrollTo('#demo') }} className="inline-flex items-center gap-1.5 underline decoration-line-strong underline-offset-4 hover:decoration-accent">
+                    <Icon name="play" size={13} /> Demo
+                  </a>
+                )}
                 {project.links.live && <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 underline underline-offset-4">Live <Icon name="arrowUpRight" size={13} /></a>}
                 {project.links.github && <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 underline underline-offset-4"><GitHubIcon size={13} /> Code</a>}
               </dd>
@@ -127,7 +139,7 @@ export function CaseStudy() {
             className="relative mt-14"
           >
             <div aria-hidden="true" className="absolute -inset-10 -z-10 rounded-[48px] opacity-60 blur-3xl" style={{ background: `radial-gradient(closest-side, ${project.hue}35, transparent)` }} />
-            <ProductPreview slug={project.slug} lazy={false} />
+            <ProjectVisual project={project} lazy={false} />
           </motion.div>
         </div>
       </header>
@@ -156,7 +168,7 @@ export function CaseStudy() {
             <Reveal delay={0.1}>
               <p className="mt-6 max-w-3xl rounded-xl border border-line bg-fg/[0.02] p-4 text-sm text-muted">
                 <Icon name="alert" size={14} className="mr-1.5 inline -translate-y-px text-warning" />
-                This is a portfolio concept that shows how I approach a real business problem. It was not built for a client. All data in the demo is fictional.
+                {project.note ?? 'This is a portfolio concept that shows how I approach a real business problem. It was not built for a client. All data in the demo is fictional.'}
               </p>
             </Reveal>
           </Block>
@@ -197,17 +209,24 @@ export function CaseStudy() {
             </Stagger>
           </Block>
 
-          <Block id="demo" num="05" title="Interactive demo">
+          <Block id="demo" num="05" title={live ? 'See it live' : 'Interactive demo'}>
             <Reveal>
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
-                  <h3 className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">Try it yourself</h3>
+                  <h3 className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">{live ? 'Screens from the live site' : 'Try it yourself'}</h3>
                   <p className="mt-2 max-w-xl text-muted">
-                    A working prototype with realistic demo data. Use the tabs or the in-app navigation, and click around: the filters, buttons and forms all work.
+                    {live
+                      ? 'Screenshots taken from the deployed site. Switch between them with the tabs, or open the live site to explore it yourself.'
+                      : 'A working prototype with realistic demo data. Use the tabs or the in-app navigation, and click around: the filters, buttons and forms all work.'}
                   </p>
+                  {live && project.links.live && (
+                    <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full bg-fg px-4 py-2 text-sm font-medium text-bg transition hover:bg-fg/85">
+                      Open the live site <Icon name="arrowUpRight" size={14} />
+                    </a>
+                  )}
                 </div>
                 <div role="tablist" aria-label={`${project.name} screens`} className="scrollbar-none flex max-w-full shrink-0 gap-1 overflow-x-auto rounded-full border border-line bg-fg/[0.02] p-1">
-                  {entry.views.map((v) => (
+                  {views.map((v) => (
                     <button
                       key={v.id}
                       type="button"
@@ -225,9 +244,13 @@ export function CaseStudy() {
               </div>
             </Reveal>
             <Reveal delay={0.08}>
-              <div id="demo-panel" role="tabpanel" aria-label={`${project.name} interactive prototype`} className="mt-8">
-                <ProductPreview slug={project.slug} view={demoView} onViewChange={setDemoView} interactive />
-                {project.platform === 'web' && <p className="mt-3 flex items-center gap-2 text-xs text-subtle md:hidden">
+              <div id="demo-panel" role="tabpanel" aria-label={live ? `${project.name} screenshots` : `${project.name} interactive prototype`} className="mt-8">
+                {entry ? (
+                  <ProductPreview slug={project.slug} view={demoView} onViewChange={setDemoView} interactive />
+                ) : (
+                  shotFor(demoView) && <ShotView shot={shotFor(demoView)!} name={project.name} eager />
+                )}
+                {project.platform === 'web' && !live && <p className="mt-3 flex items-center gap-2 text-xs text-subtle md:hidden">
                   <Icon name="layout" size={13} /> Designed for desktop. It still works here, but it's best viewed on a larger screen.
                 </p>}
               </div>
@@ -267,11 +290,11 @@ export function CaseStudy() {
                 </ul>
               </Reveal>
               <Reveal delay={0.06}>
-                <h3 id="stack" className="font-medium">Proposed technology stack</h3>
+                <h3 id="stack" className="font-medium">{live ? 'Technology stack' : 'Proposed technology stack'}</h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {project.stack.map((s) => <li key={s}><Tag className="px-3 py-1.5 text-xs">{s}</Tag></li>)}
                 </ul>
-                <p className="mt-4 text-xs text-subtle">The demo on this page is built with React, TypeScript and Tailwind CSS.</p>
+                {!live && <p className="mt-4 text-xs text-subtle">The demo on this page is built with React, TypeScript and Tailwind CSS.</p>}
               </Reveal>
             </div>
           </Block>
@@ -294,11 +317,11 @@ export function CaseStudy() {
               {otherViews.map((v, i) => (
                 <Reveal key={v.id} delay={i * 0.06}>
                   <figure>
-                    <ProductPreview slug={project.slug} view={v.id} />
+                    <ProjectVisual project={project} view={v.id} />
                     <figcaption className="mt-3 flex items-center justify-between text-sm text-muted">
                       {v.label}
                       <button type="button" onClick={() => { setDemoView(v.id); scrollTo('#demo') }} className="inline-flex items-center gap-1 text-subtle transition hover:text-fg">
-                        Open in demo <Icon name="arrowUp" size={13} />
+                        {live ? 'Show above' : 'Open in demo'} <Icon name="arrowUp" size={13} />
                       </button>
                     </figcaption>
                   </figure>
@@ -323,7 +346,7 @@ export function CaseStudy() {
           <Block id="outcomes" num="10" title="Results & outcomes">
             <Reveal>
               <p className="max-w-2xl text-muted">
-                As a concept, this project has no production results to report, and I won't invent any. These are the metrics I would use to measure success in a real deployment:
+                {project.outcomesIntro ?? "As a concept, this project has no production results to report, and I won't invent any. These are the metrics I would use to measure success in a real deployment:"}
               </p>
             </Reveal>
             <Stagger className="mt-6 grid gap-3 md:grid-cols-3">

@@ -1,18 +1,34 @@
 /**
- * SELECTED PROJECTS — eight product concepts.
+ * SELECTED PROJECTS
  *
- * These are portfolio concepts: designed and prototyped to demonstrate
- * product thinking and engineering, not software delivered to real clients.
- * The site labels them clearly as such. Add `links.github` / `links.live`
- * when a repository or deployment exists and the buttons appear automatically.
+ * Two kinds of project, labelled clearly on the site:
+ * - `kind: 'live'`: real, deployed work, shown with screenshots of the live site.
+ * - concepts (the default): designed and prototyped to demonstrate product
+ *   thinking and engineering, with an interactive demo built into this site.
+ *   They are not software delivered to real clients.
+ * Add `links.github` / `links.live` when a repository or deployment exists and
+ * the buttons appear automatically.
  */
 
 export type Feature = { title: string; body: string }
 export type ArchLayer = { name: string; items: string[] }
+/** A screenshot of a live project. `url` is the address shown in the browser chrome. */
+export type Shot = { id: string; label: string; src: string; width: number; height: number; url: string; device?: 'phone' }
 
 export type Project = {
   slug: string
   index: string
+  /** 'live' = real, deployed work. Omitted = portfolio concept. */
+  kind?: 'live' | 'concept'
+  /** Screenshots, used for live projects in place of a built-in demo. */
+  shots?: Shot[]
+  /** Overrides for the case-study header (defaults suit concepts). */
+  role?: string
+  status?: string
+  /** Note shown under the overview. */
+  note?: string
+  /** Lead-in for the outcomes section. */
+  outcomesIntro?: string
   name: string
   category: string
   platform: 'web' | 'mobile'
@@ -35,8 +51,246 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: 'nexus-erp',
+    slug: 'restaurant-os',
     index: '01',
+    kind: 'live',
+    name: 'RestaurantOS',
+    category: 'Restaurant & Hospitality ERP + CRM',
+    platform: 'web',
+    tagline: 'Run the whole restaurant (floor, kitchen, stock and guests) from one system.',
+    summary:
+      'A multi-role restaurant ERP + CRM: POS, kitchen display, floor plan, reservations, inventory, purchasing, CRM and finance, plus guest sites for booking, QR ordering and payment. Live as a frontend prototype with simulated data.',
+    hue: '#1f6f5a',
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Zustand', 'React Router', 'Recharts', 'Framer Motion'],
+    links: { live: 'https://restaurant-hospitality-erp-crm-saas.vercel.app/' },
+    role: 'Product design & frontend development',
+    status: 'Live frontend prototype',
+    note: 'This is a working frontend prototype, live on Vercel. The restaurant (Ristorante Bella Vista, Brescia), its staff and guests are fictional, there is no backend, and no real payments are processed.',
+    outcomesIntro:
+      'The prototype has not been used by a real restaurant yet, so there are no production results to report, and I won’t invent any. These are the measures I would track in a pilot:',
+    shots: [
+      { id: 'dashboard', label: 'Owner dashboard', src: '/images/work/restaurantos/dashboard.webp', width: 1800, height: 1125, url: 'restaurant-hospitality-erp-crm-saas.vercel.app/app/overview' },
+      { id: 'pos', label: 'Point of sale', src: '/images/work/restaurantos/pos.webp', width: 1800, height: 1125, url: 'restaurant-hospitality-erp-crm-saas.vercel.app/app/sales' },
+      { id: 'kitchen', label: 'Kitchen display', src: '/images/work/restaurantos/kitchen.webp', width: 1800, height: 1125, url: 'restaurant-hospitality-erp-crm-saas.vercel.app/app/kitchen' },
+      { id: 'floor', label: 'Floor plan', src: '/images/work/restaurantos/floor.webp', width: 1800, height: 1125, url: 'restaurant-hospitality-erp-crm-saas.vercel.app/app/floor' },
+      { id: 'crm', label: 'Guest CRM', src: '/images/work/restaurantos/crm.webp', width: 1800, height: 1125, url: 'restaurant-hospitality-erp-crm-saas.vercel.app/app/customers' },
+      { id: 'guest', label: 'QR ordering (guest)', src: '/images/work/restaurantos/guest.webp', width: 780, height: 1688, url: 'restaurant-hospitality-erp-crm-saas.vercel.app/guest/order/T2', device: 'phone' },
+    ],
+    overview:
+      'RestaurantOS is a fully interactive prototype of a restaurant management SaaS, shown with the fictional Ristorante Bella Vista in Brescia. It is two websites that share one codebase: a staff site for the owner, managers, waiters, cashier and kitchen, and a guest site for booking a table, ordering from a table QR code and paying the bill. Every screen works against one shared store, so an order sent from a table appears on the kitchen display, updates the waiter’s table and, once paid, deducts stock through the recipes, updates the guest’s CRM profile and posts a finance entry.',
+    problem:
+      'Independent restaurants often run service on a patchwork of tools: a till, paper tickets for the kitchen, a booking book or app, spreadsheets for stock and suppliers, and nothing that remembers the guest. Information is re-keyed between them, and the owner sees the night’s numbers only after closing.',
+    problemPoints: [
+      'Orders reach the kitchen on paper, so timing and priority get lost in a rush.',
+      'Stock is counted by hand and reorders happen when something runs out.',
+      'Bookings, walk-ins and table status live in different places.',
+      'Guest history, preferences and loyalty are not captured anywhere.',
+    ],
+    solution:
+      'One system where every role works on the same live data. Owner, manager, waiter, cashier and kitchen each sign in to their own screens and permissions, and guests use public pages with no app or account. The table-service loop is connected end to end: QR order → kitchen queue → waiter pick-up → bill → payment → stock, CRM and finance.',
+    features: [
+      { title: 'Role-based workspaces', body: 'Owner, manager, waiter, cashier and kitchen roles, each with its own navigation, home screen and permissions.' },
+      { title: 'Point of sale', body: 'Dine-in, takeaway and delivery orders with modifiers, discounts, VAT, service charge, split bills and tips (payments simulated).' },
+      { title: 'Kitchen display', body: 'Tablet-first, high-contrast ticket board with timers, priority, item check-off and a call to the waiter when food is ready.' },
+      { title: 'Floor plan & waiter sections', body: '15 tables across three areas with live status; managers assign tables to waiters, who see only their own section.' },
+      { title: 'Reservations', body: 'Timeline, list and calendar views with conflict warnings, table assignment and check-in.' },
+      { title: 'Inventory & purchasing', body: 'Recipe-based stock deduction, waste log and valuation; low stock opens a pre-filled purchase order.' },
+      { title: 'Guest CRM & loyalty', body: 'Segments, loyalty tiers and points, visit history, favourite dishes and predicted lifetime value.' },
+      { title: 'Finance & reports', body: 'Simulated P&L, VAT position and cost breakdown, plus ten ready-made reports with CSV export and print.' },
+      { title: 'QR ordering & live status', body: 'Guests scan the table code, order from their phone, follow each round from kitchen to table, call the waiter and pay.' },
+    ],
+    architecture: {
+      layers: [
+        { name: 'Staff site', items: ['React 19 + TypeScript (strict)', 'Lazy-loaded route per module', 'Role-based navigation & permissions'] },
+        { name: 'Guest site', items: ['Separate Vite app under /guest/', 'Booking, order-at-table & pay pages', 'Mobile-first, no sign-up'] },
+        { name: 'Shared package', items: ['Data model & fictional seed data', 'UI kit & design tokens', 'VAT and food-cost calculations'] },
+        { name: 'State', items: ['Zustand + immer store', 'Persisted in localStorage', 'Cross-tab sync via storage events'] },
+      ],
+      notes: [
+        'The two sites are built separately (neither bundle contains the other’s pages) and deployed side by side on one Vercel address.',
+        'Sharing one address lets them share browser storage, so a guest order shows up on the kitchen display straight away.',
+        'Historical sales come from a deterministic simulator seeded by date, blended with the orders you actually take in the prototype.',
+        'Responsive from 360 px to wide desktop, with a ⌘K command palette, keyboard focus styles, reduced-motion support and print styles for receipts.',
+      ],
+    },
+    decisions: [
+      { title: 'A home screen per role', body: 'Each role lands where its work is: the owner on KPIs, the waiter on their tables, the kitchen on the ticket queue, the cashier on bill requests.' },
+      { title: 'Readable from across the kitchen', body: 'The kitchen display uses large type, high contrast and colour-coded timers, so cooks can read it at a glance from the pass.' },
+      { title: 'No app for guests', body: 'The table QR code opens a mobile menu with allergens, live order status, a call-the-waiter button and payment, with no download or account.' },
+    ],
+    challenges: [
+      { title: 'Keeping every screen in sync without a backend', body: 'All roles read and write one persisted store, and storage events push changes to other open tabs, so the kitchen, waiter, cashier and guest views update together. Concurrent edits are last-write-wins, which is a documented limitation.' },
+      { title: 'Modelling the full service loop', body: 'An order moves through queued → cooking → ready → picked up → served → bill → paid, and each step is visible to the right people: the guest’s phone, the kitchen display, the waiter and the cashier.' },
+      { title: 'Demo data that stays believable', body: 'Sales history is generated deterministically from the date and the demo re-seeds on a new day, so times such as “seated 25 min ago” always look right.' },
+    ],
+    metrics: [
+      'Average kitchen ticket time.',
+      'Table turn time during peak service.',
+      'Food cost as a share of sales against target.',
+      'Repeat-guest rate from the CRM.',
+    ],
+  },
+  {
+    slug: 'guzo',
+    index: '02',
+    kind: 'live',
+    name: 'GUZO',
+    category: 'Company Website · Delivery Platform',
+    platform: 'web',
+    tagline: 'The website for Ethiopia’s everyday delivery app.',
+    summary:
+      'A multilingual company website for GUZO, a food and package delivery platform live in Adama, with service pages, a delivery-area checker and sign-up forms for restaurants, shops and riders.',
+    hue: '#e8590c',
+    stack: ['HTML', 'CSS', 'JavaScript', 'JSON-LD', 'Vercel'],
+    links: { live: 'https://guzo-group.com/' },
+    role: 'Website design & development',
+    status: 'Live at guzo-group.com',
+    note: 'This is a live website. The screenshots on this page were taken from guzo-group.com.',
+    outcomesIntro:
+      'I don’t have traffic or conversion figures to share for this site, so I won’t quote any. These are the measures I would use to judge it:',
+    shots: [
+      { id: 'home', label: 'Home', src: '/images/work/guzo/home.webp', width: 1800, height: 1125, url: 'guzo-group.com' },
+      { id: 'services', label: 'Services', src: '/images/work/guzo/services.webp', width: 1800, height: 1125, url: 'guzo-group.com/#services' },
+      { id: 'partners', label: 'Partners & riders', src: '/images/work/guzo/partners.webp', width: 1800, height: 1125, url: 'guzo-group.com/#partners-riders' },
+      { id: 'cities', label: 'Cities & payments', src: '/images/work/guzo/cities.webp', width: 1800, height: 1125, url: 'guzo-group.com/#cities' },
+      { id: 'amharic', label: 'Amharic (mobile)', src: '/images/work/guzo/mobile-amharic.webp', width: 780, height: 1688, url: 'guzo-group.com/am', device: 'phone' },
+    ],
+    overview:
+      'GUZO (ጉዞ, “journey” in Amharic) is a delivery and transport platform made for Ethiopia: food and package delivery are live in Adama, with rides and more cities on the way. The website is GUZO’s public face. It explains the services to customers, recruits restaurants, shops and riders, and works in five languages.',
+    problem:
+      'A new delivery service has to earn trust with people used to phone calls and cash. Its website has to explain several services at once, speak to customers, businesses and riders, and work for visitors who read Amharic, Afaan Oromo, Tigrinya, Somali or English.',
+    problemPoints: [
+      'Three audiences (customers, merchants and riders) each need their own path.',
+      'English alone would leave out much of the audience.',
+      'Availability differs by city, so visitors need to know quickly whether GUZO delivers to them.',
+      'Some services are live and others are coming soon, and the difference has to be obvious.',
+    ],
+    solution:
+      'A hand-built static site in five languages. Each audience gets a clear path (get the app, register as a partner, apply to ride), a city checker in the hero answers “do you deliver here?”, and the partner and rider forms submit to the GUZO platform’s registration API.',
+    features: [
+      { title: 'Five languages', body: 'English, Amharic, Afaan Oromo, Tigrinya and Somali, each at its own URL with hreflang alternates.' },
+      { title: 'Delivery-area checker', body: 'Visitors enter a city or address in the hero to see whether GUZO delivers there yet.' },
+      { title: 'Service pages', body: 'Food and package delivery marked live; rides and large-item moves clearly marked as coming soon.' },
+      { title: 'Partner & rider sign-up', body: 'Validated registration forms for merchants and riders that submit to the GUZO platform.' },
+      { title: 'Business services', body: 'Sections for restaurants and shops, hotels and guest houses, and company travel.' },
+      { title: 'Local payments', body: 'A section showing the Ethiopian wallets and gateways customers already use, plus cash on delivery.' },
+      { title: 'Light & dark themes', body: 'A theme toggle in the header, with both themes styled throughout.' },
+      { title: 'Search & sharing', body: 'Per-language titles and descriptions, Open Graph tags and JSON-LD structured data.' },
+    ],
+    architecture: {
+      layers: [
+        { name: 'Pages', items: ['Static HTML per language', '/, /am, /om, /ti, /so', 'Semantic sections & skip link'] },
+        { name: 'Styling', items: ['Hand-written CSS', 'Light and dark themes', 'Noto Sans Ethiopic for Ge’ez script'] },
+        { name: 'Behaviour', items: ['Vanilla JavaScript', 'Language switch & city checker', 'Form validation'] },
+        { name: 'Platform', items: ['Forms post to GUZO’s registration API', 'Hosted on Vercel', 'Custom domain'] },
+      ],
+      notes: [
+        'No framework: the pages ship as plain HTML, CSS and JavaScript.',
+        'Ethiopic text uses Noto Sans Ethiopic alongside Outfit and Plus Jakarta Sans for Latin text.',
+        'Each language has its own URL with hreflang alternates, so search engines can serve the right version.',
+        'JSON-LD structured data and Open Graph tags describe the business for search results and link previews.',
+      ],
+    },
+    decisions: [
+      { title: 'Answer the first question first', body: 'The first thing most visitors want to know is whether GUZO delivers to them, so the city checker sits in the hero.' },
+      { title: 'One path per audience', body: 'Customers, merchants and riders each get their own call to action and section, instead of one generic sign-up.' },
+      { title: 'Local by default', body: 'Five languages, Ethiopic typography and familiar payment methods make the service feel built for Ethiopia, not translated for it.' },
+    ],
+    challenges: [
+      { title: 'Five languages, two scripts', body: 'Ge’ez and Latin text differ in shape and line length, so the layout and type have to hold up in every language, not just English.' },
+      { title: 'Live versus coming soon', body: 'Services and cities launch at different times, so every card carries a clear Live or Coming soon label.' },
+      { title: 'Forms that hand off to the platform', body: 'Partner and rider applications are validated in the browser before they are sent to the GUZO platform’s API.' },
+    ],
+    metrics: [
+      'App downloads that start from the website.',
+      'Partner and rider applications submitted.',
+      'Visits per language, to guide translation work.',
+      'City-checker searches for areas GUZO doesn’t serve yet, as a demand signal.',
+    ],
+  },
+  {
+    slug: 'shemeta',
+    index: '03',
+    kind: 'live',
+    name: 'Shemeta',
+    category: 'E-commerce Marketplace · Web & Mobile',
+    platform: 'web',
+    tagline: 'A second-hand marketplace built for Ethiopia.',
+    summary:
+      'Shemeta (ሸመታ) is a buy-and-sell marketplace for Ethiopia: listings, real-time chat with sellers, offers, checkout with local payment methods, a bilingual AI assistant, and web, admin and mobile clients on one shared API.',
+    hue: '#5d7430',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Zustand', 'TanStack Query', 'Node.js', 'Express', 'Socket.io', 'Supabase', 'React Native'],
+    links: { live: 'https://shemeta.et/' },
+    role: 'Full-stack design & development',
+    status: 'Live at shemeta.et',
+    note: 'This is a live product. The screenshots on this page were taken from shemeta.et.',
+    outcomesIntro:
+      'I don’t have usage or sales figures to share for Shemeta, so I won’t quote any. These are the measures I would use to judge it:',
+    shots: [
+      { id: 'home', label: 'Home', src: '/images/work/shemeta/home.webp', width: 1800, height: 975, url: 'shemeta.et' },
+      { id: 'amharic', label: 'Amharic', src: '/images/work/shemeta/home-am.webp', width: 1800, height: 975, url: 'shemeta.et' },
+      { id: 'assistant', label: 'ShemetaBot', src: '/images/work/shemeta/bot.webp', width: 1800, height: 1125, url: 'shemeta.et' },
+      { id: 'login', label: 'Sign in', src: '/images/work/shemeta/login.webp', width: 1800, height: 1125, url: 'shemeta.et/login' },
+      { id: 'register', label: 'Create account', src: '/images/work/shemeta/register.webp', width: 1800, height: 1125, url: 'shemeta.et/register' },
+      { id: 'mobile', label: 'Mobile (Amharic)', src: '/images/work/shemeta/mobile-am.webp', width: 780, height: 1328, url: 'shemeta.et', device: 'phone' },
+    ],
+    overview:
+      'Shemeta (ሸመታ, “shopping” in Amharic) is a marketplace where people in Ethiopia buy and sell second-hand goods: electronics, cars, property, furniture, fashion, services and jobs. It is a monorepo with one Express and Socket.io API behind four clients: the marketplace website, a separate admin website, an Expo mobile app and a courier app for deliveries.',
+    problem:
+      'Buying second-hand in Ethiopia usually happens through social media groups and phone calls. Listings are hard to search, prices are hard to compare, it is hard to know whether a seller can be trusted, and payment and delivery are arranged by hand.',
+    problemPoints: [
+      'Listings scattered across chats and groups, with no search or categories.',
+      'No way to check a seller before meeting them.',
+      'Payment and delivery agreed one conversation at a time.',
+      'Most tools are in English only.',
+    ],
+    solution:
+      'One marketplace with structured listings, search and categories, seller profiles and identity verification, chat and offers in real time, and a checkout that covers delivery and the payment methods people already use. The interface works in English, Amharic, Afaan Oromo and Tigrinya, on the web and on phones.',
+    features: [
+      { title: 'Listings by category', body: 'Dedicated listing flows for goods, cars, property, services and jobs, with photos stored in Supabase Storage.' },
+      { title: 'Real-time chat', body: 'Buyers and sellers message each other over Socket.io, with read receipts and notifications.' },
+      { title: 'Offers', body: 'Buyers make an offer on a listing; the seller accepts or declines it.' },
+      { title: 'Checkout & local payments', body: 'A delivery step and a payment step, with Telebirr, CBE Birr and Chapa among the options.' },
+      { title: 'Trust & verification', body: 'Seller profiles, ratings and an identity-verification flow, plus reporting for admins to review.' },
+      { title: 'ShemetaBot', body: 'An AI shopping assistant that answers in Amharic or English, backed by Hugging Face and Groq with an offline Amharic fallback.' },
+      { title: 'Four languages', body: 'English, Amharic, Afaan Oromo and Tigrinya through i18next, switchable from the header.' },
+      { title: 'Sign-in options', body: 'Passkeys, Google and Apple sign-in, or email and password, with JWT access and refresh tokens.' },
+      { title: 'Seller tools', body: 'Sales, purchases, statistics, wallet, favourites and notifications pages for each account.' },
+    ],
+    architecture: {
+      layers: [
+        { name: 'Clients', items: ['Marketplace web (React + Vite)', 'Admin website (separate deploy)', 'Expo mobile & courier apps'] },
+        { name: 'API', items: ['Node.js + Express', 'Socket.io for chat', 'Zod validation, Helmet, rate limiting'] },
+        { name: 'Data', items: ['Supabase PostgreSQL', 'Supabase Storage for images', 'SQL schema & migrations'] },
+        { name: 'Hosting', items: ['Web on Vercel (shemeta.et)', 'API on Render', 'Email and SMS notifications'] },
+      ],
+      notes: [
+        'Every client talks to the same REST API, so web, admin and mobile share one set of rules for listings, chat and orders.',
+        'The admin website is its own Vercel project, kept out of the public marketplace bundle.',
+        'Routes are lazy-loaded and server data is cached with TanStack Query.',
+        'The Amharic assistant tries hosted models first and falls back to an offline responder, so it always answers.',
+      ],
+    },
+    decisions: [
+      { title: 'One API, many clients', body: 'A single backend serves the website, admin site and mobile apps, so a rule changed once applies everywhere.' },
+      { title: 'Local first', body: 'Amharic and other Ethiopian languages, Ethiopic typography and local payment methods are part of the core product, not add-ons.' },
+      { title: 'Trust built into the flow', body: 'Verification, ratings, offers and in-app chat keep the whole deal on the platform instead of in private messages.' },
+    ],
+    challenges: [
+      { title: 'Several clients, one data model', body: 'The web, admin and mobile apps all read and write the same listings, chats and orders, so changes to the API have to keep every client working.' },
+      { title: 'Amharic AI', body: 'Good Amharic language models are scarce, so the assistant chains several providers and keeps an offline fallback.' },
+      { title: 'Real-time at small scale', body: 'Chat, offers and notifications have to arrive instantly without a large infrastructure budget.' },
+    ],
+    metrics: [
+      'Listings created per week, by category.',
+      'Share of chats that lead to an offer or order.',
+      'Repeat buyers and sellers.',
+      'Use of each language and of ShemetaBot.',
+    ],
+  },
+  {
+    slug: 'nexus-erp',
+    index: '04',
     name: 'NexusERP',
     category: 'Enterprise Resource Planning',
     platform: 'web',
@@ -99,7 +353,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'clientflow',
-    index: '02',
+    index: '05',
     name: 'ClientFlow',
     category: 'Customer Relationship Management',
     platform: 'web',
@@ -159,7 +413,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'factory-os',
-    index: '03',
+    index: '06',
     name: 'FactoryOS',
     category: 'Manufacturing & Production',
     platform: 'web',
@@ -220,7 +474,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'marketly',
-    index: '04',
+    index: '07',
     name: 'Marketly',
     category: 'E-commerce & Marketplace',
     platform: 'web',
@@ -282,7 +536,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'workspace',
-    index: '05',
+    index: '08',
     name: 'WorkSpace',
     category: 'Project & Workforce Management',
     platform: 'web',
@@ -342,7 +596,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'logitrack',
-    index: '06',
+    index: '09',
     name: 'LogiTrack',
     category: 'Logistics & Warehouse',
     platform: 'web',
@@ -401,7 +655,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'fittrack',
-    index: '07',
+    index: '10',
     name: 'FitTrack',
     category: 'Mobile Application',
     platform: 'mobile',
@@ -460,7 +714,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'buildora',
-    index: '08',
+    index: '11',
     name: 'Buildora',
     category: 'Corporate Website & Platform',
     platform: 'web',

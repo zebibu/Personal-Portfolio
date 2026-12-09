@@ -19,7 +19,7 @@ export function getMeta(pathname: string): PageMeta {
     if (project) {
       return {
         title: `${project.name} — ${project.category} case study | ${profile.shortName}`,
-        description: `${project.summary} A portfolio concept by ${profile.shortName}.`,
+        description: `${project.summary} ${project.kind === 'live' ? 'A live project' : 'A portfolio concept'} by ${profile.shortName}.`,
         path: clean,
       }
     }
