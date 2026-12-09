@@ -20,6 +20,7 @@ export const earlierWork: EarlierWork[] = [
     image: '/images/work/amazon-clone.webp',
     stack: ['React', 'Node.js', 'Firebase'],
     live: 'https://gorgeous-concha-ae7cb0.netlify.app/',
+    github: 'https://github.com/zebibu/AMAZON-CLONE',
   },
   {
     name: 'Netflix Clone',
@@ -27,5 +28,6 @@ export const earlierWork: EarlierWork[] = [
       'Streaming interface with dynamic movie rows and responsive layouts powered by the TMDB API.',
     image: '/images/work/netflix-clone.webp',
     stack: ['React', 'TMDB API', 'Firebase'],
+    github: 'https://github.com/zebibu/NETFLIX---CLONE',
   },
 ]

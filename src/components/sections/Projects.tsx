@@ -157,22 +157,22 @@ export function Projects() {
                 <p className="eyebrow">Earlier builds</p>
                 <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">Where it started</h3>
               </div>
-              <p className="max-w-md text-sm text-muted">Full-stack applications I built while learning the craft: authentication, APIs, databases and responsive UIs.</p>
+              <p className="max-w-md text-sm text-muted">Projects I built while learning the craft: authentication, APIs, databases and responsive interfaces.</p>
             </div>
           </Reveal>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className={cn('mt-10 grid gap-5', earlierWork.length % 3 === 0 ? 'md:grid-cols-3' : 'md:grid-cols-2')}>
             {earlierWork.map((w, i) => (
-              <Reveal key={w.name} delay={i * 0.06}>
-                <article className="group card h-full overflow-hidden">
+              <Reveal key={w.name} delay={i * 0.06} className="h-full">
+                <article className="group card flex h-full flex-col overflow-hidden">
                   <div className="overflow-hidden border-b border-line">
-                    <img src={w.image} alt={`${w.name} shown on laptop, tablet and phone`} width={940} height={788} loading="lazy" decoding="async" className="aspect-[940/788] w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+                    <img src={w.image} alt={`${w.name} shown on laptop, tablet and phone`} width={940} height={788} loading="lazy" decoding="async" className={cn('w-full object-cover transition duration-700 group-hover:scale-[1.04]', earlierWork.length % 3 === 0 ? 'aspect-[940/788]' : 'aspect-[16/9] object-[center_72%]')} />
                   </div>
-                  <div className="p-5">
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <h4 className="text-lg font-medium tracking-[-0.02em]">{w.name}</h4>
                     <p className="mt-1.5 text-sm leading-relaxed text-muted">{w.description}</p>
                     <ul className="mt-4 flex flex-wrap gap-1.5">{w.stack.map((s) => <li key={s}><Tag>{s}</Tag></li>)}</ul>
                     {(w.live || w.github) && (
-                      <div className="mt-5 flex gap-4 text-sm">
+                      <div className="mt-auto flex gap-5 pt-5 text-sm">
                         {w.live && <a href={w.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent">Live demo <Icon name="arrowUpRight" size={14} /></a>}
                         {w.github && <a href={w.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted hover:text-fg"><GitHubIcon size={14} /> Code</a>}
                       </div>
