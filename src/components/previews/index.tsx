@@ -2,6 +2,9 @@ import type { ComponentType } from 'react'
 import { BuildoraPreview, buildoraViews } from './Buildora'
 import { ClientFlowPreview, clientflowViews } from './ClientFlow'
 import { FactoryOSPreview, factoryViews } from './FactoryOS'
+import { GarageLinePreview, garageViews } from './GarageLine'
+import { GymDeskPreview, gymViews } from './GymDesk'
+import { ShopPilotPreview, shopViews } from './ShopPilot'
 import { FitTrackPreview, FIT_H, FIT_W, fittrackViews } from './FitTrack'
 import { PREVIEW_H, PREVIEW_W, type PreviewProps, type View } from './kit'
 import { LogiTrackPreview, logitrackViews } from './LogiTrack'
@@ -28,5 +31,8 @@ export const previews: Record<string, PreviewEntry> = {
   workspace: { Component: WorkSpacePreview, views: workspaceViews, width: PREVIEW_W, height: PREVIEW_H, url: 'app.workspace.demo/board', cover: 'board' },
   logitrack: { Component: LogiTrackPreview, views: logitrackViews, width: PREVIEW_W, height: PREVIEW_H, url: 'ops.logitrack.demo/fleet', cover: 'fleet' },
   fittrack: { Component: FitTrackPreview, views: fittrackViews, width: FIT_W, height: FIT_H, cover: 'today' },
+  gymdesk: { Component: GymDeskPreview, views: gymViews, width: PREVIEW_W, height: PREVIEW_H, url: 'app.gymdesk.demo/overview', cover: 'overview' },
+  garageline: { Component: GarageLinePreview, views: garageViews, width: PREVIEW_W, height: PREVIEW_H, url: 'officina-rossi.example', cover: 'website' },
+  shoppilot: { Component: ShopPilotPreview, views: shopViews, width: PREVIEW_W, height: PREVIEW_H, url: 'app.shoppilot.demo/inbox', cover: 'inbox' },
   buildora: { Component: BuildoraPreview, views: buildoraViews, width: PREVIEW_W, height: PREVIEW_H, url: 'buildora.example', cover: 'home' },
 }
