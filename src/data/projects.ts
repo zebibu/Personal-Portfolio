@@ -1409,6 +1409,68 @@ export const projects: Project[] = [
       'Customers returning after an offer.',
     ],
   },
+  {
+    slug: 'medlink',
+    index: '22',
+    name: 'MedLink',
+    category: 'Hospital, Telemedicine & Pharmacy',
+    platform: 'web',
+    tagline: 'Appointments, online consultations, patient records and the pharmacy, connected.',
+    summary:
+      'A healthcare platform for a hospital or clinic: appointment booking and a patient queue, online consultations by chat, voice or video, electronic patient records, and a pharmacy that receives e-prescriptions, dispenses them for pickup or delivery and tracks stock and expiry.',
+    hue: '#0e7490',
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Socket.IO', 'Telebirr / Chapa', 'SMS gateway', 'Tailwind CSS'],
+    links: {},
+    overview:
+      'MedLink is designed for a private hospital or a group of clinics with its own pharmacy. Patients book in person or online, reception runs the queue, doctors see the full record and can consult remotely, and every prescription goes straight to the pharmacy, which prepares it for pickup or sends it with a rider. One patient record ties the visit, the consultation, the lab results and the medicine together.',
+    problem:
+      'Many hospitals still run on paper cards, phone bookings and handwritten prescriptions. Patients wait for hours, doctors lack history, and the pharmacy cannot read or anticipate what is coming.',
+    problemPoints: [
+      'Appointments are booked by phone and the waiting room has no visible queue.',
+      'Patient history, lab results and allergies sit in paper folders that are often missing.',
+      'Patients who live far away travel for a short follow-up that could be done remotely.',
+      'Handwritten prescriptions cause errors, and the pharmacy runs out of common medicines.',
+    ],
+    solution:
+      'One platform from booking to medicine. Patients book a doctor and time, in person or online, and get an SMS confirmation. Reception checks them in and doctors call them from a live queue. Online consultations happen by chat, voice or video inside the platform. Doctors work from an electronic record with vitals, conditions, allergies, labs and visit history, and send e-prescriptions to the pharmacy, which verifies, prepares and hands them over or delivers them, with stock and expiry tracked.',
+    features: [
+      { title: 'Appointment booking', body: 'Doctor, department, time slot and in-person or online visit, with the fee shown and an SMS confirmation.' },
+      { title: 'Patient queue', body: 'Booked → waiting → with doctor → done, visible to reception and doctors.' },
+      { title: 'Online consultation', body: 'Secure chat with quick replies, plus voice and video calls, for follow-ups and remote patients.' },
+      { title: 'e-Prescriptions', body: 'Doctors pick medicines with standard doses and send them to the pharmacy in one step.' },
+      { title: 'Electronic patient record', body: 'Vitals with out-of-range highlighting, conditions, allergies, current medication, lab results and visit history.' },
+      { title: 'Pharmacy queue', body: 'Prescriptions from the clinic and online consultations, verified, prepared, then collected or delivered.' },
+      { title: 'Stock & expiry', body: 'Medicine stock with minimum levels, expiry dates and one-click reorder.' },
+      { title: 'Hospital overview', body: 'Appointments, waiting patients, online consultations, doctors on duty, wait time and bed occupancy.' },
+    ],
+    architecture: {
+      layers: [
+        { name: 'Client', items: ['React + TypeScript staff app (reception, doctors, pharmacy)', 'Patient web app for booking and consultations'] },
+        { name: 'API', items: ['Node.js + Express REST API', 'Socket.IO for the live queue and consultation chat', 'WebRTC for voice and video calls'] },
+        { name: 'Jobs', items: ['SMS confirmations and reminders', 'Payment gateway callbacks', 'Low-stock and expiry alerts'] },
+        { name: 'Data', items: ['PostgreSQL: patients, appointments, encounters, vitals, labs, prescriptions, medicines, stock'] },
+      ],
+      notes: [
+        'Every visit, consultation and prescription is linked to one patient record, so history is complete wherever care happens.',
+        'Access is role-based and every view of a patient record is logged, because medical data is sensitive.',
+      ],
+    },
+    decisions: [
+      { title: 'One record, every channel', body: 'An online consultation writes to the same record as an in-person visit, so the next doctor sees both.' },
+      { title: 'Prescriptions never on paper', body: 'Doctors choose from the pharmacy’s own list with standard doses, which removes handwriting errors and shows stock at the same time.' },
+      { title: 'A queue everyone can see', body: 'Reception, doctors and the waiting room share one live queue, which shortens waits and calls.' },
+    ],
+    challenges: [
+      { title: 'Privacy and access', body: 'Patient data needs strict roles, audit logs and encryption, and remote consultations must stay inside the platform.' },
+      { title: 'Safe prescribing', body: 'Allergies and weight-based doses must be visible to both the doctor and the pharmacist before anything is dispensed.' },
+      { title: 'Weak connections', body: 'Consultations fall back from video to voice to chat, so patients on slow networks can still be seen.' },
+    ],
+    metrics: [
+      'Average waiting time from check-in to doctor.',
+      'Share of follow-ups done online instead of in person.',
+      'Prescription errors and medicine stock-outs per month.',
+    ],
+  },
 ]
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug)

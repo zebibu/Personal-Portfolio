@@ -214,7 +214,7 @@ export function Seg({ options, value, onChange, interactive }: { options: string
           aria-selected={o === value}
           tabIndex={interactive ? 0 : -1}
           onClick={() => onChange?.(o)}
-          className={cn('rounded-md px-2.5 py-1 text-[11.5px] transition', o === value ? 'bg-fg/[0.06] text-fg' : 'text-fg/66 hover:text-fg/78')}
+          className={cn('whitespace-nowrap rounded-md px-2.5 py-1 text-[11.5px] transition', o === value ? 'bg-fg/[0.06] text-fg' : 'text-fg/66 hover:text-fg/78')}
         >
           {o}
         </button>
