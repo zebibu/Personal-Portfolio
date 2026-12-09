@@ -66,10 +66,10 @@ export function About() {
           </Reveal>
 
           <div>
-            <div className="space-y-5 text-[17px] leading-[1.75] text-muted">
+            <div className="space-y-4 text-base leading-[1.75] text-muted">
               {profile.about.map((p, i) => (
                 <Reveal key={i} delay={i * 0.06}>
-                  <p className={i === 0 ? 'text-xl leading-relaxed text-fg sm:text-[22px]' : ''}>{p}</p>
+                  <p className={i === 0 ? 'text-lg font-medium leading-relaxed tracking-[-0.01em] text-fg sm:text-xl' : ''}>{p}</p>
                 </Reveal>
               ))}
             </div>
