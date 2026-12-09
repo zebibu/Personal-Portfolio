@@ -300,7 +300,7 @@ export const projects: Project[] = [
       'A full-stack Q&A forum where developers ask questions, answer each other and join topic groups, with an AI assistant powered by Google Gemini built into every signed-in page.',
     hue: '#1d4ed8',
     stack: ['React', 'React Router', 'Axios', 'CSS Modules', 'Node.js', 'Express', 'MySQL', 'JWT', 'Gemini API'],
-    links: { live: 'https://evangadi-forum-ten-iota.vercel.app/' },
+    links: { live: 'https://evangadi-forum-ten-iota.vercel.app/', github: 'https://github.com/zebibu/Evangadi-Forum' },
     role: 'Full-stack development',
     status: 'Live on Vercel',
     note: 'This is a live project. The screenshots were taken from the deployed site; the signed-in screens show sample questions and answers.',
