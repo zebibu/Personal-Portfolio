@@ -225,3 +225,4 @@ export function Seg({ options, value, onChange, interactive }: { options: string
 
 export const fmt = (n: number) => n.toLocaleString('en-US')
 export const eur = (n: number) => `€${n.toLocaleString('en-US')}`
+export const etb = (n: number) => `Br ${Math.round(n).toLocaleString('en-US')}`
