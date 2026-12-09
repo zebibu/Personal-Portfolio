@@ -56,7 +56,7 @@ export function ScaledFrame({
   return (
     <div
       ref={ref}
-      className={cn('relative w-full overflow-hidden', className)}
+      className={cn('theme-dark relative w-full overflow-hidden', className)}
       style={{ aspectRatio: `${width} / ${height}`, maxWidth: maxScale < 1 ? width * maxScale : undefined }}
     >
       <div
@@ -73,7 +73,7 @@ export function ScaledFrame({
 
 export function BrowserFrame({ url, children, className }: { url: string; children: ReactNode; className?: string }) {
   return (
-    <div className={cn('overflow-hidden rounded-xl border border-line-strong bg-[#0b0d10] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]', className)}>
+    <div className={cn('theme-dark overflow-hidden rounded-xl border border-line-strong bg-[#0b0d10] shadow-[0_30px_80px_-24px_rgba(15,20,30,0.45)]', className)}>
       <div className="flex h-9 items-center gap-3 border-b border-line bg-[#111317] px-3.5">
         <div className="flex gap-1.5" aria-hidden="true">
           <span className="size-2.5 rounded-full bg-white/15" />
@@ -98,7 +98,7 @@ export function PhoneFrame({ children, className }: { children: ReactNode; class
   return (
     <div
       className={cn(
-        'relative rounded-[46px] border border-white/15 bg-[#050506] p-[10px] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.9),inset_0_0_0_1px_rgba(255,255,255,0.04)]',
+        'theme-dark relative rounded-[46px] border border-black/20 bg-[#050506] p-[10px] shadow-[0_40px_80px_-24px_rgba(15,20,30,0.5),inset_0_0_0_1px_rgba(255,255,255,0.06)]',
         className,
       )}
     >

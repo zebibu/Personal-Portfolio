@@ -88,7 +88,7 @@ export function CaseStudy() {
             <span className="font-mono text-sm text-accent">{project.index}</span>
             <span className="h-px w-8 bg-line-strong" aria-hidden="true" />
             <span className="eyebrow">{project.category}</span>
-            <span className="rounded-full border border-warning/30 bg-warning/[0.08] px-2.5 py-0.5 text-xs text-[#f7c56b]">Portfolio concept</span>
+            <span className="rounded-full border border-warning/30 bg-warning/[0.08] px-2.5 py-0.5 text-xs text-warning">Portfolio concept</span>
           </div>
           <SplitText as="h1" text={project.name} delay={0.1} className="mt-5 text-[clamp(3rem,9vw,7rem)] font-semibold leading-[0.95] tracking-[-0.055em]" />
           <p className="enter mt-6 max-w-2xl text-xl leading-relaxed text-muted sm:text-2xl" style={{ animationDelay: '0.3s' }}>
@@ -154,7 +154,7 @@ export function CaseStudy() {
           <Block id="overview" num="01" title="Project overview" className="border-t-0">
             <Reveal><p className="max-w-3xl text-xl leading-relaxed text-fg/90 sm:text-2xl">{project.overview}</p></Reveal>
             <Reveal delay={0.1}>
-              <p className="mt-6 max-w-3xl rounded-xl border border-line bg-white/[0.02] p-4 text-sm text-muted">
+              <p className="mt-6 max-w-3xl rounded-xl border border-line bg-fg/[0.02] p-4 text-sm text-muted">
                 <Icon name="alert" size={14} className="mr-1.5 inline -translate-y-px text-warning" />
                 This is a portfolio concept that shows how I approach a real business problem. It was not built for a client. All data in the demo is fictional.
               </p>
@@ -167,7 +167,7 @@ export function CaseStudy() {
               <Stagger className="space-y-3">
                 {project.problemPoints.map((p) => (
                   <RevealItem key={p}>
-                    <div className="flex gap-3 rounded-xl border border-line bg-white/[0.02] p-4 text-[15px]">
+                    <div className="flex gap-3 rounded-xl border border-line bg-fg/[0.02] p-4 text-[15px]">
                       <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-danger/15 text-danger"><Icon name="x" size={11} strokeWidth={2.5} /></span>
                       {p}
                     </div>
@@ -187,7 +187,7 @@ export function CaseStudy() {
             <Stagger className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 xl:grid-cols-3" stagger={0.04}>
               {project.features.map((f, i) => (
                 <RevealItem key={f.title} className="bg-bg">
-                  <div className="h-full bg-white/[0.015] p-6 transition-colors hover:bg-white/[0.035]">
+                  <div className="h-full bg-fg/[0.015] p-6 transition-colors hover:bg-fg/[0.035]">
                     <span className="font-mono text-xs text-subtle">{String(i + 1).padStart(2, '0')}</span>
                     <h3 className="mt-3 font-medium tracking-[-0.01em]">{f.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-muted">{f.body}</p>
@@ -206,7 +206,7 @@ export function CaseStudy() {
                     A working prototype with realistic demo data. Use the tabs or the in-app navigation, and click around: the filters, buttons and forms all work.
                   </p>
                 </div>
-                <div role="tablist" aria-label={`${project.name} screens`} className="scrollbar-none flex max-w-full shrink-0 gap-1 overflow-x-auto rounded-full border border-line bg-white/[0.02] p-1">
+                <div role="tablist" aria-label={`${project.name} screens`} className="scrollbar-none flex max-w-full shrink-0 gap-1 overflow-x-auto rounded-full border border-line bg-fg/[0.02] p-1">
                   {entry.views.map((v) => (
                     <button
                       key={v.id}

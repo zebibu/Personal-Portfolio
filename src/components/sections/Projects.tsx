@@ -55,7 +55,7 @@ function ProjectRow({ project, flip }: { project: Project; flip: boolean }) {
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link to={href} className="group inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition hover:bg-white">
+            <Link to={href} className="group inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition hover:bg-fg/85">
               View case study
               <Icon name="arrowRight" size={15} className="transition-transform duration-300 group-hover:translate-x-0.5" />
             </Link>
@@ -102,7 +102,7 @@ export function Projects() {
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="relative py-24 sm:py-32">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[600px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(112,144,255,0.08),transparent)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[600px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(59,91,242,0.08),transparent)]" />
       <div className="container-x relative">
         <div className="flex flex-col justify-between gap-8 xl:flex-row xl:items-end">
           <SectionHeading
@@ -113,7 +113,7 @@ export function Projects() {
             description="Eight product concepts across ERP, CRM, manufacturing, commerce, logistics and mobile, each with a full case study and a working interactive demo. They are portfolio concepts built on realistic demo data, not client engagements."
           />
           <Reveal delay={0.1}>
-            <div role="tablist" aria-label="Filter projects" className="scrollbar-none -mx-1 flex max-w-full gap-1.5 overflow-x-auto rounded-full border border-line bg-white/[0.02] p-1">
+            <div role="tablist" aria-label="Filter projects" className="scrollbar-none -mx-1 flex max-w-full gap-1.5 overflow-x-auto rounded-full border border-line bg-fg/[0.02] p-1">
               {(Object.keys(groups) as Group[]).map((g) => (
                 <button
                   key={g}

@@ -15,9 +15,9 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-fg text-bg hover:bg-white shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_8px_30px_-8px_rgba(112,144,255,0.45)] hover:shadow-[0_0_0_1px_rgba(255,255,255,0.2),0_10px_40px_-6px_rgba(112,144,255,0.65)]',
-  secondary: 'bg-accent text-bg font-semibold hover:bg-[#86a1ff] shadow-[0_8px_30px_-10px_rgba(112,144,255,0.8)]',
-  ghost: 'border border-line-strong bg-white/[0.02] text-fg hover:border-white/25 hover:bg-white/[0.06]',
+    'bg-fg text-bg hover:bg-fg/85 shadow-[0_8px_24px_-10px_rgba(15,20,30,0.45)] hover:shadow-[0_12px_32px_-10px_rgba(59,91,242,0.45)]',
+  secondary: 'bg-accent text-white font-semibold hover:bg-accent-strong shadow-[0_8px_24px_-10px_rgba(59,91,242,0.7)]',
+  ghost: 'border border-line-strong bg-fg/[0.02] text-fg hover:border-fg/25 hover:bg-fg/[0.06]',
 }
 
 const sizes = { md: 'h-11 px-5 text-sm', lg: 'h-13 px-7 text-[15px]' }
@@ -50,7 +50,7 @@ export function MagneticButton(props: MagneticButtonProps) {
       {variant !== 'ghost' && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
         />
       )}
     </>

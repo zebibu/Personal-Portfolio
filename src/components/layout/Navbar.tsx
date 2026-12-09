@@ -71,15 +71,15 @@ export function Navbar() {
             className={cn(
               'enter flex h-14 items-center justify-between rounded-full border pl-5 pr-2 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500',
               scrolled || open
-                ? 'border-line bg-[#0c0d10]/75 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.6)] backdrop-blur-xl'
+                ? 'border-line bg-surface/80 shadow-[0_10px_40px_-14px_rgba(15,20,30,0.18)] backdrop-blur-xl'
                 : 'border-transparent bg-transparent',
             )}
           >
-            <Link to="/" onClick={go('#top')} className="group flex items-center gap-2.5" aria-label={`${profile.shortName} — home`}>
-              <span className="grid size-8 place-items-center rounded-full bg-fg text-[13px] font-bold tracking-tight text-bg transition-transform duration-500 group-hover:rotate-[360deg]">
+            <Link to="/" onClick={go('#top')} className="group flex items-center gap-2.5">
+              <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-fg text-[13px] font-bold tracking-tight text-bg transition-transform duration-500 group-hover:rotate-[360deg]">
                 zb
               </span>
-              <span className="hidden text-[15px] font-medium tracking-[-0.02em] sm:block">{profile.shortName}</span>
+              <span className="sr-only sm:not-sr-only sm:block sm:text-[15px] sm:font-medium sm:tracking-[-0.02em]">{profile.shortName}</span>
             </Link>
 
             <nav aria-label="Primary" className="hidden lg:block">
@@ -95,7 +95,7 @@ export function Navbar() {
                         className={cn('relative block rounded-full px-3.5 py-2 text-[13.5px] transition-colors', isActive ? 'text-fg' : 'text-muted hover:text-fg')}
                       >
                         {isActive && (
-                          <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-white/[0.07]" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
+                          <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-fg/[0.07]" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
                         )}
                         <span className="relative">{l.label}</span>
                       </a>
@@ -109,7 +109,7 @@ export function Navbar() {
               <a
                 href={profile.cvUrl}
                 download
-                className="hidden h-10 items-center gap-2 rounded-full bg-fg px-4 text-[13px] font-medium text-bg transition hover:bg-white sm:inline-flex"
+                className="hidden h-10 items-center gap-2 rounded-full bg-fg px-4 text-[13px] font-medium text-bg transition hover:bg-fg/85 sm:inline-flex"
               >
                 <Icon name="download" size={15} /> Download CV
               </a>
