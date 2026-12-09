@@ -851,6 +851,192 @@ export const projects: Project[] = [
       'Enquiry form conversion rate.',
     ],
   },
+  {
+    slug: 'gymdesk',
+    index: '13',
+    name: 'GymDesk',
+    category: 'Gym & Membership Management',
+    platform: 'web',
+    tagline: 'From sign-up to renewal, every membership under control.',
+    summary:
+      'A gym management platform: member registration, plans and payments, automatic expiry control, QR check-in at the front desk and WhatsApp renewal reminders before a membership runs out.',
+    hue: '#0f766e',
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'WhatsApp Cloud API', 'Tailwind CSS'],
+    links: {},
+    overview:
+      'GymDesk is designed for independent gyms and fitness studios that still track memberships in a notebook or spreadsheet. Staff register a member in under a minute, the expiry date is set from the plan, and from then on the system watches every membership: it reminds members before they expire, blocks expired members at check-in and makes renewal one click.',
+    problem:
+      'Small gyms lose money quietly. Memberships expire without anyone noticing, members keep training for weeks without paying, and the front desk has no quick way to check who is allowed in.',
+    problemPoints: [
+      'Expiry dates live in a notebook or spreadsheet that nobody checks daily.',
+      'Expired members keep coming in because the desk cannot verify them quickly.',
+      'Renewal reminders depend on staff remembering to call or text.',
+      'The owner has no clear view of active members, churn or monthly revenue.',
+    ],
+    solution:
+      'A single system for the whole membership lifecycle. Registration creates the member, takes payment and sets the expiry date from the plan. A nightly job recalculates every status (active, expiring, expired), sends WhatsApp reminders at 7, 3 and 1 days before expiry, and the QR check-in screen grants or denies access instantly with a renew button for staff.',
+    features: [
+      { title: 'Member registration', body: 'Name, phone and plan in one form; payment by card, cash or transfer; a welcome message with the member’s QR code on WhatsApp.' },
+      { title: 'Plans & pricing', body: 'Monthly, quarterly, annual and class-pack plans, each with its own duration and price.' },
+      { title: 'Automatic expiry control', body: 'Every membership is recalculated nightly into active, expiring or expired, with the number of days left.' },
+      { title: 'QR check-in', body: 'Members scan their code at the desk; the screen shows access granted or denied, with the reason and a renew button.' },
+      { title: 'Renewal reminders', body: 'WhatsApp messages with a payment link at 7, 3 and 1 days before expiry, plus a one-click manual reminder.' },
+      { title: 'One-click renewal', body: 'Renewing extends the membership from today or from the current expiry date, whichever is later.' },
+      { title: 'Owner dashboard', body: 'Active members, memberships expiring this week, expired and not renewed, revenue and check-ins by hour.' },
+      { title: 'Classes & trainers', body: 'Class timetable, capacity and bookings, with class packs deducted on attendance.' },
+    ],
+    architecture: {
+      layers: [
+        { name: 'Client', items: ['React + TypeScript staff app', 'Front-desk check-in screen (tablet)', 'Member QR code page'] },
+        { name: 'API', items: ['Node.js + Express REST API', 'Role-based access: owner, staff, trainer', 'Payment provider webhooks'] },
+        { name: 'Jobs', items: ['Nightly expiry recalculation', 'Reminder scheduler (7 / 3 / 1 days)', 'WhatsApp Cloud API message templates'] },
+        { name: 'Data', items: ['PostgreSQL: members, plans, memberships, payments, check-ins', 'Audit log of renewals and overrides'] },
+      ],
+      notes: [
+        'A membership is a record with a start and end date, never a flag: renewals add a new period, so the full payment history is kept.',
+        'Check-in reads a single indexed query (member → latest membership end date), so it answers in milliseconds even at the morning rush.',
+      ],
+    },
+    decisions: [
+      { title: 'Traffic-light status everywhere', body: 'Active, expiring and expired use the same three colours on every screen, so staff read a member’s state at a glance.' },
+      { title: 'The desk screen does one job', body: 'Check-in shows a huge green tick or red cross with the name, readable from across the room.' },
+      { title: 'Renew where the problem appears', body: 'Renew buttons sit on the dashboard, the member list and the check-in screen, so staff never hunt for the payment flow.' },
+    ],
+    challenges: [
+      { title: 'Renewing early without losing days', body: 'A member who renews 5 days before expiry keeps those days: the new period starts at the current end date, not today.' },
+      { title: 'Reminders that do not spam', body: 'Each reminder is stored with the membership period it belongs to, so a member never receives the same reminder twice.' },
+      { title: 'Class packs vs. time plans', body: 'Class packs expire on whichever comes first, the date or the last class, so both are tracked on the same membership record.' },
+    ],
+    metrics: [
+      'Share of memberships renewed before they expire.',
+      'Number of check-ins by expired members (target: zero).',
+      'Front-desk time to register a new member (target: under one minute).',
+    ],
+  },
+  {
+    slug: 'garageline',
+    index: '14',
+    name: 'GarageLine',
+    category: 'Garage Website & Workshop Management',
+    platform: 'web',
+    tagline: 'A garage website that books the job and runs the workshop behind it.',
+    summary:
+      'A car repair garage website with online booking, connected to a workshop system: job board, digital inspection with photos, estimates approved on WhatsApp, and invoices.',
+    hue: '#c2410c',
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'WhatsApp Cloud API', 'Tailwind CSS'],
+    links: {},
+    overview:
+      'GarageLine combines the two things an independent garage needs: a website that turns visitors into bookings, and a simple system to run the work. A booking made online lands straight on the workshop board, every step sends the customer an update, and the estimate is approved from a WhatsApp link before any work starts.',
+    problem:
+      'Most small garages take bookings by phone, write jobs on paper and call customers back to ask for approval. The phone rings all day, customers do not know when their car will be ready, and extra work is hard to justify without proof.',
+    problemPoints: [
+      'Bookings come only by phone, during opening hours.',
+      'Job status lives on a whiteboard or in the mechanic’s head.',
+      'Customers call repeatedly to ask whether the car is ready.',
+      'Extra work is approved over the phone, with no record or photos.',
+    ],
+    solution:
+      'A fast website with fixed-price services and live time slots, and a workshop app behind it. Each booking becomes a job card that moves across the board (booked, inspection, waiting for parts, in repair, ready). Mechanics record a digital inspection with photos, the estimate goes to the customer on WhatsApp, and the approved job card becomes the invoice.',
+    features: [
+      { title: 'Garage website', body: 'Services with fixed prices, reviews, warranty and contact details, built to load fast on phones.' },
+      { title: 'Online booking', body: 'Pick a service and an available time slot, enter the number plate; confirmation and reminder on WhatsApp.' },
+      { title: 'Workshop board', body: 'Every car as a card moving through booked → inspection → waiting parts → in repair → ready.' },
+      { title: 'Digital inspection', body: 'A checklist (OK, advise, replace) with notes and photos that the customer can see.' },
+      { title: 'Estimate approval on WhatsApp', body: 'The customer opens a link, sees parts, labour and photos, and approves; the approval is stored with the job.' },
+      { title: 'Customer updates', body: 'Automatic WhatsApp messages when the car is inspected, repaired and ready to collect.' },
+      { title: 'Invoices & payments', body: 'Invoices generated from approved job cards with VAT, plus paid, unpaid and overdue tracking.' },
+      { title: 'Vehicle history', body: 'Every job, inspection and invoice stored per number plate for the next visit.' },
+    ],
+    architecture: {
+      layers: [
+        { name: 'Website', items: ['Prerendered marketing pages for SEO', 'Booking widget with live slots', 'Estimate approval page'] },
+        { name: 'Workshop app', items: ['React + TypeScript', 'Board, job card and invoice screens', 'Tablet-friendly inspection form with photo upload'] },
+        { name: 'API', items: ['Node.js + Express REST API', 'Slot availability per bay and service duration', 'WhatsApp Cloud API notifications'] },
+        { name: 'Data', items: ['PostgreSQL: customers, vehicles, jobs, inspections, invoices', 'Object storage for inspection photos'] },
+      ],
+      notes: [
+        'Slots are computed from bay capacity and service duration, so the website never offers a time the workshop cannot handle.',
+        'The estimate link is signed and single-purpose: it shows one job and records who approved it and when.',
+      ],
+    },
+    decisions: [
+      { title: 'Prices up front', body: 'Fixed “from” prices on the website remove the main reason customers call before booking.' },
+      { title: 'Number plate as the key', body: 'Mechanics search by plate, not by customer name, because that is how they identify cars.' },
+      { title: 'Big touch targets in the workshop', body: 'The board and inspection form are designed for a tablet used with dirty hands: large buttons, few fields.' },
+    ],
+    challenges: [
+      { title: 'Double bookings', body: 'Two customers booking the last slot at once are handled with a short reservation hold and a unique constraint per bay and time.' },
+      { title: 'Approval you can prove', body: 'Each approval stores the estimate version, timestamp and channel, so there is no dispute about what was agreed.' },
+      { title: 'Parts delays', body: 'Jobs waiting for parts keep their place on the board with an expected date, and the customer is told about the delay automatically.' },
+    ],
+    metrics: [
+      'Share of bookings made online instead of by phone.',
+      'Phone calls asking “is my car ready?” per week.',
+      'Average time from estimate sent to customer approval.',
+    ],
+  },
+  {
+    slug: 'shoppilot',
+    index: '15',
+    name: 'ShopPilot',
+    category: 'Retail · AI Automation · WhatsApp & Telegram',
+    platform: 'web',
+    tagline: 'Sell and support customers on WhatsApp and Telegram, with AI doing the routine work.',
+    summary:
+      'A store platform with one inbox for WhatsApp and Telegram, an AI assistant that answers from the catalogue, stock and policies, orders and payment links created from chat, and automations for carts, order updates and stock alerts.',
+    hue: '#4338ca',
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'WhatsApp Cloud API', 'Telegram Bot API', 'LLM API'],
+    links: {},
+    overview:
+      'ShopPilot is designed for shops whose customers already message them on WhatsApp and Telegram. Every conversation arrives in one inbox, the AI assistant answers routine questions about products, stock, delivery and returns using the shop’s own data, and staff turn a conversation into an order with a payment link in one click. Automations take care of abandoned carts, order updates and low-stock alerts.',
+    problem:
+      'Small shops sell more and more through chat, but the work is manual. Staff answer the same questions all day across several apps, orders taken in chat are copied by hand, and messages that arrive after closing wait until morning.',
+    problemPoints: [
+      'WhatsApp and Telegram messages are handled on separate phones and apps.',
+      'The same questions (stock, sizes, delivery, returns) are answered by hand.',
+      'Orders agreed in chat are re-typed into the shop system.',
+      'Customers who message at night wait hours for a reply.',
+    ],
+    solution:
+      'One inbox for both channels, an AI assistant grounded in the shop’s catalogue, stock levels and policies, and order creation from chat. The assistant answers instantly or suggests a reply for staff to send, and hands the conversation to a person when it is unsure. Automations run in the background: cart reminders, order status updates on the customer’s channel, low-stock alerts and a daily sales summary to the owner’s Telegram.',
+    features: [
+      { title: 'Unified inbox', body: 'WhatsApp and Telegram conversations in one list, with channel badges, unread counts and customer history.' },
+      { title: 'AI assistant', body: 'Answers product, stock, delivery and return questions from the shop’s own data; suggests replies and hands over when unsure.' },
+      { title: 'Orders from chat', body: 'The assistant detects buying intent; staff create the order and send a payment link without leaving the conversation.' },
+      { title: 'Order management', body: 'Orders from the website, WhatsApp and Telegram in one list, filterable by channel and status.' },
+      { title: 'Automations', body: 'Abandoned cart reminders, order status updates, review requests and a daily sales summary, each one a switchable rule.' },
+      { title: 'Telegram staff bot', body: 'Low-stock alerts and daily summaries delivered to the owner and staff on Telegram.' },
+      { title: 'AI insights', body: 'Trends spotted in conversations and sales, such as sizes customers ask for that are out of stock.' },
+      { title: 'Human in control', body: 'Every AI reply is labelled, logged and editable; sensitive topics always go to a person.' },
+    ],
+    architecture: {
+      layers: [
+        { name: 'Channels', items: ['WhatsApp Cloud API webhooks', 'Telegram Bot API webhooks', 'Website chat widget'] },
+        { name: 'API', items: ['Node.js + Express', 'Message router and conversation store', 'Payment links and order service'] },
+        { name: 'AI', items: ['LLM with retrieval over catalogue, stock and policies', 'Intent detection (question, buy, order status, return)', 'Confidence threshold for human hand-over'] },
+        { name: 'Automation', items: ['Event-driven rules (cart idle, order shipped, stock low)', 'Scheduled jobs (daily summary)', 'PostgreSQL + job queue'] },
+      ],
+      notes: [
+        'The assistant only answers from retrieved shop data, and prices and stock come from the database at reply time, never from the model.',
+        'Every outbound message goes through one queue that respects each channel’s rate limits and WhatsApp’s 24-hour messaging window.',
+      ],
+    },
+    decisions: [
+      { title: 'Suggest first, then automate', body: 'Shops start with AI suggestions that staff approve, and switch rules to fully automatic once they trust them.' },
+      { title: 'Clear AI labelling', body: 'AI replies are marked in the inbox so staff always know what the assistant said on their behalf.' },
+      { title: 'Rules in plain language', body: 'Each automation reads as “When … then …”, so the owner understands it without technical help.' },
+    ],
+    challenges: [
+      { title: 'Grounded answers', body: 'Retrieval plus live database lookups keep the assistant from inventing prices, stock or policies.' },
+      { title: 'Two channels, one customer', body: 'Customers are matched across WhatsApp and Telegram by phone number and order history, so the history follows the person.' },
+      { title: 'WhatsApp messaging rules', body: 'Messages outside the 24-hour window use pre-approved templates, handled automatically by the queue.' },
+    ],
+    metrics: [
+      'Share of customer questions answered by the AI without staff.',
+      'Median first-reply time on WhatsApp and Telegram.',
+      'Revenue from orders created in chat and recovered abandoned carts.',
+    ],
+  },
 ]
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug)

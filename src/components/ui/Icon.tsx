@@ -152,6 +152,23 @@ const paths = {
   alert: <path d="M12 3 2 20h20L12 3ZM12 10v4M12 17h.01" />,
   filter: <path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z" />,
   paperclip: <path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L14 7" />,
+  car: (
+    <>
+      <path d="M5 17H3v-5l2-5h14l2 5v5h-2" />
+      <path d="M3 12h18" />
+      <circle cx="7.5" cy="17" r="2" />
+      <circle cx="16.5" cy="17" r="2" />
+    </>
+  ),
+  message: <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" />,
+  send: <path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13" />,
+  card: (
+    <>
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="M2 10h20M6 15h4" />
+    </>
+  ),
+  qr: <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2" />,
   factory: <path d="M3 21V10l6 4V10l6 4V5h4l2 16H3ZM7 17h2M12 17h2" />,
 } as const
 

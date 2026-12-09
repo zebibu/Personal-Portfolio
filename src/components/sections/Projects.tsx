@@ -13,8 +13,8 @@ import { useMediaQuery } from '@/lib/useMediaQuery'
 
 const groups = {
   All: () => true,
-  'Business systems': (p: Project) => ['restaurant-os', 'nexus-erp', 'clientflow', 'factory-os', 'workspace', 'logitrack'].includes(p.slug),
-  'Commerce & web': (p: Project) => ['shemeta', 'guzo', 'evangadi-forum', 'marketly', 'buildora'].includes(p.slug),
+  'Business systems': (p: Project) => ['restaurant-os', 'nexus-erp', 'clientflow', 'factory-os', 'workspace', 'logitrack', 'gymdesk', 'garageline'].includes(p.slug),
+  'Commerce & web': (p: Project) => ['shemeta', 'guzo', 'evangadi-forum', 'marketly', 'buildora', 'garageline', 'shoppilot'].includes(p.slug),
   Mobile: (p: Project) => p.platform === 'mobile',
 } as const
 type Group = keyof typeof groups
@@ -120,7 +120,7 @@ export function Projects() {
             index="02"
             eyebrow="Selected projects"
             title="Products companies actually need."
-            description="Four live projects (RestaurantOS, the Shemeta marketplace, the GUZO website and Evangadi Forum), followed by eight product concepts across ERP, CRM, manufacturing, commerce, logistics and mobile. Every project has a full case study. Concepts are labelled as such: each has a working interactive demo built on realistic demo data, and none is a client engagement."
+            description="Four live projects (RestaurantOS, the Shemeta marketplace, the GUZO website and Evangadi Forum), followed by eleven product concepts across ERP, CRM, manufacturing, commerce, logistics, gyms, garages, AI-automated retail and mobile. Every project has a full case study. Concepts are labelled as such: each has a working interactive demo built on realistic demo data, and none is a client engagement."
           />
           <Reveal delay={0.1}>
             <div role="tablist" aria-label="Filter projects" className="scrollbar-none -mx-1 flex max-w-full gap-1.5 overflow-x-auto rounded-full border border-line bg-fg/[0.02] p-1">
