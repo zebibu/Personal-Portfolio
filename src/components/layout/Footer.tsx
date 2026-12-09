@@ -48,7 +48,7 @@ export function Footer() {
             className="group inline-flex items-center gap-3 text-sm text-muted transition hover:text-fg"
           >
             Back to top
-            <span className="grid size-10 place-items-center rounded-full border border-line-strong transition-transform duration-500 group-hover:-translate-y-1 group-hover:border-white/30">
+            <span className="grid size-10 place-items-center rounded-full border border-line-strong transition-transform duration-500 group-hover:-translate-y-1 group-hover:border-fg/30">
               <Icon name="arrowUp" size={16} />
             </span>
           </a>

@@ -42,7 +42,7 @@ export function HeroVisual() {
         </BrowserFrame>
       </motion.div>
       <motion.div style={{ x: frontX, y: frontY, rotateY: rotY, rotateX: rotX }} className="absolute bottom-[2%] right-0 w-[64%] [transform-style:preserve-3d]">
-        <BrowserFrame url="app.clientflow.demo/pipeline" className="shadow-[0_40px_100px_-20px_rgba(0,0,0,0.95)]">
+        <BrowserFrame url="app.clientflow.demo/pipeline" className="shadow-[0_40px_100px_-24px_rgba(15,20,30,0.45)]">
           <ScaledFrame width={PREVIEW_W} height={PREVIEW_H} lazy>
             <ClientFlowPreview view="pipeline" />
           </ScaledFrame>
@@ -50,7 +50,7 @@ export function HeroVisual() {
       </motion.div>
       <motion.div
         style={{ x: frontX, y: backY }}
-        className="absolute left-[4%] bottom-[10%] hidden rounded-2xl border border-line-strong bg-[#101216]/90 p-3.5 shadow-2xl backdrop-blur-md sm:block"
+        className="absolute left-[4%] bottom-[10%] hidden rounded-2xl border border-line-strong bg-surface/90 p-3.5 shadow-2xl backdrop-blur-md sm:block"
       >
         <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">Portfolio concepts</p>
         <p className="mt-1 text-sm font-medium">8 product case studies</p>

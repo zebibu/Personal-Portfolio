@@ -77,8 +77,8 @@ export function About() {
             <Stagger className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2" stagger={0.05}>
               {capabilities.map((c) => (
                 <RevealItem key={c.title}>
-                  <SpotlightCard className="group flex h-full items-start gap-4 p-4 transition-colors hover:bg-white/[0.035]">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-white/[0.03] text-accent transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
+                  <SpotlightCard className="group flex h-full items-start gap-4 p-4 transition-colors hover:bg-fg/[0.035]">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-fg/[0.03] text-accent transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
                       <Icon name={c.icon} size={18} />
                     </span>
                     <div>

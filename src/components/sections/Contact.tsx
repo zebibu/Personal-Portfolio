@@ -71,8 +71,8 @@ function Field({
 
 const inputCls = (invalid?: boolean) =>
   cn(
-    'w-full rounded-xl border bg-white/[0.025] px-4 py-3 text-[15px] text-fg placeholder:text-subtle transition-[border-color,background-color,box-shadow] duration-200 focus:bg-white/[0.04] focus:outline-none',
-    invalid ? 'border-danger/60 focus:shadow-[0_0_0_4px_rgba(241,109,109,0.15)]' : 'border-line-strong focus:border-accent/70 focus:shadow-[0_0_0_4px_rgba(112,144,255,0.15)]',
+    'w-full rounded-xl border bg-fg/[0.025] px-4 py-3 text-[15px] text-fg placeholder:text-subtle transition-[border-color,background-color,box-shadow] duration-200 focus:bg-fg/[0.04] focus:outline-none',
+    invalid ? 'border-danger/60 focus:shadow-[0_0_0_4px_rgba(241,109,109,0.15)]' : 'border-line-strong focus:border-accent/70 focus:shadow-[0_0_0_4px_rgba(59,91,242,0.15)]',
   )
 
 export function Contact() {
@@ -159,7 +159,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden py-24 sm:py-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute bottom-[-30%] left-1/2 h-[700px] w-[1200px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(112,144,255,0.14),transparent)]" />
+        <div className="absolute bottom-[-30%] left-1/2 h-[700px] w-[1200px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(59,91,242,0.14),transparent)]" />
       </div>
       <div className="container-x relative">
         <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
@@ -189,7 +189,7 @@ export function Contact() {
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="inline-flex h-10 items-center gap-2 rounded-full border border-line-strong px-4 text-sm text-muted transition hover:border-white/25 hover:text-fg"
+                    className="inline-flex h-10 items-center gap-2 rounded-full border border-line-strong px-4 text-sm text-muted transition hover:border-fg/25 hover:text-fg"
                     aria-live="polite"
                   >
                     <Icon name={copied ? 'check' : 'copy'} size={15} className={copied ? 'text-success' : ''} />
@@ -202,7 +202,7 @@ export function Contact() {
                       <a
                         href={c.href}
                         {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                        className="group flex h-full flex-col gap-3 p-5 transition-colors hover:bg-white/[0.03]"
+                        className="group flex h-full flex-col gap-3 p-5 transition-colors hover:bg-fg/[0.03]"
                       >
                         <span className="flex items-center justify-between text-muted">
                           {c.icon}
@@ -330,7 +330,7 @@ export function Contact() {
                     </div>
 
                     {status === 'error' && (
-                      <p role="alert" className="flex items-start gap-2 rounded-xl border border-danger/30 bg-danger/[0.07] p-3.5 text-sm text-[#f7a3a3]">
+                      <p role="alert" className="flex items-start gap-2 rounded-xl border border-danger/30 bg-danger/[0.07] p-3.5 text-sm text-danger">
                         <Icon name="alert" size={16} className="mt-0.5 shrink-0" />
                         <span>
                           Something went wrong sending your message. Please try again, or email me directly at{' '}

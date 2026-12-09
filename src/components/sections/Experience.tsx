@@ -33,7 +33,7 @@ export function Experience() {
         <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_340px] lg:gap-16">
           <ol ref={ref} className="relative">
             <div aria-hidden="true" className="absolute bottom-2 left-[19px] top-2 w-px bg-line" />
-            <motion.div aria-hidden="true" style={{ scaleY }} className="absolute bottom-2 left-[19px] top-2 w-px origin-top bg-gradient-to-b from-accent via-accent to-[#a78bff]" />
+            <motion.div aria-hidden="true" style={{ scaleY }} className="absolute bottom-2 left-[19px] top-2 w-px origin-top bg-gradient-to-b from-accent via-accent to-[#7a3cf0]" />
             {timeline.map((e, i) => {
               const meta = kindMeta[e.kind]
               return (
@@ -96,7 +96,7 @@ export function Experience() {
               </div>
             </Reveal>
             <Reveal delay={0.12}>
-              <a href={profile.cvUrl} download className="group card flex items-center justify-between p-6 transition-colors hover:bg-white/[0.04]">
+              <a href={profile.cvUrl} download className="group card flex items-center justify-between p-6 transition-colors hover:bg-fg/[0.04]">
                 <div>
                   <p className="font-medium">Full CV</p>
                   <p className="mt-0.5 text-sm text-subtle">PDF · download</p>

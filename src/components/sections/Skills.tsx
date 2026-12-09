@@ -16,7 +16,7 @@ function SkillCard({ group, index }: { group: SkillGroup; index: number }) {
     <Reveal delay={index * 0.06} className="h-full">
       <SpotlightCard className="flex h-full flex-col p-6 sm:p-7">
         <div className="flex items-start justify-between">
-          <span className="grid size-11 place-items-center rounded-xl border border-line bg-white/[0.03] text-accent">
+          <span className="grid size-11 place-items-center rounded-xl border border-line bg-fg/[0.03] text-accent">
             <Icon name={icons[group.id] ?? 'code'} size={20} />
           </span>
           <span className="font-mono text-xs text-subtle">{String(group.skills.length).padStart(2, '0')} skills</span>
@@ -35,8 +35,8 @@ function SkillCard({ group, index }: { group: SkillGroup; index: number }) {
                 className={cn(
                   'rounded-full border px-3.5 py-1.5 text-[13px] transition-all duration-300',
                   active === s.name
-                    ? 'border-accent/60 bg-accent-soft text-fg shadow-[0_0_24px_-6px_rgba(112,144,255,0.6)]'
-                    : 'border-line-strong bg-white/[0.02] text-fg/85 hover:border-white/25',
+                    ? 'border-accent/60 bg-accent-soft text-fg shadow-[0_0_24px_-6px_rgba(59,91,242,0.35)]'
+                    : 'border-line-strong bg-fg/[0.02] text-fg/85 hover:border-fg/25',
                 )}
               >
                 {s.name}
@@ -45,7 +45,7 @@ function SkillCard({ group, index }: { group: SkillGroup; index: number }) {
           ))}
         </ul>
         <div className="mt-auto pt-6">
-          <div className="relative min-h-[46px] overflow-hidden rounded-xl border border-line bg-black/20 px-4 py-3 text-sm">
+          <div className="relative min-h-[46px] overflow-hidden rounded-xl border border-line bg-fg/[0.03] px-4 py-3 text-sm">
             <AnimatePresence mode="wait" initial={false}>
               <motion.p
                 key={current?.name ?? 'hint'}

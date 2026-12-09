@@ -14,20 +14,20 @@ export function Hero() {
       {/* atmosphere */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_30%,transparent_75%)]" />
-        <div className="absolute -top-40 left-1/2 h-[620px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(112,144,255,0.22),transparent)]" />
-        <div className="absolute right-[-10%] top-[30%] h-[420px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(167,139,255,0.12),transparent)]" />
+        <div className="absolute -top-40 left-1/2 h-[620px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(59,91,242,0.22),transparent)]" />
+        <div className="absolute right-[-10%] top-[30%] h-[420px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(122,60,240,0.08),transparent)]" />
         <ParticleField className="absolute inset-0 h-full w-full" />
       </div>
 
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
         <div>
           <div className="enter flex flex-wrap items-center gap-3" style={{ animationDelay: '0.05s' }}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-white/[0.03] py-1 pl-1 pr-3 text-[13px] text-muted backdrop-blur">
+            <span className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-fg/[0.03] py-1 pl-1 pr-3 text-[13px] text-muted backdrop-blur">
               <img src={profile.portrait} alt="" width={24} height={24} className="size-6 rounded-full object-cover object-top" />
               {profile.name}
             </span>
             {profile.availability.show && (
-              <span className="inline-flex items-center gap-2 rounded-full border border-success/25 bg-success/[0.07] px-3 py-1 text-[13px] text-[#7fe3b5]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-success/25 bg-success/[0.07] px-3 py-1 text-[13px] text-success">
                 <span className="size-1.5 animate-pulse-dot rounded-full bg-success" />
                 {profile.availability.label}
               </span>
@@ -83,7 +83,7 @@ export function Hero() {
       </div>
 
       {/* stack marquee */}
-      <div className="relative mt-20 border-y border-line bg-white/[0.012] py-5 [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]">
+      <div className="relative mt-20 border-y border-line bg-fg/[0.012] py-5 [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]">
         <div className="flex w-max animate-marquee gap-12 hover:[animation-play-state:paused]">
           {[...coreStack, ...coreStack].map((s, i) => (
             <span key={i} className="flex items-center gap-12 whitespace-nowrap font-mono text-[13px] uppercase tracking-[0.14em] text-subtle" aria-hidden={i >= coreStack.length}>

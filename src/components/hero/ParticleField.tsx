@@ -69,7 +69,7 @@ export function ParticleField({ className }: { className?: string }) {
           const d = Math.hypot(a.x - b.x, a.y - b.y)
           if (d < LINK) {
             const near = mouse.active && Math.hypot(mouse.x - a.x, mouse.y - a.y) < 180
-            ctx.strokeStyle = near ? `rgba(130,160,255,${(1 - d / LINK) * 0.5})` : `rgba(255,255,255,${(1 - d / LINK) * 0.08})`
+            ctx.strokeStyle = near ? `rgba(59,91,242,${(1 - d / LINK) * 0.45})` : `rgba(15,20,30,${(1 - d / LINK) * 0.07})`
             ctx.lineWidth = 0.7
             ctx.beginPath()
             ctx.moveTo(a.x, a.y)
@@ -80,7 +80,7 @@ export function ParticleField({ className }: { className?: string }) {
       }
       for (const p of pts) {
         const near = mouse.active && Math.hypot(mouse.x - p.x, mouse.y - p.y) < 180
-        ctx.fillStyle = near ? 'rgba(160,185,255,0.95)' : 'rgba(255,255,255,0.35)'
+        ctx.fillStyle = near ? 'rgba(59,91,242,0.9)' : 'rgba(15,20,30,0.25)'
         ctx.beginPath()
         ctx.arc(p.x, p.y, near ? p.r + 0.6 : p.r, 0, Math.PI * 2)
         ctx.fill()
