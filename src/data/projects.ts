@@ -1037,6 +1037,378 @@ export const projects: Project[] = [
       'Revenue from orders created in chat and recovered abandoned carts.',
     ],
   },
+  {
+    slug: 'edunest',
+    index: '16',
+    name: 'EduNest',
+    category: 'Online School Platform',
+    platform: 'web',
+    tagline: 'One platform for lessons, grades, attendance and school fees.',
+    summary:
+      'An online school platform: live and recorded lessons, assignments with grading, a weighted gradebook with report cards for parents, attendance, and term fees paid by mobile money with automatic reminders.',
+    hue: '#6d28d9',
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Socket.IO', 'Telegram Bot API', 'Tailwind CSS'],
+    links: {},
+    overview:
+      'EduNest is designed for private primary and secondary schools that run a mix of classroom and online teaching. Teachers run live lessons and set assignments in one place, grades flow straight into a weighted gradebook, and parents follow attendance, report cards and fees from their phone instead of waiting for a printed letter.',
+    problem:
+      'Many schools manage teaching, marks and fees with separate tools: video calls in one app, marks in spreadsheets, fees in a paper ledger. Nothing is connected, and parents hear about problems late.',
+    problemPoints: [
+      'Online lessons, recordings and assignments are scattered across chat groups and video apps.',
+      'Teachers calculate weighted averages by hand at the end of every term.',
+      'Parents only learn about poor attendance or low marks at report-card time.',
+      'Fee collection relies on phone calls and a paper ledger.',
+    ],
+    solution:
+      'One platform for the school day. Lessons are scheduled with live and recorded sessions, assignments are submitted and graded online, and every mark lands in a gradebook that calculates weighted averages and letter grades. Parents get report cards, attendance alerts and fee reminders by SMS or Telegram, and pay with Telebirr or CBE Birr.',
+    features: [
+      { title: 'Online classroom', body: 'Live lessons with slides and attendance, saved recordings, and a timetable for every class.' },
+      { title: 'Assignments', body: 'Students submit work online; teachers grade with one click and late submissions are flagged.' },
+      { title: 'Weighted gradebook', body: 'Quizzes, exams and projects with their own weights; averages and letter grades update as marks change.' },
+      { title: 'Report cards', body: 'Published to parents in one step, with students below the pass mark flagged for support.' },
+      { title: 'Attendance', body: 'Daily attendance by grade; parents of students absent three or more days are notified automatically.' },
+      { title: 'Fees & payments', body: 'Term fees per student, partial payments, Telebirr / CBE Birr receipts and SMS or Telegram reminders.' },
+      { title: 'Parent portal', body: 'Parents see marks, attendance, timetable and fee balance for each child.' },
+      { title: 'Roles', body: 'Admin, teacher, student and parent accounts, each with its own home screen.' },
+    ],
+    architecture: {
+      layers: [
+        { name: 'Client', items: ['React + TypeScript web app for staff, students and parents', 'Mobile-friendly parent portal'] },
+        { name: 'API', items: ['Node.js + Express REST API', 'Socket.IO for live lesson presence and chat', 'Role-based access per school'] },
+        { name: 'Jobs', items: ['Attendance and fee reminder scheduler', 'SMS gateway and Telegram bot notifications', 'Mobile money payment callbacks'] },
+        { name: 'Data', items: ['PostgreSQL: students, classes, lessons, submissions, marks, fees, payments'] },
+      ],
+      notes: [
+        'Marks are stored per assessment with their weight, so averages are always recalculated, never typed in.',
+        'Each school is a tenant with its own terms, grading scale and fee structure.',
+      ],
+    },
+    decisions: [
+      { title: 'Parents first on mobile', body: 'Most parents use a phone, often on slow data, so the parent portal is light and reminders go by SMS or Telegram.' },
+      { title: 'Grade in place', body: 'Teachers grade submissions where they read them, and the gradebook updates without a separate step.' },
+      { title: 'Money and marks together', body: 'The admin sees academics and fees side by side, because both affect whether a student stays enrolled.' },
+    ],
+    challenges: [
+      { title: 'Different grading scales', body: 'Schools weight exams differently, so weights and letter-grade boundaries are configurable per school and subject.' },
+      { title: 'Partial fee payments', body: 'Families often pay in instalments, so each fee keeps a list of payments and a running balance.' },
+      { title: 'Low-bandwidth lessons', body: 'Recordings and slides are kept separate from live video, so students on weak connections can still follow the lesson.' },
+    ],
+    metrics: [
+      'Share of term fees collected on time.',
+      'Teacher time spent on end-of-term grading.',
+      'Attendance rate after automatic parent notifications.',
+    ],
+  },
+  {
+    slug: 'herdbook',
+    index: '17',
+    name: 'HerdBook',
+    category: 'Livestock & Farm Management',
+    platform: 'web',
+    tagline: 'Cattle, sheep and poultry records, health and production in one book.',
+    summary:
+      'A farm management system for mixed livestock farms: animal and flock records, a vaccination and treatment schedule, daily milk and egg logs, and feed stock that warns before it runs out.',
+    hue: '#3f6212',
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'SMS gateway', 'Tailwind CSS'],
+    links: {},
+    overview:
+      'HerdBook is designed for small and medium mixed farms with dairy cattle, sheep and poultry. It replaces the exercise book and the farmer’s memory with one record of every animal or flock, a health calendar that tells the farm manager what is due today, and daily production logs that keep feed stock and sales in step.',
+    problem:
+      'Livestock farms lose money through missed vaccinations, untracked treatments and feed that runs out without warning, and most records are kept on paper or not at all.',
+    problemPoints: [
+      'Vaccination dates are remembered, not scheduled, so some are missed.',
+      'Milk from animals under antibiotic treatment can end up in sales by mistake.',
+      'Feed runs out suddenly and is bought in a hurry at a higher price.',
+      'The owner cannot see milk, egg and growth trends over time.',
+    ],
+    solution:
+      'One record per cow and one per flock or poultry house. A health schedule is generated from each species’ vaccine calendar and the vet’s treatment plans, with an SMS to the manager each morning. Daily milk and egg logs deduct the feed ration from stock, and the system shows how many days of each feed are left and drafts a purchase order.',
+    features: [
+      { title: 'Animal & flock register', body: 'Ear-tagged cattle with breed, age, weight and status; sheep by flock and poultry by house.' },
+      { title: 'Health & vaccines', body: 'Vaccination and treatment schedule per species, with overdue items highlighted and one-tap completion.' },
+      { title: 'Treatment records', body: 'Diagnosis, vet, medicine and milk withdrawal period, so treated milk is excluded from sales.' },
+      { title: 'Daily production', body: 'Milk litres and egg counts logged in seconds, with 7-day trends.' },
+      { title: 'Feed stock', body: 'Daily ration per feed, days of stock left and a two-week reorder with its cost.' },
+      { title: 'Breeding calendar', body: 'Pregnancies, expected calving dates and reminders to move animals to the calving pen.' },
+      { title: 'Morning alerts', body: 'An SMS each morning with overdue vaccines, low feed and upcoming births.' },
+      { title: 'Sales', body: 'Milk, eggs and animals sold, with monthly revenue.' },
+    ],
+    architecture: {
+      layers: [
+        { name: 'Client', items: ['React + TypeScript web app', 'Phone-sized screens for logging in the barn'] },
+        { name: 'API', items: ['Node.js + Express REST API', 'Owner, manager and worker roles'] },
+        { name: 'Jobs', items: ['Vaccine calendar generator per species', 'Morning SMS digest', 'Feed days-left calculation'] },
+        { name: 'Data', items: ['PostgreSQL: animals, flocks, health events, production logs, feed, sales'] },
+      ],
+      notes: [
+        'Cattle are tracked individually while sheep and poultry are tracked as groups, because that is how farmers manage them.',
+        'Withdrawal periods are stored on each treatment, so sales queries exclude affected milk automatically.',
+      ],
+    },
+    decisions: [
+      { title: 'One screen per daily job', body: 'Logging milk and eggs is a two-number form with large buttons, usable with dirty hands on a phone.' },
+      { title: 'Tell the farmer what is due', body: 'The health page is a to-do list for today, not a calendar to search through.' },
+      { title: 'Days, not kilograms', body: 'Feed stock is shown as days left, the number that decides when to buy.' },
+    ],
+    challenges: [
+      { title: 'Individuals and groups', body: 'A cow, a flock of 42 ewes and a house of 1,200 layers need different records but one health schedule.' },
+      { title: 'Treated milk', body: 'Milk from a cow under treatment must be discarded for a set period, which the sales totals have to respect.' },
+      { title: 'Offline barns', body: 'Logging must still work with a weak signal, then sync when the phone reconnects.' },
+    ],
+    metrics: [
+      'Vaccinations given on schedule (target: no overdue items).',
+      'Feed emergencies (stock running out) per quarter.',
+      'Milk per cow and lay rate over time.',
+    ],
+  },
+  {
+    slug: 'agrilink',
+    index: '18',
+    name: 'AgriLink',
+    category: 'Farm-to-City Marketplace & Logistics',
+    platform: 'web',
+    tagline: 'Rural harvests to city buyers, with the trucks in between.',
+    summary:
+      'An agricultural marketplace that connects rural farmers and cooperatives with shops, restaurants and households in the city: harvest offers, a city storefront, collection and delivery logistics, and mobile-money payouts to farmers.',
+    hue: '#a16207',
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Socket.IO', 'Telebirr / Chapa', 'SMS gateway', 'Tailwind CSS'],
+    links: {},
+    overview:
+      'AgriLink is designed for the journey food takes from a village to a city table. Farmers and cooperatives offer their harvest, AgriLink buys it at a transparent price, trucks collect it from rural hubs, and city customers order it from a storefront that shows exactly where each product comes from. Farmers are paid to their mobile wallet once the warehouse confirms the delivery.',
+    problem:
+      'Farmers sell through several middlemen and receive a small share of the city price, while city buyers pay more for produce that has travelled slowly and lost quality.',
+    problemPoints: [
+      'Farmers rarely know the city price of what they grow.',
+      'Produce changes hands several times, and each step adds cost and delay.',
+      'Collection from rural areas is unplanned, so trucks run half empty.',
+      'Farmers wait days or weeks to be paid in cash.',
+    ],
+    solution:
+      'A marketplace with logistics built in. Farmers offer a harvest by SMS or through their cooperative and see the farm-gate price next to the city price. Accepted offers join the next collection run from the nearest hub, trucks report each step from the driver’s phone, and city customers buy from a storefront with origin labels. The warehouse confirms weight and quality, then the farmer is paid to Telebirr or CBE Birr.',
+    features: [
+      { title: 'City storefront', body: 'Produce by category with the cooperative and village on every product, and payment by Telebirr.' },
+      { title: 'Harvest offers', body: 'Farmers offer crop, quantity and price; staff accept and book a pickup or decline, and the farmer gets an SMS.' },
+      { title: 'Fair-price view', body: 'Each offer shows the farmer’s price, the city price and the farmer’s share.' },
+      { title: 'Collection runs', body: 'Accepted offers are grouped by hub into truck runs from the village to the city warehouse.' },
+      { title: 'Delivery tracking', body: 'Five stages from hub to customer, updated by drivers, with an ETA for each trip.' },
+      { title: 'Farmer payouts', body: 'Mobile-money payouts after the warehouse confirms weight and quality, with payment history.' },
+      { title: 'Collection hubs', body: 'Rural hubs where farmers drop produce, with opening days and capacity.' },
+      { title: 'Price index', body: 'Daily prices per crop, shared with farmers by SMS.' },
+    ],
+    architecture: {
+      layers: [
+        { name: 'Client', items: ['React + TypeScript storefront and operations app', 'Driver screens for trip updates'] },
+        { name: 'API', items: ['Node.js + Express REST API', 'Socket.IO for live trip status', 'Payment gateway callbacks'] },
+        { name: 'Jobs', items: ['Offer-to-collection-run grouping by hub', 'SMS offers, confirmations and price index', 'Payout batch after warehouse check'] },
+        { name: 'Data', items: ['PostgreSQL: farmers, hubs, offers, lots, trips, orders, payouts'] },
+      ],
+      notes: [
+        'Every lot keeps its farmer and hub from purchase to sale, which is what powers the origin labels.',
+        'Farmers interact by SMS, so the platform works for people without smartphones.',
+      ],
+    },
+    decisions: [
+      { title: 'Origin on every product', body: 'Showing the village and cooperative builds trust with city buyers and credit for farmers.' },
+      { title: 'Show the farmer’s share', body: 'The farm-gate and city prices sit side by side, so pricing stays transparent.' },
+      { title: 'Pay after confirmation', body: 'Farmers are paid as soon as weight and quality are confirmed, not at the end of the month.' },
+    ],
+    challenges: [
+      { title: 'Perishable stock', body: 'Tomatoes and avocados lose value daily, so collection runs prioritise perishable lots.' },
+      { title: 'Partial loads', body: 'Small farmers offer small quantities, so offers are grouped by hub to fill trucks.' },
+      { title: 'Feature-phone farmers', body: 'Offers, confirmations and prices all have to work by SMS, not only in the app.' },
+    ],
+    metrics: [
+      'Farmer share of the final city price.',
+      'Hours from farm collection to customer delivery.',
+      'Days from delivery to farmer payout.',
+    ],
+  },
+  {
+    slug: 'plantcore',
+    index: '19',
+    name: 'PlantCore',
+    category: 'Industrial ERP',
+    platform: 'web',
+    tagline: 'Plants, materials, maintenance and costs for a multi-plant manufacturer.',
+    summary:
+      'An industrial ERP for a group with several plants: group operations overview, material requirements planning from the production plan, maintenance work orders and standard product costing.',
+    hue: '#9f1239',
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Tailwind CSS'],
+    links: {},
+    overview:
+      'PlantCore is designed for an industrial group running several plants, such as steel profiles, packaging and paints. Management sees every plant on one screen, planners know which materials will run short before the line stops, maintenance teams work from one list of work orders, and finance sees the real cost and margin of every product.',
+    problem:
+      'Multi-plant manufacturers often run each plant on its own spreadsheets. Shortages of imported materials are found too late, breakdowns are tracked on paper, and product costs are months out of date.',
+    problemPoints: [
+      'No single view of output, efficiency and late orders across plants.',
+      'Material shortages are discovered when the line stops, not weeks before.',
+      'Breakdowns and preventive maintenance are tracked on paper or not at all.',
+      'Product costs do not follow supplier price changes, so margins are guessed.',
+    ],
+    solution:
+      'One ERP across all plants. The production plan and bills of materials drive material requirements, showing what is on hand, on order and short, with a requisition one click away. Maintenance work orders come from operators and from machine hours. Standard costs are built from material prices, labour, energy and overhead, and re-costed when a supplier price changes.',
+    features: [
+      { title: 'Group overview', body: 'Revenue, open and late production orders, OEE, output and energy for each plant.' },
+      { title: 'Material planning (MRP)', body: 'Requirements from the production plan and BOMs, against stock and open orders, with shortages first.' },
+      { title: 'Purchase requisitions', body: 'Raised from a shortage line with the supplier, lead time and value filled in.' },
+      { title: 'Maintenance', body: 'Breakdown, preventive and inspection work orders, assigned to technicians and closed with downtime recorded.' },
+      { title: 'Product costing', body: 'Unit cost by material, labour, energy and overhead, with gross margin per product.' },
+      { title: 'Margin alerts', body: 'Products below a 20% margin are flagged to finance after a price change.' },
+      { title: 'Procurement & finance', body: 'Suppliers, purchase orders and cost centres linked to plants and assets.' },
+      { title: 'HR & shifts', body: 'Shift rosters per plant feeding labour cost.' },
+    ],
+    architecture: {
+      layers: [
+        { name: 'Client', items: ['React + TypeScript ERP web app', 'Role-based modules per department'] },
+        { name: 'API', items: ['Node.js + Express REST API', 'Modules: production, MRP, procurement, maintenance, costing'] },
+        { name: 'Jobs', items: ['Nightly MRP run from the plan and BOMs', 'Preventive maintenance from machine hours', 'Re-costing on supplier price change'] },
+        { name: 'Data', items: ['PostgreSQL: plants, items, BOMs, stock, orders, assets, work orders, cost rates'] },
+      ],
+      notes: [
+        'Every record belongs to a plant, so reports can be shown per plant or for the whole group.',
+        'Lead times sit on supplier items, so imported materials with long lead times surface first.',
+      ],
+    },
+    decisions: [
+      { title: 'Shortages before stock', body: 'The planning screen leads with what will be short, because that is what stops production.' },
+      { title: 'One click from problem to action', body: 'A shortage becomes a requisition and a breakdown becomes an assigned work order without leaving the screen.' },
+      { title: 'Costs that follow prices', body: 'Product costs recalculate when inputs change, so margins reflect today’s prices.' },
+    ],
+    challenges: [
+      { title: 'Multi-level BOMs', body: 'Finished goods contain sub-assemblies, so requirements are exploded level by level.' },
+      { title: 'Import lead times', body: 'Some materials take over a month to arrive, so the planning horizon has to cover them.' },
+      { title: 'Shared assets and costs', body: 'Energy and overhead are shared across lines and have to be allocated fairly to products.' },
+    ],
+    metrics: [
+      'Production stops caused by material shortages.',
+      'Unplanned downtime hours per plant per month.',
+      'Gap between standard and actual product cost.',
+    ],
+  },
+  {
+    slug: 'homefix',
+    index: '20',
+    name: 'HomeFix',
+    category: 'Hardware Store & Home Maintenance',
+    platform: 'web',
+    tagline: 'Sell the materials, send the technician, keep the shelves full.',
+    summary:
+      'A system for a hardware and home-supplies store that also offers repair and maintenance services: counter sales with VAT, repair requests dispatched to technicians, and stock with reorder alerts.',
+    hue: '#0f5f8a',
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Telegram Bot API', 'Tailwind CSS'],
+    links: {},
+    overview:
+      'HomeFix is designed for a neighbourhood hardware store that sells paint, plumbing, electrical and building materials, and also sends plumbers, electricians, painters and carpenters to customers’ homes. The counter, the service team and the stock room share one system, so a repair job can use materials from the shelf and the shelf is restocked before it runs empty.',
+    problem:
+      'Hardware stores that also do repairs usually run the shop and the service work separately, with sales in a cash book, jobs in a phone, and stock counted by eye.',
+    problemPoints: [
+      'Repair requests arrive by phone and are easy to forget or double-book.',
+      'Materials used on jobs are not deducted from stock.',
+      'Fast-moving items such as pipes and cable run out without warning.',
+      'The owner cannot see how much the service side earns.',
+    ],
+    solution:
+      'One system for the counter and the service team. Sales are rung up with VAT and update stock immediately. Repair requests from phone, Telegram or the website go into one list, are dispatched to the right technician and invoiced when done. Items below their minimum level appear with a suggested reorder quantity.',
+    features: [
+      { title: 'Counter sale', body: 'Product grid by category, quantities, 15% VAT, receipt and instant stock update.' },
+      { title: 'Repair requests', body: 'Plumbing, electrical, painting and carpentry jobs with address, time and quote.' },
+      { title: 'Technician dispatch', body: 'One click sends the right technician and notifies the customer by SMS.' },
+      { title: 'Job completion', body: 'Completed jobs are invoiced and the materials used are taken from stock.' },
+      { title: 'Stock & reorder', body: 'Minimum levels per item, low-stock highlighting and a suggested reorder quantity.' },
+      { title: 'Installation add-on', body: 'Add an installation job to a counter sale, such as fitting a tap bought in store.' },
+      { title: 'Customers & suppliers', body: 'Customer history of purchases and jobs, and suppliers per item.' },
+      { title: 'Reports', body: 'Sales and service revenue, best sellers and technician workload.' },
+    ],
+    architecture: {
+      layers: [
+        { name: 'Client', items: ['React + TypeScript POS and back-office app', 'Technician job view on phone'] },
+        { name: 'API', items: ['Node.js + Express REST API', 'Telegram bot for repair requests'] },
+        { name: 'Jobs', items: ['Low-stock check and reorder suggestions', 'SMS confirmations to customers'] },
+        { name: 'Data', items: ['PostgreSQL: items, stock movements, sales, jobs, technicians, suppliers'] },
+      ],
+      notes: [
+        'Every stock change, from a sale, a job or a delivery, is a movement record, so stock can always be traced.',
+        'Jobs and sales share the same customer record, so the history shows both.',
+      ],
+    },
+    decisions: [
+      { title: 'Tap to sell', body: 'The counter screen is a grid of large product buttons, fast for staff at a busy counter.' },
+      { title: 'Right technician by trade', body: 'Each job type maps to a trade, so dispatch is one click instead of a phone round.' },
+      { title: 'Shop and service together', body: 'A customer buying a tap can book its installation in the same visit.' },
+    ],
+    challenges: [
+      { title: 'Different units', body: 'Cable is sold by the roll, cement by the bag and pipes by the piece, so units are per item.' },
+      { title: 'Materials on jobs', body: 'Technicians take stock to jobs, so materials are reserved at dispatch and confirmed at completion.' },
+      { title: 'Quotes that change', body: 'A repair can turn out bigger on site, so quotes can be revised and re-approved.' },
+    ],
+    metrics: [
+      'Stock-outs of fast-moving items per month.',
+      'Time from repair request to technician dispatch.',
+      'Share of revenue from services.',
+    ],
+  },
+  {
+    slug: 'martcircle',
+    index: '21',
+    name: 'MartCircle',
+    category: 'Mini Supermarket CRM',
+    platform: 'web',
+    tagline: 'Know your regulars, reward them, and keep credit under control.',
+    summary:
+      'A CRM for mini supermarkets and neighbourhood shops: customer profiles and loyalty points by phone number, a checkout that earns points, customer credit with limits and reminders, and SMS or Telegram offers to customer groups.',
+    hue: '#be185d',
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Telegram Bot API', 'SMS gateway', 'Tailwind CSS'],
+    links: {},
+    overview:
+      'MartCircle is designed for mini markets where the owner knows many customers by name but has no record of what they buy or owe. Customers are identified by phone number at the till, earn points on every basket, can buy on credit up to a limit, and receive offers that match what they actually buy.',
+    problem:
+      'Small supermarkets compete with bigger stores on relationships, but those relationships live in the owner’s head and in a credit notebook.',
+    problemPoints: [
+      'No record of who the regular customers are or what they buy.',
+      'Credit is tracked in a notebook, with no limits and slow repayment.',
+      'Promotions are posters in the window, not messages to the right people.',
+      'Customers who stop coming are not noticed.',
+    ],
+    solution:
+      'A light CRM attached to the till. Every sale can be linked to a phone number, which builds a profile with spend, visits, favourite products and points. Credit sales respect a limit per customer and balances are visible with one-click reminders. Customer groups such as lapsed shoppers or Gold members receive targeted offers by SMS or Telegram.',
+    features: [
+      { title: 'Customer profiles', body: 'Phone number, tier, points, spend, visits, average basket and favourite products.' },
+      { title: 'Loyalty points', body: 'Points earned at checkout, with Gold, Silver and New tiers.' },
+      { title: 'Checkout', body: 'Tap or scan items, attach the customer and pay by cash, Telebirr or credit.' },
+      { title: 'Customer credit', body: 'Credit limit per customer, over-limit warnings at the till, payments and SMS reminders.' },
+      { title: 'Customer groups', body: 'Lapsed customers, Gold members and buyers of specific products, updated automatically.' },
+      { title: 'Offers by SMS & Telegram', body: 'Send a message to a group and see who came back.' },
+      { title: 'SMS receipts', body: 'Digital receipts with the points balance.' },
+      { title: 'Reports', body: 'Repeat-customer rate, credit outstanding and campaign results.' },
+    ],
+    architecture: {
+      layers: [
+        { name: 'Client', items: ['React + TypeScript till and back-office app'] },
+        { name: 'API', items: ['Node.js + Express REST API', 'Customer lookup by phone number'] },
+        { name: 'Jobs', items: ['Segment refresh', 'SMS gateway and Telegram bot campaigns', 'Credit reminders'] },
+        { name: 'Data', items: ['PostgreSQL: customers, sales, sale lines, points ledger, credit ledger, campaigns'] },
+      ],
+      notes: [
+        'Points and credit are ledgers of entries, not single numbers, so every balance can be explained.',
+        'Segments are saved queries, so group sizes update as customers shop.',
+      ],
+    },
+    decisions: [
+      { title: 'Phone number as the loyalty card', body: 'No plastic cards or app downloads: customers give their number at the till.' },
+      { title: 'Credit limits at the till', body: 'The cashier sees the customer’s balance and limit before adding to credit.' },
+      { title: 'Offers people can use', body: 'Messages target what a group actually buys, not the whole contact list.' },
+    ],
+    challenges: [
+      { title: 'Speed at the till', body: 'Looking up a customer and earning points must not slow down a queue.' },
+      { title: 'Shared phone numbers', body: 'Families often share one number, so a profile can have several names.' },
+      { title: 'Message consent', body: 'Customers opt in to offers and can stop them by replying, as SMS rules require.' },
+    ],
+    metrics: [
+      'Repeat-customer rate.',
+      'Credit outstanding and average days to repay.',
+      'Customers returning after an offer.',
+    ],
+  },
 ]
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug)

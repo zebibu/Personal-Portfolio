@@ -53,7 +53,7 @@ export function HeroVisual() {
         className="absolute left-[4%] bottom-[10%] hidden rounded-2xl border border-line-strong bg-surface/90 p-3.5 shadow-2xl backdrop-blur-md sm:block"
       >
         <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">Selected work</p>
-        <p className="mt-1 text-sm font-medium">4 live projects · 11 concepts</p>
+        <p className="mt-1 text-sm font-medium">4 live projects · 17 concepts</p>
         <div className="mt-2 flex gap-1">
           {['#1f6f5a', '#e8590c', '#5d7430', '#1d4ed8', '#7090ff', '#a78bff', '#f5b84b', '#3ecf8e', '#ff8a65', '#38c6e8', '#c6f432', '#e8e1d4'].map((c) => (
             <span key={c} className="h-1.5 w-4 rounded-full" style={{ background: c }} />

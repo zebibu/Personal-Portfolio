@@ -11,6 +11,12 @@ import { LogiTrackPreview, logitrackViews } from './LogiTrack'
 import { MarketlyPreview, marketlyViews } from './Marketly'
 import { NexusERPPreview, nexusViews } from './NexusERP'
 import { WorkSpacePreview, workspaceViews } from './WorkSpace'
+import { EduNestPreview, eduViews } from './EduNest'
+import { HerdBookPreview, herdViews } from './HerdBook'
+import { AgriLinkPreview, agriViews } from './AgriLink'
+import { PlantCorePreview, plantViews } from './PlantCore'
+import { HomeFixPreview, homefixViews } from './HomeFix'
+import { MartCirclePreview, martViews } from './MartCircle'
 
 export type PreviewEntry = {
   Component: ComponentType<PreviewProps>
@@ -34,5 +40,11 @@ export const previews: Record<string, PreviewEntry> = {
   gymdesk: { Component: GymDeskPreview, views: gymViews, width: PREVIEW_W, height: PREVIEW_H, url: 'app.gymdesk.demo/overview', cover: 'overview' },
   garageline: { Component: GarageLinePreview, views: garageViews, width: PREVIEW_W, height: PREVIEW_H, url: 'officina-rossi.example', cover: 'website' },
   shoppilot: { Component: ShopPilotPreview, views: shopViews, width: PREVIEW_W, height: PREVIEW_H, url: 'app.shoppilot.demo/inbox', cover: 'inbox' },
+  edunest: { Component: EduNestPreview, views: eduViews, width: PREVIEW_W, height: PREVIEW_H, url: 'app.edunest.demo/overview', cover: 'overview' },
+  herdbook: { Component: HerdBookPreview, views: herdViews, width: PREVIEW_W, height: PREVIEW_H, url: 'app.herdbook.demo/farm', cover: 'farm' },
+  agrilink: { Component: AgriLinkPreview, views: agriViews, width: PREVIEW_W, height: PREVIEW_H, url: 'agrilink.demo/market', cover: 'market' },
+  plantcore: { Component: PlantCorePreview, views: plantViews, width: PREVIEW_W, height: PREVIEW_H, url: 'erp.plantcore.demo/plants', cover: 'plants' },
+  homefix: { Component: HomeFixPreview, views: homefixViews, width: PREVIEW_W, height: PREVIEW_H, url: 'pos.homefix.demo/counter', cover: 'counter' },
+  martcircle: { Component: MartCirclePreview, views: martViews, width: PREVIEW_W, height: PREVIEW_H, url: 'crm.martcircle.demo/customers', cover: 'customers' },
   buildora: { Component: BuildoraPreview, views: buildoraViews, width: PREVIEW_W, height: PREVIEW_H, url: 'buildora.example', cover: 'home' },
 }
