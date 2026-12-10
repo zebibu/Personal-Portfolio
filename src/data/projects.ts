@@ -1570,11 +1570,11 @@ export const projects: Project[] = [
     status: 'Concept built on a licensed template',
     note: 'This is a portfolio concept built on the HorizonX “Altura Coastal Residences” template, which I licensed. The layout, motion, code structure and imagery come from the template; my work was the rebrand, the local content and the checks. Adeyo, Villa Entoto and the listing are fictional, and nothing here is for sale.',
     shotsIntro:
-      'Screenshots of the rebranded site running locally. It is not public yet, because the template licence does not allow sharing its source files.',
+      'Screenshots of the rebranded site. A working demo is deployed privately on Vercel and can be shown on request; it is not public because the template licence does not allow sharing its source files.',
     outcomesIntro: 'This concept has no users or sales, so there are no results to report. In a real agency site I would track:',
     shots: [
-      { id: 'hero', label: 'Hero (desktop)', src: '/images/work/adeyo/hero.webp', width: 1800, height: 1125, url: 'adeyo (local preview)' },
-      { id: 'mobile', label: 'Hero (mobile)', src: '/images/work/adeyo/mobile.webp', width: 780, height: 1688, url: 'adeyo (local preview)', device: 'phone' },
+      { id: 'hero', label: 'Hero (desktop)', src: '/images/work/adeyo/hero.webp', width: 1800, height: 1125, url: 'adeyo (private preview)' },
+      { id: 'mobile', label: 'Hero (mobile)', src: '/images/work/adeyo/mobile.webp', width: 780, height: 1688, url: 'adeyo (private preview)', device: 'phone' },
     ],
     overview:
       'Adeyo shows how a premium template can be turned into a believable local brand. The original template sells a beach house in California in dollars. I rebranded it as an Addis Ababa agency featuring Villa Entoto in Shiro Meda, with prices in birr, sizes in square metres, local copy for each room of the walkthrough, and a clear notice that the listing is fictional.',
@@ -1608,7 +1608,7 @@ export const projects: Project[] = [
       { title: 'Say it is fictional', body: 'A notice on the page and in the credits prevents the listing being taken as real.' },
     ],
     challenges: [
-      { title: 'Licence limits', body: 'The template’s source cannot be shared publicly, so the site stays private and only screenshots appear here.' },
+      { title: 'Licence limits', body: 'The template’s source cannot be shared publicly, so the code sits in a private repository and the demo is deployed behind Vercel sign-in; only screenshots appear here.' },
       { title: 'Captions versus footage', body: 'Room captions must match frames that were made for a different house.' },
     ],
     metrics: ['Viewing requests per listing.', 'Share of visitors who scroll through the whole walkthrough.', 'Time from first visit to a booked viewing.'],
@@ -1630,10 +1630,10 @@ export const projects: Project[] = [
     status: 'Concept built on a licensed template',
     note: 'This is a portfolio concept built on the HorizonX “Meridian Runway” template, which I licensed. The layout, interactions and code structure come from the template; my work was the rebrand, a new logo, birr pricing across the page, catalogue and bag, and the checks. Arada, Drop 01, the looks and the prices are fictional, and nothing here is for sale.',
     shotsIntro:
-      'A screenshot of the rebranded section running locally. It is not public yet, because the template licence does not allow sharing its source files.',
+      'A screenshot of the rebranded section. A working demo is deployed privately on Vercel and can be shown on request; it is not public because the template licence does not allow sharing its source files.',
     outcomesIntro: 'This concept has no customers or sales, so there are no results to report. In a real store I would track:',
     shots: [
-      { id: 'runway', label: 'Runway and “In this look” panel', src: '/images/work/arada/runway.webp', width: 1800, height: 1125, url: 'arada (local preview)' },
+      { id: 'runway', label: 'Runway and “In this look” panel', src: '/images/work/arada/runway.webp', width: 1800, height: 1125, url: 'arada (private preview)' },
     ],
     overview:
       'Arada turns a premium runway template into a local streetwear brand. The original is a fictional label priced in dollars. I renamed it Arada, after the old Addis Ababa district and the slang for street-smart, drew a new logo, renamed the collection Drop 01, and moved every price to birr: on the product cards, in the full-look bundle, in the catalogue data and in the bag totals.',
@@ -1667,7 +1667,7 @@ export const projects: Project[] = [
       { title: 'Say it is fictional', body: 'The bag and footer both state that the brand and products are not real.' },
     ],
     challenges: [
-      { title: 'Licence limits', body: 'The template’s source cannot be shared publicly, so the site stays private and only screenshots appear here.' },
+      { title: 'Licence limits', body: 'The template’s source cannot be shared publicly, so the code sits in a private repository and the demo is deployed behind Vercel sign-in; only screenshots appear here.' },
       { title: 'Keeping data in step', body: 'Every price change had to match across markup, catalogue and bag totals.' },
     ],
     metrics: ['Full-look bundle take-up.', 'Pins tapped per visit.', 'Bag-to-checkout rate in a real store.'],
