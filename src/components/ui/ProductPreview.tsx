@@ -82,6 +82,7 @@ export function ShotView({ shot, name, className, eager = false }: { shot: Shot;
 
 /** The visual for any project: its built-in demo, or a screenshot for live projects. */
 export function ProjectVisual({ project, view, className, lazy = true }: { project: Project; view?: string; className?: string; lazy?: boolean }) {
+  if (!view && project.site) return <ShotView shot={project.site} name={project.name} className={className} eager={!lazy} />
   if (previews[project.slug]) return <ProductPreview slug={project.slug} view={view} className={className} lazy={lazy} />
   const shots = project.shots ?? []
   const shot = shots.find((s) => s.id === view) ?? shots[0]

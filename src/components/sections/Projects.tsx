@@ -126,7 +126,7 @@ export function Projects() {
             index="02"
             eyebrow="Selected projects"
             title="Products companies actually need."
-            description="Five live projects (RestaurantOS, the GUZO website, the GUZO customer and rider apps, the Shemeta marketplace and Evangadi Forum), followed by eighteen product concepts across ERP, industrial ERP, CRM, manufacturing, commerce, logistics, healthcare, education, agriculture, livestock, gyms, garages, retail and mobile. Every project has a full case study. Then two website concepts (Adeyo real estate and Arada fashion) that I rebranded from licensed HorizonX templates. Concepts are labelled as such: the product concepts each have a working interactive demo built on realistic demo data, and none is a client engagement."
+            description="Five live projects (RestaurantOS, the GUZO website, the GUZO customer and rider apps, the Shemeta marketplace and Evangadi Forum), followed by eighteen product concepts across ERP, industrial ERP, CRM, manufacturing, commerce, logistics, healthcare, education, agriculture, livestock, gyms, garages, retail and mobile. Every project has a full case study. Then two website concepts (Adeyo real estate and Arada fashion) that I rebranded from licensed HorizonX templates. Concepts are labelled as such: the product concepts each have a working interactive demo built on realistic demo data, eleven of them also have their own animated concept website, and none is a client engagement."
           />
           <Reveal delay={0.1}>
             <div role="tablist" aria-label="Filter projects" className="scrollbar-none -mx-1 flex max-w-full gap-1.5 overflow-x-auto rounded-full border border-line bg-fg/[0.02] p-1">
