@@ -1565,12 +1565,13 @@ export const projects: Project[] = [
       'A luxury real estate landing page for a fictional Addis Ababa agency, rebranded from the licensed HorizonX “Altura” template: layered depth hero, liquid-glass navigation, a featured villa card and a scroll-scrubbed walkthrough of the home.',
     hue: '#2f5d8a',
     stack: ['HTML', 'CSS', 'JavaScript'],
-    links: {},
+    links: { live: 'https://adeyo-villa-concept.vercel.app' },
+    liveLabel: 'Private demo (Vercel sign-in)',
     role: 'Template customisation & rebrand',
     status: 'Concept built on a licensed template',
     note: 'This is a portfolio concept built on the HorizonX “Altura Coastal Residences” template, which I licensed. The layout, motion, code structure and imagery come from the template; my work was the rebrand, the local content and the checks. Adeyo, Villa Entoto and the listing are fictional, and nothing here is for sale.',
     shotsIntro:
-      'Screenshots of the rebranded site. A working demo is deployed privately on Vercel and can be shown on request; it is not public because the template licence does not allow sharing its source files.',
+      'Screenshots of the rebranded site. The working demo is deployed on Vercel behind sign-in, because the template licence does not allow sharing its source files publicly. Access can be given on request.',
     outcomesIntro: 'This concept has no users or sales, so there are no results to report. In a real agency site I would track:',
     shots: [
       { id: 'hero', label: 'Hero (desktop)', src: '/images/work/adeyo/hero.webp', width: 1800, height: 1125, url: 'adeyo (private preview)' },
@@ -1625,12 +1626,13 @@ export const projects: Project[] = [
       'A shoppable runway section for a fictional Addis Ababa streetwear label, rebranded from the licensed HorizonX “Meridian Runway” template: six looks, numbered pins on every piece, a camera push-in, an “In this look” panel with sizes, a full-look bundle and a bag.',
     hue: '#2b3038',
     stack: ['HTML', 'CSS', 'JavaScript'],
-    links: {},
+    links: { live: 'https://arada-runway-concept.vercel.app' },
+    liveLabel: 'Private demo (Vercel sign-in)',
     role: 'Template customisation & rebrand',
     status: 'Concept built on a licensed template',
     note: 'This is a portfolio concept built on the HorizonX “Meridian Runway” template, which I licensed. The layout, interactions and code structure come from the template; my work was the rebrand, a new logo, birr pricing across the page, catalogue and bag, and the checks. Arada, Drop 01, the looks and the prices are fictional, and nothing here is for sale.',
     shotsIntro:
-      'A screenshot of the rebranded section. A working demo is deployed privately on Vercel and can be shown on request; it is not public because the template licence does not allow sharing its source files.',
+      'A screenshot of the rebranded section. The working demo is deployed on Vercel behind sign-in, because the template licence does not allow sharing its source files publicly. Access can be given on request.',
     outcomesIntro: 'This concept has no customers or sales, so there are no results to report. In a real store I would track:',
     shots: [
       { id: 'runway', label: 'Runway and “In this look” panel', src: '/images/work/arada/runway.webp', width: 1800, height: 1125, url: 'arada (private preview)' },
