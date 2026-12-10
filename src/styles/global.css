@@ -2,6 +2,8 @@
 @import '@fontsource-variable/geist';
 @import '@fontsource-variable/geist-mono';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ───────────────────────── Design tokens ───────────────────────── */
 @theme {
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -21,6 +23,8 @@
   --color-accent-strong: #2c49d8;
   --color-accent-soft: rgb(59 91 242 / 0.1);
   --color-success: #0c8452;
+  --color-success-ink: #0a6e45;
+  --color-accent-solid: #3b5bf2;
   --color-warning: #a8650a;
   --color-danger: #cf3434;
 
@@ -44,6 +48,55 @@
     50% { background-position: 100% 50%; }
   }
 }
+
+/* ───────────────────────── Dark theme ─────────────────────────
+   html.dark swaps the tokens. .keep-light restores the light palette inside
+   product mock-ups (browser and phone frames), which stay as they would look
+   as real screenshots. */
+html.dark {
+  color-scheme: dark;
+  --color-bg: #0b0d12;
+  --color-surface: #12151c;
+  --color-surface-2: #181c25;
+  --color-surface-3: #20252f;
+  --color-line: rgb(230 236 255 / 0.09);
+  --color-line-strong: rgb(230 236 255 / 0.16);
+  --color-fg: #eef1f7;
+  --color-muted: #a7aebd;
+  --color-subtle: #959cab;
+  --color-accent: #8ea2ff;
+  --color-accent-strong: #2c49d8;
+  --color-accent-soft: rgb(142 162 255 / 0.14);
+  --color-success: #3ecf8e;
+  --color-success-ink: #5fe0a5;
+  --color-warning: #f0b45a;
+  --color-danger: #f47878;
+}
+html.dark .keep-light, .keep-light {
+  color-scheme: light;
+  --color-bg: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1f3f6;
+  --color-surface-3: #e8ebf0;
+  --color-line: rgb(15 20 30 / 0.08);
+  --color-line-strong: rgb(15 20 30 / 0.14);
+  --color-fg: #0f131a;
+  --color-muted: #4b5262;
+  --color-subtle: #5e6573;
+  --color-accent: #3b5bf2;
+  --color-accent-strong: #2c49d8;
+  --color-accent-soft: rgb(59 91 242 / 0.1);
+  --color-success: #0c8452;
+  --color-success-ink: #0a6e45;
+  --color-warning: #a8650a;
+  --color-danger: #cf3434;
+  color: var(--color-fg);
+}
+html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+  transition: background-color .45s ease, border-color .45s ease, color .3s ease, fill .3s ease !important;
+}
+html.dark .card { box-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -16px rgb(0 0 0 / 0.6); }
+html.dark ::selection { background: rgb(142 162 255 / 0.3); }
 
 /* ───────────────────────── Base ───────────────────────── */
 @layer base {
@@ -128,8 +181,8 @@
 
 @utility bg-grid {
   background-image:
-    linear-gradient(to right, rgb(15 20 30 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(15 20 30 / 0.05) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in oklab, var(--color-fg) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-fg) 5%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 

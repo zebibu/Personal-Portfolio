@@ -46,7 +46,7 @@ function ProjectRow({ project, flip }: { project: Project; flip: boolean }) {
             <span className="h-px w-8 bg-line-strong" aria-hidden="true" />
             <span className="eyebrow">{project.category}</span>
             {live ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/[0.08] px-2 py-0.5 text-[11px] font-medium text-[#0a6e45]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/[0.08] px-2 py-0.5 text-[11px] font-medium text-success-ink">
                 <span className="size-1.5 rounded-full bg-success" aria-hidden="true" /> Live
               </span>
             ) : (
@@ -126,7 +126,7 @@ export function Projects() {
             index="02"
             eyebrow="Selected projects"
             title="Products companies actually need."
-            description="Five live projects (RestaurantOS, the GUZO website, the GUZO customer and rider apps, the Shemeta marketplace and Evangadi Forum), followed by eighteen product concepts across ERP, industrial ERP, CRM, manufacturing, commerce, logistics, healthcare, education, agriculture, livestock, gyms, garages, retail and mobile. Every project has a full case study. Then two website concepts (Adeyo real estate and Arada fashion) that I rebranded from licensed HorizonX templates. Concepts are labelled as such: the product concepts each have a working interactive demo built on realistic demo data, eleven of them also have their own animated concept website, and none is a client engagement."
+            description="Five live projects (RestaurantOS, the GUZO website, the GUZO customer and rider apps, the Shemeta marketplace and Evangadi Forum), followed by eighteen product concepts across ERP, industrial ERP, CRM, manufacturing, commerce, logistics, healthcare, education, agriculture, livestock, gyms, garages, retail and mobile. Every project has a full case study. Then two website concepts (Adeyo real estate and Arada fashion) that I rebranded from licensed HorizonX templates. Concepts are labelled as such: the product concepts each have a working interactive demo built on realistic demo data, sixteen of them also have their own animated concept website (in English, Italian and Amharic, with a light and dark mode), and none is a client engagement."
           />
           <Reveal delay={0.1}>
             <div role="tablist" aria-label="Filter projects" className="scrollbar-none -mx-1 flex max-w-full gap-1.5 overflow-x-auto rounded-full border border-line bg-fg/[0.02] p-1">

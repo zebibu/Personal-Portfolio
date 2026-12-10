@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { Icon } from '@/components/ui/Icon'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { profile } from '@/data/profile'
 import { cn } from '@/lib/cn'
 import { useSectionLink } from '@/lib/scroll'
@@ -106,6 +107,7 @@ export function Navbar() {
             </nav>
 
             <div className="flex items-center gap-2">
+              <ThemeToggle />
               <a
                 href={profile.cvUrl}
                 download

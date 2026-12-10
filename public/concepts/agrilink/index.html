@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem('concept-theme')==='dark'){var d=document.documentElement;d.classList.add('dark');d.classList.remove('light')}}catch(e){}</script>
 <title>AgriLink: Rural harvests to city buyers, with the trucks in between. · Portfolio concept</title>
 <meta name="description" content="A farm-to-city marketplace and logistics platform: a city storefront that shows where produce comes from, harvest offers from farmers, collection runs from rural hubs and mobile-money payouts. A portfolio concept designed and built by Zebibu Alemayew Beyene.">
 <meta name="theme-color" content="#faf6e9">
@@ -10,10 +11,16 @@
 <meta property="og:description" content="A farm-to-city marketplace and logistics platform: a city storefront that shows where produce comes from, harvest offers from farmers, collection runs from rural hubs and mobile-money payouts.">
 <meta property="og:image" content="https://personal-portfolio-zebibus-projects.vercel.app/concepts/agrilink/img/og.jpg">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/agrilink/">
+<link rel="alternate" hreflang="en" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/agrilink/">
+<link rel="alternate" hreflang="it" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/agrilink/it/">
+<link rel="alternate" hreflang="am" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/agrilink/am/">
+<link rel="alternate" hreflang="x-default" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/agrilink/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Ccircle%20cx%3D'16'%20cy%3D'16'%20r%3D'16'%20fill%3D'%239a5b06'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'Arial'%20font-weight%3D'700'%20font-size%3D'17'%20text-anchor%3D'middle'%20fill%3D'%23ffffff'%3EA%3C%2Ftext%3E%3C%2Fsvg%3E">
 <link rel="preload" href="/concepts/_shared/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/concepts/_shared/engine.css">
-<style>:root{--chrome:#ffffff;--chrome-2:#eef0f3;--chrome-dot:#d5d9df;--chrome-text:#6b7280;--shadow:rgba(30,40,60,.28);--grain:.03;--bg:#faf6e9;--bg-2:#ffffff;--fg:#1f1a0c;--muted:#5d5543;--line:rgba(60,45,10,.13);--surface:rgba(161,98,7,.05);--glass:rgba(255,255,255,.78);--accent:#9a5b06;--accent-ink:#ffffff;--accent-2:#65a30d;--display:'Instrument Serif', Georgia, serif;--body:'DM Sans', system-ui, sans-serif;--display-weight:400;--display-track:-0.02em;--display-style:italic}.wordmark{line-height:.9}.tour-step h3{font-size:clamp(36px,4vw,58px)}.card h3{font-size:30px}.step h3{font-size:38px}.panel h3{font-size:38px}.now h2{font-size:34px}.brand,.loader-name{font-style:italic;font-size:24px}</style>
+<style>:root{--chrome:#ffffff;--chrome-2:#eef0f3;--chrome-dot:#d5d9df;--chrome-text:#6b7280;--shadow:rgba(30,40,60,.28);--grain:.03;--bg:#faf6e9;--bg-2:#ffffff;--fg:#1f1a0c;--muted:#5d5543;--line:rgba(60,45,10,.13);--surface:rgba(161,98,7,.05);--glass:rgba(255,255,255,.78);--accent:#9a5b06;--accent-ink:#ffffff;--accent-2:#65a30d;--display:'Instrument Serif', Georgia, serif;--body:'DM Sans', system-ui, sans-serif;--display-weight:400;--display-track:-0.02em;--display-style:italic}html.dark{color-scheme:dark;--bg:#15120f;--bg-2:#201c1b;--fg:#f2f3f5;--muted:#a9adb8;--line:rgba(255,255,255,.12);--surface:rgba(255,255,255,.045);--glass:rgba(18,20,26,.74);--accent:#b6894b;--accent-ink:#0b0c10;--accent-2:#65a30d;--chrome:#16181c;--chrome-2:#22252b;--chrome-dot:#3a3d44;--chrome-text:#8b9099;--shadow:rgba(0,0,0,.7);--grain:.05}.wordmark{line-height:.9}.tour-step h3{font-size:clamp(36px,4vw,58px)}.card h3{font-size:30px}.step h3{font-size:38px}.panel h3{font-size:38px}.now h2{font-size:34px}.brand,.loader-name{font-style:italic;font-size:24px}</style>
 </head>
 <body class="grain hero-center">
 <a class="skip" href="#main">Skip to content</a>
@@ -22,7 +29,14 @@
 <header class="nav">
   <a class="brand" href="#top" aria-label="AgriLink home"><span class="brand-mark" aria-hidden="true">A</span>AgriLink</a>
   <nav class="links" aria-label="Sections"><a href="#screens">Screens</a><a href="#flow">How it works</a><a href="#features">Features</a><a href="#stack">Stack</a></nav>
-  <a class="pill" href="https://personal-portfolio-zebibus-projects.vercel.app/projects/agrilink" data-magnetic><span><span class="lbl-long">Read the </span>case study</span><span class="arw"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 10.5l7-7M5 3.5h5.5V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  <div class="tools">
+    <div class="lang" data-lang>
+    <button type="button" class="tool lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>EN</span></button>
+    <ul class="lang-list" hidden><li><a href="/concepts/agrilink/" hreflang="en" lang="en" aria-current="page" data-l="en">English</a></li><li><a href="/concepts/agrilink/it/" hreflang="it" lang="it" data-l="it">Italiano</a></li><li><a href="/concepts/agrilink/am/" hreflang="am" lang="am" data-l="am">አማርኛ</a></li></ul>
+  </div>
+    <button type="button" class="tool theme-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <a class="pill" href="https://personal-portfolio-zebibus-projects.vercel.app/projects/agrilink" data-magnetic><span><span class="lbl-long">Read the </span>case study</span><span class="arw"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 10.5l7-7M5 3.5h5.5V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  </div>
 </header>
 
 <main id="main">
@@ -167,7 +181,7 @@
   </div>
 </footer>
 
-<script type="application/json" id="site-data">{"slug":"agrilink","code":"AGRI/LINK","bg":"dots","light":true,"overlap":0.22,"heroTilt":14,"pinZoom":1.9,"hero":"center","tour":[{"v":0,"x":50,"y":50,"s":1},{"v":0,"x":28,"y":35,"s":2.2},{"v":1,"x":40,"y":30,"s":1.9},{"v":2,"x":45,"y":34,"s":1.8},{"v":3,"x":70,"y":44,"s":1.9}],"views":[{"id":"market","label":"City market","pins":[{"x":26,"y":35},{"x":86,"y":22},{"x":82,"y":32}]},{"id":"supply","label":"Farmer offers","pins":[{"x":30,"y":24},{"x":50,"y":32},{"x":28,"y":39}]},{"id":"logistics","label":"Collection & delivery","pins":[{"x":39,"y":24},{"x":30,"y":34},{"x":93,"y":33}]},{"id":"payouts","label":"Farmer payouts","pins":[{"x":24,"y":30},{"x":78,"y":44},{"x":93,"y":44}]}]}</script>
+<script type="application/json" id="site-data">{"slug":"agrilink","code":"AGRI/LINK","bg":"dots","light":true,"overlap":0.22,"heroTilt":14,"pinZoom":1.9,"hero":"center","ui":{"play":"Play the screen tour","pause":"Pause the screen tour","toDark":"Switch to dark mode","toLight":"Switch to light mode"},"tour":[{"v":0,"x":50,"y":50,"s":1},{"v":0,"x":28,"y":35,"s":2.2},{"v":1,"x":40,"y":30,"s":1.9},{"v":2,"x":45,"y":34,"s":1.8},{"v":3,"x":70,"y":44,"s":1.9}],"views":[{"id":"market","label":"City market","pins":[{"x":26,"y":35},{"x":86,"y":22},{"x":82,"y":32}]},{"id":"supply","label":"Farmer offers","pins":[{"x":30,"y":24},{"x":50,"y":32},{"x":28,"y":39}]},{"id":"logistics","label":"Collection & delivery","pins":[{"x":39,"y":24},{"x":30,"y":34},{"x":93,"y":33}]},{"id":"payouts","label":"Farmer payouts","pins":[{"x":24,"y":30},{"x":78,"y":44},{"x":93,"y":44}]}]}</script>
 <script src="/concepts/_shared/engine.js" defer></script>
 </body>
 </html>

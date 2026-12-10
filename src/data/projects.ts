@@ -461,7 +461,9 @@ export const projects: Project[] = [
       'An ERP platform that unifies inventory, purchasing, sales, suppliers, people and finance behind role-based access and a live executive dashboard.',
     hue: '#7090ff',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'Docker'],
-    links: {},
+    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/nexus-erp/' },
+    liveLabel: 'Concept website',
+    site: { id: 'site', label: 'Concept website', src: '/images/work/nexus-erp/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/nexus-erp' },
     overview:
       'NexusERP is designed for small and mid-sized companies that have outgrown spreadsheets but find enterprise suites too heavy. It brings every operational module into one workspace with a consistent data model, so a purchase order, the stock it replenishes and the invoice it produces are all connected.',
     problem:
@@ -524,7 +526,9 @@ export const projects: Project[] = [
       'A CRM with a drag-and-drop pipeline, customer timelines, follow-up reminders and team performance analytics — built for speed of daily use.',
     hue: '#a78bff',
     stack: ['Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'dnd-kit'],
-    links: {},
+    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/clientflow/' },
+    liveLabel: 'Concept website',
+    site: { id: 'site', label: 'Concept website', src: '/images/work/clientflow/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/clientflow' },
     overview:
       'ClientFlow focuses on the moments that matter to a salesperson: knowing who to call today, seeing the full history of a customer in one place, and moving deals forward with as little data entry as possible.',
     problem:
@@ -584,7 +588,9 @@ export const projects: Project[] = [
       'A manufacturing execution dashboard for production planning, machine status, material tracking and quality control — informed by hands-on experience on a production line.',
     hue: '#f5b84b',
     stack: ['React', 'TypeScript', 'Node.js', 'WebSockets', 'PostgreSQL', 'TimescaleDB', 'Tailwind CSS'],
-    links: {},
+    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/factory-os/' },
+    liveLabel: 'Concept website',
+    site: { id: 'site', label: 'Concept website', src: '/images/work/factory-os/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/factory-os' },
     overview:
       'FactoryOS gives production managers and line supervisors a live view of the plant: what is being made, which machines are running, where materials are short, and how quality is trending.',
     problem:
@@ -645,7 +651,9 @@ export const projects: Project[] = [
       'A complete commerce platform — fast storefront, faceted search, cart and checkout, customer accounts and an admin dashboard with sales analytics.',
     hue: '#3ecf8e',
     stack: ['Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Stripe', 'Tailwind CSS', 'Redux Toolkit'],
-    links: {},
+    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/marketly/' },
+    liveLabel: 'Concept website',
+    site: { id: 'site', label: 'Concept website', src: '/images/work/marketly/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/marketly' },
     overview:
       'Marketly builds on my earlier e-commerce clone work and takes it to product level: a storefront optimised for speed and conversion, plus the operational back office a real store needs.',
     problem:
@@ -707,7 +715,9 @@ export const projects: Project[] = [
       'A project management platform with Kanban boards, assignments, calendars, file attachments, notifications and team performance analytics.',
     hue: '#ff8a65',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Tailwind CSS'],
-    links: {},
+    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/workspace/' },
+    liveLabel: 'Concept website',
+    site: { id: 'site', label: 'Concept website', src: '/images/work/workspace/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/workspace' },
     overview:
       'WorkSpace helps small teams keep projects on track without the configuration overhead of enterprise tools. Real-time collaboration means everyone sees the same board, instantly.',
     problem:

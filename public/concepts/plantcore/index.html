@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem('concept-theme')==='dark'){var d=document.documentElement;d.classList.add('dark');d.classList.remove('light')}}catch(e){}</script>
 <title>PlantCore: Plants, materials, maintenance and costs for a multi-plant manufacturer. · Portfolio concept</title>
 <meta name="description" content="An industrial ERP for a group with several plants: group overview, material planning from BOMs, purchase requisitions, maintenance work orders and product costing with margin alerts. A portfolio concept designed and built by Zebibu Alemayew Beyene.">
 <meta name="theme-color" content="#f3f4f6">
@@ -10,10 +11,16 @@
 <meta property="og:description" content="An industrial ERP for a group with several plants: group overview, material planning from BOMs, purchase requisitions, maintenance work orders and product costing with margin alerts.">
 <meta property="og:image" content="https://personal-portfolio-zebibus-projects.vercel.app/concepts/plantcore/img/og.jpg">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/plantcore/">
+<link rel="alternate" hreflang="en" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/plantcore/">
+<link rel="alternate" hreflang="it" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/plantcore/it/">
+<link rel="alternate" hreflang="am" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/plantcore/am/">
+<link rel="alternate" hreflang="x-default" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/plantcore/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Ccircle%20cx%3D'16'%20cy%3D'16'%20r%3D'16'%20fill%3D'%23be123c'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'Arial'%20font-weight%3D'700'%20font-size%3D'17'%20text-anchor%3D'middle'%20fill%3D'%23ffffff'%3EP%3C%2Ftext%3E%3C%2Fsvg%3E">
 <link rel="preload" href="/concepts/_shared/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/concepts/_shared/engine.css">
-<style>:root{--chrome:#ffffff;--chrome-2:#eef0f3;--chrome-dot:#d5d9df;--chrome-text:#6b7280;--shadow:rgba(30,40,60,.28);--grain:.03;--bg:#f3f4f6;--bg-2:#ffffff;--fg:#111318;--muted:#545a66;--line:rgba(17,19,24,.12);--surface:rgba(17,19,24,.035);--glass:rgba(255,255,255,.8);--accent:#be123c;--accent-ink:#ffffff;--accent-2:#f59e0b;--display:'Space Grotesk', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:700;--display-track:-0.05em;--display-case:uppercase}</style>
+<style>:root{--chrome:#ffffff;--chrome-2:#eef0f3;--chrome-dot:#d5d9df;--chrome-text:#6b7280;--shadow:rgba(30,40,60,.28);--grain:.03;--bg:#f3f4f6;--bg-2:#ffffff;--fg:#111318;--muted:#545a66;--line:rgba(17,19,24,.12);--surface:rgba(17,19,24,.035);--glass:rgba(255,255,255,.8);--accent:#be123c;--accent-ink:#ffffff;--accent-2:#f59e0b;--display:'Space Grotesk', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:700;--display-track:-0.05em;--display-case:uppercase}html.dark{color-scheme:dark;--bg:#180c13;--bg-2:#23171f;--fg:#f2f3f5;--muted:#a9adb8;--line:rgba(255,255,255,.12);--surface:rgba(255,255,255,.045);--glass:rgba(18,20,26,.74);--accent:#d76e87;--accent-ink:#0b0c10;--accent-2:#f59e0b;--chrome:#16181c;--chrome-2:#22252b;--chrome-dot:#3a3d44;--chrome-text:#8b9099;--shadow:rgba(0,0,0,.7);--grain:.05}</style>
 </head>
 <body class="grain hero-split">
 <a class="skip" href="#main">Skip to content</a>
@@ -22,7 +29,14 @@
 <header class="nav">
   <a class="brand" href="#top" aria-label="PlantCore home"><span class="brand-mark" aria-hidden="true">P</span>PlantCore</a>
   <nav class="links" aria-label="Sections"><a href="#tour">Tour</a><a href="#screens">Screens</a><a href="#features">Features</a><a href="#flow">How it works</a><a href="#stack">Stack</a></nav>
-  <a class="pill" href="https://personal-portfolio-zebibus-projects.vercel.app/projects/plantcore" data-magnetic><span><span class="lbl-long">Read the </span>case study</span><span class="arw"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 10.5l7-7M5 3.5h5.5V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  <div class="tools">
+    <div class="lang" data-lang>
+    <button type="button" class="tool lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>EN</span></button>
+    <ul class="lang-list" hidden><li><a href="/concepts/plantcore/" hreflang="en" lang="en" aria-current="page" data-l="en">English</a></li><li><a href="/concepts/plantcore/it/" hreflang="it" lang="it" data-l="it">Italiano</a></li><li><a href="/concepts/plantcore/am/" hreflang="am" lang="am" data-l="am">አማርኛ</a></li></ul>
+  </div>
+    <button type="button" class="tool theme-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <a class="pill" href="https://personal-portfolio-zebibus-projects.vercel.app/projects/plantcore" data-magnetic><span><span class="lbl-long">Read the </span>case study</span><span class="arw"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 10.5l7-7M5 3.5h5.5V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  </div>
 </header>
 
 <main id="main">
@@ -189,7 +203,7 @@
   </div>
 </footer>
 
-<script type="application/json" id="site-data">{"slug":"plantcore","code":"PLANT/CORE","bg":"grid","light":true,"overlap":0.2,"heroTilt":14,"pinZoom":1.9,"hero":"split","tour":[{"v":0,"x":50,"y":50,"s":1},{"v":0,"x":80,"y":45,"s":2},{"v":1,"x":55,"y":32,"s":1.8},{"v":2,"x":45,"y":32,"s":1.8},{"v":3,"x":45,"y":55,"s":1.7}],"views":[{"id":"plants","label":"Plants overview","pins":[{"x":34,"y":29},{"x":40,"y":48},{"x":80,"y":45}]},{"id":"mrp","label":"Material planning","pins":[{"x":25,"y":30},{"x":59,"y":30},{"x":92,"y":30}]},{"id":"maintenance","label":"Maintenance","pins":[{"x":26,"y":26},{"x":28,"y":37},{"x":66,"y":37}]},{"id":"costing","label":"Product costing","pins":[{"x":32,"y":54},{"x":65,"y":27},{"x":32,"y":75}]}]}</script>
+<script type="application/json" id="site-data">{"slug":"plantcore","code":"PLANT/CORE","bg":"grid","light":true,"overlap":0.2,"heroTilt":14,"pinZoom":1.9,"hero":"split","ui":{"play":"Play the screen tour","pause":"Pause the screen tour","toDark":"Switch to dark mode","toLight":"Switch to light mode"},"tour":[{"v":0,"x":50,"y":50,"s":1},{"v":0,"x":80,"y":45,"s":2},{"v":1,"x":55,"y":32,"s":1.8},{"v":2,"x":45,"y":32,"s":1.8},{"v":3,"x":45,"y":55,"s":1.7}],"views":[{"id":"plants","label":"Plants overview","pins":[{"x":34,"y":29},{"x":40,"y":48},{"x":80,"y":45}]},{"id":"mrp","label":"Material planning","pins":[{"x":25,"y":30},{"x":59,"y":30},{"x":92,"y":30}]},{"id":"maintenance","label":"Maintenance","pins":[{"x":26,"y":26},{"x":28,"y":37},{"x":66,"y":37}]},{"id":"costing","label":"Product costing","pins":[{"x":32,"y":54},{"x":65,"y":27},{"x":32,"y":75}]}]}</script>
 <script src="/concepts/_shared/engine.js" defer></script>
 </body>
 </html>

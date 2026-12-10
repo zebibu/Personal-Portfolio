@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem('concept-theme')==='dark'){var d=document.documentElement;d.classList.add('dark');d.classList.remove('light')}}catch(e){}</script>
 <title>HomeFix: Sell the materials, send the technician, keep the shelves full. · Portfolio concept</title>
 <meta name="description" content="A point of sale and service system for a hardware store that also does home repairs: counter sales, repair requests and technician dispatch, job invoicing and stock with reorder levels. A portfolio concept designed and built by Zebibu Alemayew Beyene.">
 <meta name="theme-color" content="#fffbea">
@@ -10,10 +11,16 @@
 <meta property="og:description" content="A point of sale and service system for a hardware store that also does home repairs: counter sales, repair requests and technician dispatch, job invoicing and stock with reorder levels.">
 <meta property="og:image" content="https://personal-portfolio-zebibus-projects.vercel.app/concepts/homefix/img/og.jpg">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/homefix/">
+<link rel="alternate" hreflang="en" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/homefix/">
+<link rel="alternate" hreflang="it" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/homefix/it/">
+<link rel="alternate" hreflang="am" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/homefix/am/">
+<link rel="alternate" hreflang="x-default" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/homefix/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Ccircle%20cx%3D'16'%20cy%3D'16'%20r%3D'16'%20fill%3D'%230f5f8a'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'Arial'%20font-weight%3D'700'%20font-size%3D'17'%20text-anchor%3D'middle'%20fill%3D'%23ffffff'%3EH%3C%2Ftext%3E%3C%2Fsvg%3E">
 <link rel="preload" href="/concepts/_shared/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/concepts/_shared/engine.css">
-<style>:root{--chrome:#ffffff;--chrome-2:#eef0f3;--chrome-dot:#d5d9df;--chrome-text:#6b7280;--shadow:rgba(30,40,60,.28);--grain:.03;--bg:#fffbea;--bg-2:#ffffff;--fg:#1a1606;--muted:#5c5638;--line:rgba(60,50,0,.13);--surface:rgba(234,179,8,.07);--glass:rgba(255,255,255,.8);--accent:#0f5f8a;--accent-ink:#ffffff;--accent-2:#facc15;--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Manrope', system-ui, sans-serif;--display-weight:800;--display-track:-0.045em}</style>
+<style>:root{--chrome:#ffffff;--chrome-2:#eef0f3;--chrome-dot:#d5d9df;--chrome-text:#6b7280;--shadow:rgba(30,40,60,.28);--grain:.03;--bg:#fffbea;--bg-2:#ffffff;--fg:#1a1606;--muted:#5c5638;--line:rgba(60,50,0,.13);--surface:rgba(234,179,8,.07);--glass:rgba(255,255,255,.8);--accent:#0f5f8a;--accent-ink:#ffffff;--accent-2:#facc15;--display:'Bricolage Grotesque', system-ui, sans-serif;--body:'Manrope', system-ui, sans-serif;--display-weight:800;--display-track:-0.045em}html.dark{color-scheme:dark;--bg:#0b1219;--bg-2:#151d26;--fg:#f2f3f5;--muted:#a9adb8;--line:rgba(255,255,255,.12);--surface:rgba(255,255,255,.045);--glass:rgba(18,20,26,.74);--accent:#6c9cb8;--accent-ink:#0b0c10;--accent-2:#facc15;--chrome:#16181c;--chrome-2:#22252b;--chrome-dot:#3a3d44;--chrome-text:#8b9099;--shadow:rgba(0,0,0,.7);--grain:.05}</style>
 </head>
 <body class="grain hero-bento">
 <a class="skip" href="#main">Skip to content</a>
@@ -22,7 +29,14 @@
 <header class="nav">
   <a class="brand" href="#top" aria-label="HomeFix home"><span class="brand-mark" aria-hidden="true">H</span>HomeFix</a>
   <nav class="links" aria-label="Sections"><a href="#gallery">Screens</a><a href="#features">Features</a><a href="#flow">How it works</a><a href="#stack">Stack</a></nav>
-  <a class="pill" href="https://personal-portfolio-zebibus-projects.vercel.app/projects/homefix" data-magnetic><span><span class="lbl-long">Read the </span>case study</span><span class="arw"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 10.5l7-7M5 3.5h5.5V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  <div class="tools">
+    <div class="lang" data-lang>
+    <button type="button" class="tool lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>EN</span></button>
+    <ul class="lang-list" hidden><li><a href="/concepts/homefix/" hreflang="en" lang="en" aria-current="page" data-l="en">English</a></li><li><a href="/concepts/homefix/it/" hreflang="it" lang="it" data-l="it">Italiano</a></li><li><a href="/concepts/homefix/am/" hreflang="am" lang="am" data-l="am">አማርኛ</a></li></ul>
+  </div>
+    <button type="button" class="tool theme-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <a class="pill" href="https://personal-portfolio-zebibus-projects.vercel.app/projects/homefix" data-magnetic><span><span class="lbl-long">Read the </span>case study</span><span class="arw"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 10.5l7-7M5 3.5h5.5V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  </div>
 </header>
 
 <main id="main">
@@ -141,7 +155,7 @@
   </div>
 </footer>
 
-<script type="application/json" id="site-data">{"slug":"homefix","code":"HOME/FIX","bg":"squares","light":true,"overlap":0.22,"heroTilt":14,"pinZoom":1.9,"hero":"bento","tour":[{"v":0,"x":50,"y":50,"s":1},{"v":0,"x":86,"y":33,"s":2.2},{"v":1,"x":60,"y":45,"s":1.6},{"v":1,"x":88,"y":42,"s":2.1},{"v":2,"x":70,"y":35,"s":1.7}],"views":[{"id":"counter","label":"Counter sale","pins":[{"x":26,"y":29},{"x":42,"y":35},{"x":85,"y":31},{"x":89,"y":36}]},{"id":"services","label":"Repair requests","pins":[{"x":34,"y":40},{"x":91,"y":40},{"x":91,"y":69}]},{"id":"stock","label":"Stock","pins":[{"x":26,"y":28},{"x":53,"y":33},{"x":92,"y":33}]}]}</script>
+<script type="application/json" id="site-data">{"slug":"homefix","code":"HOME/FIX","bg":"squares","light":true,"overlap":0.22,"heroTilt":14,"pinZoom":1.9,"hero":"bento","ui":{"play":"Play the screen tour","pause":"Pause the screen tour","toDark":"Switch to dark mode","toLight":"Switch to light mode"},"tour":[{"v":0,"x":50,"y":50,"s":1},{"v":0,"x":86,"y":33,"s":2.2},{"v":1,"x":60,"y":45,"s":1.6},{"v":1,"x":88,"y":42,"s":2.1},{"v":2,"x":70,"y":35,"s":1.7}],"views":[{"id":"counter","label":"Counter sale","pins":[{"x":26,"y":29},{"x":42,"y":35},{"x":85,"y":31},{"x":89,"y":36}]},{"id":"services","label":"Repair requests","pins":[{"x":34,"y":40},{"x":91,"y":40},{"x":91,"y":69}]},{"id":"stock","label":"Stock","pins":[{"x":26,"y":28},{"x":53,"y":33},{"x":92,"y":33}]}]}</script>
 <script src="/concepts/_shared/engine.js" defer></script>
 </body>
 </html>

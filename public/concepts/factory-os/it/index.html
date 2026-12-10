@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="it" class="no-js light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem('concept-theme')==='dark'){var d=document.documentElement;d.classList.add('dark');d.classList.remove('light')}}catch(e){}</script>
+<title>FactoryOS: Visibilità in tempo reale dalla materia prima al prodotto finito. · Concept di portfolio</title>
+<meta name="description" content="Una dashboard di esecuzione della produzione per pianificazione, stato delle macchine, tracciamento dei materiali e controllo qualità. Un concept di portfolio progettato e sviluppato da Zebibu Alemayew Beyene.">
+<meta name="theme-color" content="#faf7f0">
+<meta property="og:title" content="FactoryOS: Visibilità in tempo reale dalla materia prima al prodotto finito.">
+<meta property="og:description" content="Una dashboard di esecuzione della produzione per pianificazione, stato delle macchine, tracciamento dei materiali e controllo qualità.">
+<meta property="og:image" content="https://personal-portfolio-zebibus-projects.vercel.app/concepts/factory-os/img/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<link rel="canonical" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/factory-os/it/">
+<link rel="alternate" hreflang="en" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/factory-os/">
+<link rel="alternate" hreflang="it" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/factory-os/it/">
+<link rel="alternate" hreflang="am" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/factory-os/am/">
+<link rel="alternate" hreflang="x-default" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/factory-os/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Ccircle%20cx%3D'16'%20cy%3D'16'%20r%3D'16'%20fill%3D'%23a84c06'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'Arial'%20font-weight%3D'700'%20font-size%3D'17'%20text-anchor%3D'middle'%20fill%3D'%23ffffff'%3EF%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preload" href="/concepts/_shared/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/concepts/_shared/engine.css">
+<style>:root{--chrome:#ffffff;--chrome-2:#eef0f3;--chrome-dot:#d5d9df;--chrome-text:#6b7280;--shadow:rgba(30,40,60,.28);--grain:.03;--bg:#faf7f0;--bg-2:#ffffff;--fg:#17140c;--muted:#5a5440;--line:rgba(40,30,0,.13);--surface:rgba(180,83,9,.05);--glass:rgba(255,255,255,.82);--accent:#a84c06;--accent-ink:#ffffff;--accent-2:#16a34a;--display:'Archivo', system-ui, sans-serif;--body:'Inter Tight', system-ui, sans-serif;--display-weight:800;--display-track:-0.04em;--display-case:uppercase}html.dark{color-scheme:dark;--bg:#16100f;--bg-2:#211b1b;--fg:#f2f3f5;--muted:#a9adb8;--line:rgba(255,255,255,.12);--surface:rgba(255,255,255,.045);--glass:rgba(18,20,26,.74);--accent:#c07e4b;--accent-ink:#0b0c10;--accent-2:#16a34a;--chrome:#16181c;--chrome-2:#22252b;--chrome-dot:#3a3d44;--chrome-text:#8b9099;--shadow:rgba(0,0,0,.7);--grain:.05}.display{font-stretch:112%}</style>
+</head>
+<body class="grain hero-fullbleed">
+<a class="skip" href="#main">Vai al contenuto</a>
+<div class="loader" aria-hidden="true"><div class="loader-in"><div class="loader-top"><span class="loader-name">FactoryOS</span><span class="loader-num">000</span></div><div class="loader-bar"><i></i></div></div></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="FactoryOS home"><span class="brand-mark" aria-hidden="true">F</span>FactoryOS</a>
+  <nav class="links" aria-label="Sezioni"><a href="#tour">Tour</a><a href="#screens">Schermate</a><a href="#features">Funzioni</a><a href="#journey">Come funziona</a><a href="#stack">Tecnologie</a></nav>
+  <div class="tools">
+    <div class="lang" data-lang>
+    <button type="button" class="tool lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Lingua: Italiano"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>IT</span></button>
+    <ul class="lang-list" hidden><li><a href="/concepts/factory-os/" hreflang="en" lang="en" data-l="en">English</a></li><li><a href="/concepts/factory-os/it/" hreflang="it" lang="it" aria-current="page" data-l="it">Italiano</a></li><li><a href="/concepts/factory-os/am/" hreflang="am" lang="am" data-l="am">አማርኛ</a></li></ul>
+  </div>
+    <button type="button" class="tool theme-btn" data-theme-toggle aria-label="Passa al tema scuro"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <a class="pill" href="https://personal-portfolio-zebibus-projects.vercel.app/projects/factory-os" data-magnetic><span><span class="lbl-long">Leggi il </span>case study</span><span class="arw"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 10.5l7-7M5 3.5h5.5V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero hero-v-fullbleed" id="top" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"><canvas></canvas></div>
+  
+  <div class="fb-bg" aria-hidden="true"><img src="/concepts/factory-os/img/s0.webp" srcset="/concepts/factory-os/img/s0-sm.webp 900w, /concepts/factory-os/img/s0.webp 1788w" sizes="(max-width: 900px) 94vw, 1100px" width="1788" height="1132" alt="" fetchpriority="high"></div>
+  <div class="fb-hud" aria-hidden="true"><i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i><span class="fb-clock mono">--:--:--</span><span class="fb-coord mono">PLANT BRESCIA · LINES 1–4 · SIMULATED TELEMETRY</span></div>
+  <div class="fb-ticker" aria-hidden="true"><div class="fb-roll"><span class="mono">F-01 Riempitrice A in marcia · OEE 87%</span><span class="mono">F-05 Riempitrice B ferma · calo di pressione ugello 7</span><span class="mono">Scarto 1,8% in questo turno</span><span class="mono">MO-3312 acqua frizzante 0,5 L · 94%</span><span class="mono">Preforme PET sufficienti per 2,4 giorni</span><span class="mono">Controllo coppia tappi superato · 15:00</span><span class="mono">F-01 Riempitrice A in marcia · OEE 87%</span><span class="mono">F-05 Riempitrice B ferma · calo di pressione ugello 7</span><span class="mono">Scarto 1,8% in questo turno</span><span class="mono">MO-3312 acqua frizzante 0,5 L · 94%</span><span class="mono">Preforme PET sufficienti per 2,4 giorni</span><span class="mono">Controllo coppia tappi superato · 15:00</span></div></div>
+  <div class="wrap fb-copy">
+    <div class="fb-panel">
+      <div class="hero-rise"><span class="tag"><span class="dot"></span><span class="shine">Esecuzione della produzione</span></span></div>
+      <h1 class="display hero-h1 " id="hero-title" data-split>Ogni macchina. *Ogni secondo.*</h1>
+      <p class="lede hero-rise">Una vista dal vivo del reparto: quali macchine lavorano, quali sono ferme e perché, cosa produce ogni linea dopo, dove mancano i materiali e come va la qualità, turno per turno.</p>
+      <div class="hero-rise"><div class="cta-btns left">
+        <a class="pill accent-pill" href="#screens" data-magnetic>Guarda le schermate<span class="arw"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="pill ghost" href="https://personal-portfolio-zebibus-projects.vercel.app/projects/factory-os" data-magnetic>Case study<span class="arw"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 10.5l7-7M5 3.5h5.5V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div></div>
+      <span class="mono disclaimer hero-rise">Concept di portfolio. FactoryOS e lo Stabilimento di Brescia sono fittizi e ogni nome e numero in queste schermate è un dato dimostrativo.</span>
+    </div>
+  </div>
+</section>
+
+<section class="statement" aria-label="Il problema">
+  <div class="statement-in wrap"><p data-words>Lo stato vive sulle *lavagne.* I fermi si scoprono *tardi,* i materiali bloccano una linea *senza preavviso* e i controlli qualità si leggono settimane dopo la spedizione del lotto.</p></div>
+</section>
+
+<section class="tour" id="tour" aria-labelledby="tour-title">
+  <div class="tour-in">
+    <div class="tour-side">
+      <span class="eyebrow mono">Tour guidato</span>
+      <h2 class="sr-only" id="tour-title">Un tour guidato di FactoryOS</h2>
+      <div class="tour-rail" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      <div class="tour-copy">
+        <div class="tour-step on"><span class="mono">01 / 04</span><h3>Lo stabilimento su uno schermo a parete</h3><p>Otto macchine su due linee, leggibili da un capo all’altro del reparto.</p></div>
+        <div class="tour-step"><span class="mono">02 / 04</span><h3>Fermi visti in pochi secondi</h3><p>La Riempitrice B si ferma e il suo riquadro diventa rosso con la causa.</p></div>
+        <div class="tour-step"><span class="mono">03 / 04</span><h3>Pianificare sulla capacità</h3><p>Ordini, cambi formato e manutenzione su un’unica linea del tempo.</p></div>
+        <div class="tour-step"><span class="mono">04 / 04</span><h3>Qualità durante la produzione</h3><p>Carte di controllo e checklist segnalano una deriva prima che il lotto sia finito.</p></div>
+      </div>
+    </div>
+    <div class="tour-view">
+      <div class="tour-cam"><img src="/concepts/factory-os/img/s0.webp" srcset="/concepts/factory-os/img/s0-sm.webp 900w, /concepts/factory-os/img/s0.webp 1788w" sizes="(max-width: 900px) 94vw, 1100px" width="1788" height="1132" alt="Schermata Reparto di FactoryOS" loading="lazy" class="on"><img src="/concepts/factory-os/img/s1.webp" srcset="/concepts/factory-os/img/s1-sm.webp 900w, /concepts/factory-os/img/s1.webp 1788w" sizes="(max-width: 900px) 94vw, 1100px" width="1788" height="1132" alt="Schermata Piano di produzione di FactoryOS" loading="lazy" class=""><img src="/concepts/factory-os/img/s2.webp" srcset="/concepts/factory-os/img/s2-sm.webp 900w, /concepts/factory-os/img/s2.webp 1788w" sizes="(max-width: 900px) 94vw, 1100px" width="1788" height="1132" alt="Schermata Controllo qualità di FactoryOS" loading="lazy" class=""></div>
+      <div class="hud" aria-hidden="true"><i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i><i class="reticle"></i><span class="read"></span><span class="read2"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec runway" id="screens" aria-labelledby="screens-title">
+  <div class="wrap">
+    <span class="eyebrow mono" data-reveal>Schermate · 03</span>
+    <h2 class="display h2" id="screens-title" data-split>Dalla linea al laboratorio.</h2>
+    <p class="lede blur-in">Il reparto, il piano di produzione e il controllo qualità. Tocca un punto per guardare da vicino.</p>
+    <div class="runway-grid" data-reveal>
+      <div class="stage">
+        <div class="hud" aria-hidden="true"><i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i><span class="json mono"></span><span class="meta mono"></span></div>
+        <div class="screen">
+          <div class="screen-cam">
+            <img src="/concepts/factory-os/img/s0.webp" srcset="/concepts/factory-os/img/s0-sm.webp 900w, /concepts/factory-os/img/s0.webp 1788w" sizes="(max-width: 900px) 94vw, 1100px" width="1788" height="1132" alt="Schermata Reparto di FactoryOS" loading="lazy" class="on">
+            <img src="/concepts/factory-os/img/s1.webp" srcset="/concepts/factory-os/img/s1-sm.webp 900w, /concepts/factory-os/img/s1.webp 1788w" sizes="(max-width: 900px) 94vw, 1100px" width="1788" height="1132" alt="Schermata Piano di produzione di FactoryOS" loading="lazy" class="">
+            <img src="/concepts/factory-os/img/s2.webp" srcset="/concepts/factory-os/img/s2-sm.webp 900w, /concepts/factory-os/img/s2.webp 1788w" sizes="(max-width: 900px) 94vw, 1100px" width="1788" height="1132" alt="Schermata Controllo qualità di FactoryOS" loading="lazy" class="">
+            <button type="button" class="pin on" data-v="0" data-i="0" style="left:30%;top:28%" aria-label="1: Il turno in quattro numeri">1</button><button type="button" class="pin on" data-v="0" data-i="1" style="left:37%;top:50%" aria-label="2: Ogni macchina è un riquadro">2</button><button type="button" class="pin on" data-v="0" data-i="2" style="left:16%;top:82%" aria-label="3: Un fermo non passa inosservato">3</button><button type="button" class="pin on" data-v="0" data-i="3" style="left:85%;top:27%" aria-label="4: Telemetria dal vivo">4</button>
+            <button type="button" class="pin" data-v="1" data-i="0" style="left:30%;top:30%" aria-label="1: Ordini su una linea del tempo" tabindex="-1">1</button><button type="button" class="pin" data-v="1" data-i="1" style="left:74%;top:40%" aria-label="2: La linea “adesso”" tabindex="-1">2</button><button type="button" class="pin" data-v="1" data-i="2" style="left:45%;top:52%" aria-label="3: Cambi formato e manutenzione" tabindex="-1">3</button><button type="button" class="pin" data-v="1" data-i="3" style="left:50%;top:82%" aria-label="4: Copertura dei materiali" tabindex="-1">4</button>
+            <button type="button" class="pin" data-v="2" data-i="0" style="left:45%;top:45%" aria-label="1: Carta SPC" tabindex="-1">1</button><button type="button" class="pin" data-v="2" data-i="1" style="left:88%;top:30%" aria-label="2: Checklist oraria" tabindex="-1">2</button><button type="button" class="pin" data-v="2" data-i="2" style="left:88%;top:60%" aria-label="3: Deviazione segnalata" tabindex="-1">3</button><button type="button" class="pin" data-v="2" data-i="3" style="left:40%;top:81%" aria-label="4: Resa e difetti" tabindex="-1">4</button>
+          </div>
+        </div>
+        <div class="tline">
+          <button type="button" class="tl-btn tl-prev" aria-label="Schermata precedente"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="tl-segs"><button type="button" class="tl-seg"><b></b>01<span>&nbsp;&nbsp;Reparto</span><span class="sr-only">: mostra Reparto</span></button><button type="button" class="tl-seg"><b></b>02<span>&nbsp;&nbsp;Piano di produzione</span><span class="sr-only">: mostra Piano di produzione</span></button><button type="button" class="tl-seg"><b></b>03<span>&nbsp;&nbsp;Controllo qualità</span><span class="sr-only">: mostra Controllo qualità</span></button></div>
+          <button type="button" class="tl-btn tl-play"></button>
+          <button type="button" class="tl-btn tl-next" aria-label="Schermata successiva"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <aside class="panel" aria-live="polite">
+        <span class="mono">In questa schermata</span>
+        <h3>Reparto</h3>
+        <ul class="plist"><li><button type="button" aria-pressed="false"><span class="n">1</span><span><b>Il turno in quattro numeri</b><small>Macchine in marcia, pezzi prodotti, tasso di scarto e OEE di stabilimento rispetto all’obiettivo.</small></span><span class="plus" aria-hidden="true">+</span></button></li><li><button type="button" aria-pressed="false"><span class="n">2</span><span><b>Ogni macchina è un riquadro</b><small>In marcia, inattiva o ferma, con ordine in corso, avanzamento, OEE e temperatura.</small></span><span class="plus" aria-hidden="true">+</span></button></li><li><button type="button" aria-pressed="false"><span class="n">3</span><span><b>Un fermo non passa inosservato</b><small>Una macchina ferma diventa rossa con un’icona di avviso, non solo un colore.</small></span><span class="plus" aria-hidden="true">+</span></button></li><li><button type="button" aria-pressed="false"><span class="n">4</span><span><b>Telemetria dal vivo</b><small>I valori arrivano via WebSocket; il badge mostra l’ultimo aggiornamento.</small></span><span class="plus" aria-hidden="true">+</span></button></li></ul>
+        <ul class="plist" hidden><li><button type="button" aria-pressed="false"><span class="n">1</span><span><b>Ordini su una linea del tempo</b><small>Ordini di produzione per quattro linee lungo il turno.</small></span><span class="plus" aria-hidden="true">+</span></button></li><li><button type="button" aria-pressed="false"><span class="n">2</span><span><b>La linea “adesso”</b><small>Mostra cosa dovrebbe produrre ogni linea in questo momento.</small></span><span class="plus" aria-hidden="true">+</span></button></li><li><button type="button" aria-pressed="false"><span class="n">3</span><span><b>Cambi formato e manutenzione</b><small>Anche i lavaggi CIP e la manutenzione programmata sono blocchi del piano.</small></span><span class="plus" aria-hidden="true">+</span></button></li><li><button type="button" aria-pressed="false"><span class="n">4</span><span><b>Copertura dei materiali</b><small>Giorni rimasti di preforme PET, concentrato e film termoretraibile, con un suggerimento di riordino.</small></span><span class="plus" aria-hidden="true">+</span></button></li></ul>
+        <ul class="plist" hidden><li><button type="button" aria-pressed="false"><span class="n">1</span><span><b>Carta SPC</b><small>Volume di riempimento rispetto ai limiti di controllo, con i punti vicini al limite evidenziati.</small></span><span class="plus" aria-hidden="true">+</span></button></li><li><button type="button" aria-pressed="false"><span class="n">2</span><span><b>Checklist oraria</b><small>Coppia dei tappi, allineamento etichette, CO₂ e tenuta, spuntati in linea.</small></span><span class="plus" aria-hidden="true">+</span></button></li><li><button type="button" aria-pressed="false"><span class="n">3</span><span><b>Deviazione segnalata</b><small>Una riempitrice ferma apre un ticket di manutenzione collegato all’ordine.</small></span><span class="plus" aria-hidden="true">+</span></button></li><li><button type="button" aria-pressed="false"><span class="n">4</span><span><b>Resa e difetti</b><small>Resa al primo passaggio, Cpk e difetti ogni 10.000 pezzi.</small></span><span class="plus" aria-hidden="true">+</span></button></li></ul>
+        <p class="panel-foot">Tocca un punto per avvicinare la vista. Schermate reali del prototipo funzionante, con dati dimostrativi.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <span class="eyebrow mono" data-reveal>Funzioni · 08</span>
+    <h2 class="display h2" id="features-title" data-split>Pensato per il reparto produttivo.</h2>
+    <div class="fbento">
+      <article class="card fb0" data-reveal style="--d:0s"><span class="mono">01</span><h3>Stato delle macchine</h3><p>Stati in marcia, inattiva e ferma in tempo reale, OEE e cause di fermo per macchina.</p></article>
+      <article class="card fb1" data-reveal style="--d:0.07s"><span class="mono">02</span><h3>Pianificazione</h3><p>Ordini di produzione pianificati sulla capacità delle linee, riprogrammabili trascinandoli.</p></article>
+      <article class="card fb2" data-reveal style="--d:0.14s"><span class="mono">03</span><h3>Ordini di produzione</h3><p>Distinta base, cicli di lavoro e avanzamento per ordine.</p></article>
+      <article class="card fb3" data-reveal style="--d:0s"><span class="mono">04</span><h3>Tracciamento materie prime</h3><p>Consumi rispetto alla distinta base, con previsione delle carenze.</p></article>
+      <article class="card fb4" data-reveal style="--d:0.07s"><span class="mono">05</span><h3>Controllo qualità</h3><p>Checklist digitali, tolleranze e carte SPC con avvisi fuori limite.</p></article>
+      <article class="card fb5" data-reveal style="--d:0.14s"><span class="mono">06</span><h3>Monitoraggio scorte</h3><p>Semilavorati e prodotti finiti per ubicazione.</p></article>
+      <article class="card fb6" data-reveal style="--d:0s"><span class="mono">07</span><h3>Analisi della produzione</h3><p>Produttività, resa, scarto e andamento dell’OEE per linea e turno.</p></article>
+      <article class="card fb7" data-reveal style="--d:0.07s"><span class="mono">08</span><h3>Avvisi con contesto</h3><p>Ogni avviso rimanda alla macchina, all’ordine e all’ultimo controllo qualità coinvolti.</p><div class="fb-shot"><img src="/concepts/factory-os/img/s1.webp" srcset="/concepts/factory-os/img/s1-sm.webp 900w, /concepts/factory-os/img/s1.webp 1788w" sizes="(max-width: 900px) 94vw, 1100px" width="1788" height="1132" alt="" loading="lazy"></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec timeline" id="journey" aria-labelledby="journey-title">
+  <div class="wrap">
+    <span class="eyebrow mono" data-reveal>Come funziona</span>
+    <h2 class="display h2" id="journey-title" data-split>Un ordine, dal piano al bancale.</h2>
+    <div class="tl-wrap"><span class="tl-line" aria-hidden="true"><i></i></span>
+    <ol class="tl-list">
+      <li data-reveal><span class="tl-dot" aria-hidden="true">01</span><div class="tl-text"><h3>Pianifica</h3><p>L’ordine viene assegnato a una linea, cambio formato incluso.</p></div><div class="tl-shot" aria-hidden="true" style="background-image:url(/concepts/factory-os/img/s0-sm.webp);background-size:140%;background-position:50% 50%"></div></li>
+      <li data-reveal><span class="tl-dot" aria-hidden="true">02</span><div class="tl-text"><h3>Produci</h3><p>La telemetria arriva dalle macchine e l’avanzamento si aggiorna dal vivo.</p></div><div class="tl-shot" aria-hidden="true" style="background-image:url(/concepts/factory-os/img/s0-sm.webp);background-size:220.00000000000003%;background-position:16% 82%"></div></li>
+      <li data-reveal><span class="tl-dot" aria-hidden="true">03</span><div class="tl-text"><h3>Reagisci</h3><p>Un fermo o una carenza genera un avviso con il suo contesto.</p></div><div class="tl-shot" aria-hidden="true" style="background-image:url(/concepts/factory-os/img/s1-sm.webp);background-size:150%;background-position:55% 40%"></div></li>
+      <li data-reveal><span class="tl-dot" aria-hidden="true">04</span><div class="tl-text"><h3>Controlla</h3><p>Controlli orari e carte SPC tengono il lotto entro i limiti.</p></div><div class="tl-shot" aria-hidden="true" style="background-image:url(/concepts/factory-os/img/s2-sm.webp);background-size:160%;background-position:45% 45%"></div></li>
+      <li data-reveal><span class="tl-dot" aria-hidden="true">05</span><div class="tl-text"><h3>Rendiconta</h3><p>Resa, scarto e OEE si aggregano per linea e turno.</p></div><div class="tl-shot" aria-hidden="true" style="background-image:url(/concepts/factory-os/img/s2-sm.webp);background-size:160%;background-position:45% 45%"></div></li>
+    </ol></div>
+  </div>
+</section>
+
+<section class="sec" id="stack" aria-labelledby="stack-title">
+  <div class="wrap stack-grid">
+    <div>
+      <span class="eyebrow mono" data-reveal>Come lo costruirei</span>
+      <h2 class="display h2" id="stack-title" data-split>Tempo reale per progetto.</h2>
+      <p class="lede blur-in">Un’architettura pianificata per il prodotto. Le schermate provengono da un prototipo front-end funzionante con dati dimostrativi e telemetria simulata.</p>
+      <div class="techs" data-reveal><span>React</span><span>TypeScript</span><span>Node.js</span><span>WebSockets</span><span>PostgreSQL</span><span>TimescaleDB</span></div>
+    </div>
+    <div class="layers">
+      <div class="layer" data-reveal style="--d:0s"><span class="mono">Edge</span><ul><li>Gateway di telemetria delle macchine (simulato)</li><li>Messaggi inoltrati via WebSocket</li></ul></div>
+      <div class="layer" data-reveal style="--d:0.08s"><span class="mono">Client</span><ul><li>Dashboard in React</li><li>Sottoscrizioni solo per le linee a schermo</li></ul></div>
+      <div class="layer" data-reveal style="--d:0.16s"><span class="mono">API</span><ul><li>Server REST + WebSocket in Node.js</li><li>Accessi per ruolo</li></ul></div>
+      <div class="layer" data-reveal style="--d:0.24s"><span class="mono">Dati</span><ul><li>PostgreSQL per ordini e distinte</li><li>TimescaleDB per telemetria e OEE</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="cta-title">
+  <div class="wrap">
+    <h2 class="display" id="cta-title" data-split>Guarda il reparto *com’è,* non com’era.</h2>
+    <div class="cta-btns" data-reveal>
+      <a class="pill accent-pill" href="https://personal-portfolio-zebibus-projects.vercel.app/projects/factory-os" data-magnetic>Leggi il case study<span class="arw"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 10.5l7-7M5 3.5h5.5V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="pill ghost" href="https://personal-portfolio-zebibus-projects.vercel.app/#contact" data-magnetic>Lavora con me<span class="arw"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 10.5l7-7M5 3.5h5.5V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </div>
+  </div>
+  <div class="giant" aria-hidden="true" data-text="factoryos"></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>FactoryOS è un concept di portfolio progettato e sviluppato da <a href="https://personal-portfolio-zebibus-projects.vercel.app">Zebibu Alemayew Beyene</a>. Non è un prodotto né un’azienda reale; le schermate provengono da un prototipo funzionante con dati dimostrativi.</p>
+    <p class="mono" style="text-transform:none;letter-spacing:0">Caratteri: Archivo, Inter Tight, Geist Mono · SIL Open Font License</p>
+  </div>
+</footer>
+
+<script type="application/json" id="site-data">{"slug":"factory-os","code":"FACTORY/OS","bg":"grid","light":true,"overlap":0.18,"pinZoom":1.9,"hero":"fullbleed","ui":{"play":"Avvia il tour delle schermate","pause":"Metti in pausa il tour delle schermate","toDark":"Passa al tema scuro","toLight":"Passa al tema chiaro"},"tour":[{"v":0,"x":50,"y":50,"s":1},{"v":0,"x":16,"y":82,"s":2.2},{"v":1,"x":55,"y":40,"s":1.5},{"v":2,"x":45,"y":45,"s":1.6}],"views":[{"id":"floor","label":"Reparto","pins":[{"x":30,"y":28},{"x":37,"y":50},{"x":16,"y":82},{"x":85,"y":27}]},{"id":"plan","label":"Piano di produzione","pins":[{"x":30,"y":30},{"x":74,"y":40},{"x":45,"y":52},{"x":50,"y":82}]},{"id":"quality","label":"Controllo qualità","pins":[{"x":45,"y":45},{"x":88,"y":30},{"x":88,"y":60},{"x":40,"y":81}]}]}</script>
+<script src="/concepts/_shared/engine.js" defer></script>
+</body>
+</html>

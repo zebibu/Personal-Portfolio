@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem('concept-theme')==='dark'){var d=document.documentElement;d.classList.add('dark');d.classList.remove('light')}}catch(e){}</script>
 <title>GymDesk: From sign-up to renewal, every membership under control. · Portfolio concept</title>
 <meta name="description" content="A gym management platform: member registration, plans and payments, automatic expiry control, QR check-in at the front desk and WhatsApp renewal reminders before a membership runs out. A portfolio concept designed and built by Zebibu Alemayew Beyene.">
 <meta name="theme-color" content="#f3f7f2">
@@ -10,10 +11,16 @@
 <meta property="og:description" content="A gym management platform: member registration, plans and payments, automatic expiry control, QR check-in at the front desk and WhatsApp renewal reminders before a membership runs out.">
 <meta property="og:image" content="https://personal-portfolio-zebibus-projects.vercel.app/concepts/gymdesk/img/og.jpg">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/gymdesk/">
+<link rel="alternate" hreflang="en" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/gymdesk/">
+<link rel="alternate" hreflang="it" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/gymdesk/it/">
+<link rel="alternate" hreflang="am" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/gymdesk/am/">
+<link rel="alternate" hreflang="x-default" href="https://personal-portfolio-zebibus-projects.vercel.app/concepts/gymdesk/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Ccircle%20cx%3D'16'%20cy%3D'16'%20r%3D'16'%20fill%3D'%230f766e'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'Arial'%20font-weight%3D'700'%20font-size%3D'17'%20text-anchor%3D'middle'%20fill%3D'%23ffffff'%3EG%3C%2Ftext%3E%3C%2Fsvg%3E">
 <link rel="preload" href="/concepts/_shared/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/concepts/_shared/engine.css">
-<style>:root{--chrome:#ffffff;--chrome-2:#eef0f3;--chrome-dot:#d5d9df;--chrome-text:#6b7280;--shadow:rgba(30,40,60,.28);--grain:.03;--bg:#f3f7f2;--bg-2:#ffffff;--fg:#0c1410;--muted:#4f5c55;--line:rgba(12,30,20,.12);--surface:rgba(12,30,20,.035);--glass:rgba(255,255,255,.72);--accent:#0f766e;--accent-ink:#ffffff;--accent-2:#a3e635;--display:'Unbounded', system-ui, sans-serif;--body:'Manrope', system-ui, sans-serif;--display-weight:700;--display-track:-0.045em}.wordmark{font-weight:800}.h2,.cta .display{font-weight:600}.tour-step h3,.card h3,.step h3,.panel h3{font-weight:600}</style>
+<style>:root{--chrome:#ffffff;--chrome-2:#eef0f3;--chrome-dot:#d5d9df;--chrome-text:#6b7280;--shadow:rgba(30,40,60,.28);--grain:.03;--bg:#f3f7f2;--bg-2:#ffffff;--fg:#0c1410;--muted:#4f5c55;--line:rgba(12,30,20,.12);--surface:rgba(12,30,20,.035);--glass:rgba(255,255,255,.72);--accent:#0f766e;--accent-ink:#ffffff;--accent-2:#a3e635;--display:'Unbounded', system-ui, sans-serif;--body:'Manrope', system-ui, sans-serif;--display-weight:700;--display-track:-0.045em}html.dark{color-scheme:dark;--bg:#0b1317;--bg-2:#151f23;--fg:#f2f3f5;--muted:#a9adb8;--line:rgba(255,255,255,.12);--surface:rgba(255,255,255,.045);--glass:rgba(18,20,26,.74);--accent:#529c96;--accent-ink:#0b0c10;--accent-2:#a3e635;--chrome:#16181c;--chrome-2:#22252b;--chrome-dot:#3a3d44;--chrome-text:#8b9099;--shadow:rgba(0,0,0,.7);--grain:.05}.wordmark{font-weight:800}.h2,.cta .display{font-weight:600}.tour-step h3,.card h3,.step h3,.panel h3{font-weight:600}</style>
 </head>
 <body class="grain hero-wordmark">
 <a class="skip" href="#main">Skip to content</a>
@@ -22,7 +29,14 @@
 <header class="nav">
   <a class="brand" href="#top" aria-label="GymDesk home"><span class="brand-mark" aria-hidden="true">G</span>GymDesk</a>
   <nav class="links" aria-label="Sections"><a href="#tour">Tour</a><a href="#screens">Screens</a><a href="#features">Features</a><a href="#flow">How it works</a><a href="#stack">Stack</a></nav>
-  <a class="pill" href="https://personal-portfolio-zebibus-projects.vercel.app/projects/gymdesk" data-magnetic><span><span class="lbl-long">Read the </span>case study</span><span class="arw"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 10.5l7-7M5 3.5h5.5V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  <div class="tools">
+    <div class="lang" data-lang>
+    <button type="button" class="tool lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>EN</span></button>
+    <ul class="lang-list" hidden><li><a href="/concepts/gymdesk/" hreflang="en" lang="en" aria-current="page" data-l="en">English</a></li><li><a href="/concepts/gymdesk/it/" hreflang="it" lang="it" data-l="it">Italiano</a></li><li><a href="/concepts/gymdesk/am/" hreflang="am" lang="am" data-l="am">አማርኛ</a></li></ul>
+  </div>
+    <button type="button" class="tool theme-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <a class="pill" href="https://personal-portfolio-zebibus-projects.vercel.app/projects/gymdesk" data-magnetic><span><span class="lbl-long">Read the </span>case study</span><span class="arw"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 10.5l7-7M5 3.5h5.5V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  </div>
 </header>
 
 <main id="main">
@@ -194,7 +208,7 @@
   </div>
 </footer>
 
-<script type="application/json" id="site-data">{"slug":"gymdesk","code":"GYM/DESK","bg":"beams","light":true,"overlap":0.3,"heroTilt":18,"pinZoom":1.9,"hero":"wordmark","tour":[{"v":0,"x":50,"y":50,"s":1},{"v":0,"x":44,"y":27,"s":2.1},{"v":0,"x":81,"y":45,"s":2.2},{"v":2,"x":27,"y":64,"s":2.2},{"v":3,"x":40,"y":40,"s":1.9}],"views":[{"id":"overview","label":"Overview","pins":[{"x":44,"y":28},{"x":47,"y":50},{"x":80,"y":45}]},{"id":"members","label":"Members","pins":[{"x":89,"y":15},{"x":59,"y":36},{"x":94,"y":36}]},{"id":"checkin","label":"Check-in","pins":[{"x":30,"y":22},{"x":28,"y":65},{"x":77,"y":22}]},{"id":"register","label":"New member","pins":[{"x":40,"y":38},{"x":27,"y":59},{"x":86,"y":22}]}]}</script>
+<script type="application/json" id="site-data">{"slug":"gymdesk","code":"GYM/DESK","bg":"beams","light":true,"overlap":0.3,"heroTilt":18,"pinZoom":1.9,"hero":"wordmark","ui":{"play":"Play the screen tour","pause":"Pause the screen tour","toDark":"Switch to dark mode","toLight":"Switch to light mode"},"tour":[{"v":0,"x":50,"y":50,"s":1},{"v":0,"x":44,"y":27,"s":2.1},{"v":0,"x":81,"y":45,"s":2.2},{"v":2,"x":27,"y":64,"s":2.2},{"v":3,"x":40,"y":40,"s":1.9}],"views":[{"id":"overview","label":"Overview","pins":[{"x":44,"y":28},{"x":47,"y":50},{"x":80,"y":45}]},{"id":"members","label":"Members","pins":[{"x":89,"y":15},{"x":59,"y":36},{"x":94,"y":36}]},{"id":"checkin","label":"Check-in","pins":[{"x":30,"y":22},{"x":28,"y":65},{"x":77,"y":22}]},{"id":"register","label":"New member","pins":[{"x":40,"y":38},{"x":27,"y":59},{"x":86,"y":22}]}]}</script>
 <script src="/concepts/_shared/engine.js" defer></script>
 </body>
 </html>
