@@ -126,7 +126,8 @@ export function CaseStudy() {
                     <Icon name="play" size={13} /> Demo
                   </a>
                 )}
-                {project.links.live && <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 underline underline-offset-4">Live <Icon name="arrowUpRight" size={13} /></a>}
+                {project.links.live && <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 underline underline-offset-4">{project.liveLabel ?? 'Live'} <Icon name="arrowUpRight" size={13} /></a>}
+                {project.moreLinks?.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 underline underline-offset-4">{l.label} <Icon name="arrowUpRight" size={13} /></a>)}
                 {project.links.github && <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 underline underline-offset-4"><GitHubIcon size={13} /> Code</a>}
               </dd>
             </div>
@@ -213,15 +214,15 @@ export function CaseStudy() {
             <Reveal>
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
-                  <h3 className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">{live ? 'Screens from the live site' : 'Try it yourself'}</h3>
+                  <h3 className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">{live ? (project.platform === 'mobile' ? 'Screens from the apps' : 'Screens from the live site') : 'Try it yourself'}</h3>
                   <p className="mt-2 max-w-xl text-muted">
                     {live
-                      ? 'Screenshots taken from the deployed site. Switch between them with the tabs, or open the live site to explore it yourself.'
+                      ? project.shotsIntro ?? 'Screenshots taken from the deployed site. Switch between them with the tabs, or open the live site to explore it yourself.'
                       : 'A working prototype with realistic demo data. Use the tabs or the in-app navigation, and click around: the filters, buttons and forms all work.'}
                   </p>
                   {live && project.links.live && (
                     <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full bg-fg px-4 py-2 text-sm font-medium text-bg transition hover:bg-fg/85">
-                      Open the live site <Icon name="arrowUpRight" size={14} />
+                      {project.liveLabel ?? 'Open the live site'} <Icon name="arrowUpRight" size={14} />
                     </a>
                   )}
                 </div>
