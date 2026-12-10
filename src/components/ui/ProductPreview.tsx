@@ -61,8 +61,14 @@ export function ShotView({ shot, name, className, eager = false }: { shot: Shot;
   if (shot.device === 'phone') {
     return (
       <div className={cn('flex aspect-[16/10] items-center justify-center overflow-hidden rounded-xl border border-line bg-surface-2', className)}>
-        <div className="w-[26%] min-w-[140px] rounded-[26px] border border-black/20 bg-[#0b0c0e] p-[5px] shadow-[0_30px_60px_-20px_rgba(15,20,30,0.45)]">
-          <div className="overflow-hidden rounded-[21px] bg-white">{img}</div>
+        <div className={cn('flex items-center justify-center', shot.src2 ? 'w-[58%] gap-[6%]' : 'w-[26%] min-w-[140px]')}>
+          {[img, shot.src2 && <img src={shot.src2} alt="" width={shot.width} height={shot.height} loading={eager ? 'eager' : 'lazy'} decoding="async" className="block h-auto w-full" />]
+            .filter(Boolean)
+            .map((el, i) => (
+              <div key={i} className={cn('rounded-[26px] border border-black/20 bg-[#0b0c0e] p-[5px] shadow-[0_30px_60px_-20px_rgba(15,20,30,0.45)]', shot.src2 && 'w-1/2', shot.src2 && i === 1 && 'translate-y-[6%]')}>
+                <div className="overflow-hidden rounded-[21px] bg-white">{el}</div>
+              </div>
+            ))}
         </div>
       </div>
     )

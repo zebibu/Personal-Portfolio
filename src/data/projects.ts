@@ -13,7 +13,7 @@
 export type Feature = { title: string; body: string }
 export type ArchLayer = { name: string; items: string[] }
 /** A screenshot of a live project. `url` is the address shown in the browser chrome. */
-export type Shot = { id: string; label: string; src: string; width: number; height: number; url: string; device?: 'phone' }
+export type Shot = { id: string; label: string; src: string; width: number; height: number; url: string; device?: 'phone'; /** A second phone shown beside the first. */ src2?: string }
 
 export type Project = {
   slug: string
@@ -29,6 +29,12 @@ export type Project = {
   note?: string
   /** Lead-in for the outcomes section. */
   outcomesIntro?: string
+  /** Label for the main live link (default: “Visit live site”). */
+  liveLabel?: string
+  /** Further links, e.g. a second app store listing. */
+  moreLinks?: { label: string; href: string }[]
+  /** Intro for the screenshots section of a live project. */
+  shotsIntro?: string
   name: string
   category: string
   platform: 'web' | 'mobile'
@@ -209,8 +215,83 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'shemeta',
+    slug: 'guzo-apps',
     index: '03',
+    kind: 'live',
+    name: 'GUZO Apps',
+    category: 'Mobile Apps · Customer, Rider & Ride',
+    platform: 'mobile',
+    tagline: 'Order, deliver and ride: the GUZO apps for Android.',
+    summary:
+      'The GUZO mobile apps: a customer app for food, groceries and packages with live tracking, and a rider app for accepting jobs, navigating and tracking earnings, both on Google Play. GUZO Ride, for booking a car or tuktuk, is coming soon.',
+    hue: '#e8590c',
+    stack: ['React Native', 'React', 'Node.js', 'Express', 'PostgreSQL', 'Supabase'],
+    links: { live: 'https://play.google.com/store/apps/details?id=com.guzo.app' },
+    liveLabel: 'Customer app on Google Play',
+    moreLinks: [{ label: 'Rider app on Google Play', href: 'https://play.google.com/store/apps/details?id=com.guzo.rider' }],
+    role: 'Full-stack & mobile development',
+    status: 'Customer & rider apps live on Google Play · GUZO Ride coming soon',
+    note: 'The customer and rider apps are live on Google Play. GUZO Ride (passenger rides by car or tuktuk) is announced on guzo-group.com as coming soon, so there are no screens of it here yet. The screens on this page are the app images published on guzo-group.com.',
+    shotsIntro: 'App screens as published on guzo-group.com. Install the apps from Google Play to try them.',
+    outcomesIntro:
+      'I don’t have download, order or retention figures to share for the apps, so I won’t quote any. These are the measures I would use to judge them:',
+    shots: [
+      { id: 'both', label: 'Customer & rider apps', src: '/images/work/guzo-apps/customer-home.webp', src2: '/images/work/guzo-apps/rider-online.webp', width: 350, height: 736, url: 'GUZO apps', device: 'phone' },
+      { id: 'customer', label: 'Customer app', src: '/images/work/guzo-apps/customer-home.webp', width: 350, height: 736, url: 'GUZO customer app', device: 'phone' },
+      { id: 'rider', label: 'Rider app', src: '/images/work/guzo-apps/rider-online.webp', width: 338, height: 725, url: 'GUZO rider app', device: 'phone' },
+    ],
+    overview:
+      'GUZO (ጉዞ, “journey” in Amharic) is a delivery and transport platform made for Ethiopia, live in Adama. I built its mobile apps alongside the merchant and admin web platforms. GUZO Delivery is the customer app: order from restaurants, groceries and shops, send a package across the city, follow the rider live and pay with cash or mobile money. GUZO Rider is the app for riders and drivers: go online, accept nearby jobs with one tap, navigate to pickup and drop-off and track earnings. GUZO Ride, for passengers booking a car or a tuktuk, is the next app on the way.',
+    problem:
+      'Delivery in Ethiopian cities runs on phone calls and cash. Customers can’t see where their order is, riders wait for calls instead of getting jobs nearby, and businesses have no way to manage the flow.',
+    problemPoints: [
+      'Customers have no visibility once an order leaves the restaurant or shop.',
+      'Riders lose time between jobs and have no clear record of their earnings.',
+      'Most customers pay with cash or mobile money, not cards.',
+      'Food, groceries, packages and rides each need a slightly different flow.',
+    ],
+    solution:
+      'Two Android apps on one shared backend. The customer app starts with what people need today (everyday orders or sending a package) and keeps the order live on a map until it arrives. The rider app is built around an online switch and a job feed: new orders nearby arrive as notifications, and accepting one starts navigation to the pickup.',
+    features: [
+      { title: 'Everyday orders', body: 'Customer app: restaurants, groceries and everyday shops near you, with categories and order again.' },
+      { title: 'Send a package', body: 'A rider picks up a parcel and delivers it across the city, same day, with a pickup code.' },
+      { title: 'Live tracking', body: 'Customers follow the order and the rider on a live map from pickup to the door.' },
+      { title: 'Cash or mobile money', body: 'Pay on delivery or with Ethiopian mobile money; no card needed.' },
+      { title: 'Rider job feed', body: 'Rider app: an online switch, nearby orders as notifications and one-tap accept.' },
+      { title: 'Navigation & earnings', body: 'Turn-by-turn navigation to pickup and drop-off, and an earnings tracker.' },
+      { title: 'Order management', body: 'Delivery assignment, rider management and notifications shared with the merchant and admin platforms.' },
+      { title: 'GUZO Ride (coming soon)', body: 'Passengers request a car or a tuktuk and follow the trip live.' },
+    ],
+    architecture: {
+      layers: [
+        { name: 'Apps', items: ['GUZO Delivery (customer)', 'GUZO Rider (riders & drivers)', 'GUZO Ride (coming soon)'] },
+        { name: 'Mobile', items: ['React Native', 'Live map tracking', 'Push notifications'] },
+        { name: 'Backend', items: ['Node.js + Express API', 'Order, delivery and rider services', 'Merchant & admin web platforms'] },
+        { name: 'Data', items: ['PostgreSQL', 'Supabase'] },
+      ],
+      notes: [
+        'The customer and rider apps share one backend with the merchant and admin web platforms, so an order placed in the customer app reaches the merchant and a nearby rider without anyone re-entering it.',
+      ],
+    },
+    decisions: [
+      { title: 'Start from the task', body: 'The customer home screen asks “what do you need today?” and leads with everyday orders and sending a package.' },
+      { title: 'Online means available', body: 'Riders get jobs only while their online switch is on, so dispatch only offers orders to riders who are ready.' },
+      { title: 'Local payments first', body: 'Cash on delivery and mobile money are first-class, because that is how most customers pay.' },
+    ],
+    challenges: [
+      { title: 'Live positions', body: 'Rider locations update on the customer’s map while the order is on its way.' },
+      { title: 'Two apps, one platform', body: 'Customer, rider, merchant and admin views all act on the same orders, so every status change has to reach each of them.' },
+    ],
+    metrics: [
+      'Orders completed and delivery time from pickup to door.',
+      'Time from an order being placed to a rider accepting it.',
+      'Rider earnings and jobs per online hour.',
+      'Repeat customers (“order again”).',
+    ],
+  },
+  {
+    slug: 'shemeta',
+    index: '04',
     kind: 'live',
     name: 'Shemeta',
     category: 'E-commerce Marketplace · Web & Mobile',
@@ -290,7 +371,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'evangadi-forum',
-    index: '04',
+    index: '05',
     kind: 'live',
     name: 'Evangadi Forum',
     category: 'Q&A Community Platform · Full-stack',
@@ -369,7 +450,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'nexus-erp',
-    index: '05',
+    index: '06',
     name: 'NexusERP',
     category: 'Enterprise Resource Planning',
     platform: 'web',
@@ -432,7 +513,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'clientflow',
-    index: '06',
+    index: '07',
     name: 'ClientFlow',
     category: 'Customer Relationship Management',
     platform: 'web',
@@ -492,7 +573,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'factory-os',
-    index: '07',
+    index: '08',
     name: 'FactoryOS',
     category: 'Manufacturing & Production',
     platform: 'web',
@@ -553,7 +634,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'marketly',
-    index: '08',
+    index: '09',
     name: 'Marketly',
     category: 'E-commerce & Marketplace',
     platform: 'web',
@@ -615,7 +696,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'workspace',
-    index: '09',
+    index: '10',
     name: 'WorkSpace',
     category: 'Project & Workforce Management',
     platform: 'web',
@@ -675,13 +756,13 @@ export const projects: Project[] = [
   },
   {
     slug: 'logitrack',
-    index: '10',
+    index: '11',
     name: 'LogiTrack',
     category: 'Logistics & Warehouse',
     platform: 'web',
     tagline: 'Every shipment, every pallet, in real time.',
     summary:
-      'A logistics and warehouse management app with stock control, order processing, live shipment tracking, fleet overview and delivery analytics.',
+      'A logistics and warehouse management app with a live road map of vans, pickups and trucks, fleet records, loading docks, shipment tracking and delivery analytics.',
     hue: '#38c6e8',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'PostGIS', 'WebSockets', 'Mapbox GL'],
     links: {},
@@ -700,9 +781,10 @@ export const projects: Project[] = [
       { title: 'Warehouse dashboard', body: 'Inbound, outbound, capacity and pick rate at a glance.' },
       { title: 'Stock management', body: 'Bin locations, cycle counts and stock transfers.' },
       { title: 'Shipment tracking', body: 'Status timeline from dispatch to proof of delivery.' },
-      { title: 'Delivery management', body: 'Route assignment, ETAs and delivery exceptions.' },
+      { title: 'Dispatch & docks', body: 'Loading docks show which vehicle is at each bay; a loaded van is dispatched and appears on the map.' },
       { title: 'Order processing', body: 'Pick, pack and ship workflow with barcode verification.' },
-      { title: 'Fleet overview', body: 'Vehicle positions, status and utilisation on a live map.' },
+      { title: 'Live road map', body: 'Vans, pickups and box trucks move along the motorways, with traffic queues, the selected route and ETAs.' },
+      { title: 'Fleet records', body: 'Each vehicle with plate, driver, payload, fuel or battery, odometer and next service.' },
       { title: 'Real-time simulation', body: 'Simulated GPS feed to demonstrate live updates.' },
       { title: 'Logistics analytics', body: 'On-time delivery rate, cost per delivery and lane performance.' },
     ],
@@ -734,7 +816,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'fittrack',
-    index: '11',
+    index: '12',
     name: 'FitTrack',
     category: 'Mobile Application',
     platform: 'mobile',
@@ -793,7 +875,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'buildora',
-    index: '12',
+    index: '13',
     name: 'Buildora',
     category: 'Corporate Website & Platform',
     platform: 'web',
@@ -853,7 +935,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'gymdesk',
-    index: '13',
+    index: '14',
     name: 'GymDesk',
     category: 'Gym & Membership Management',
     platform: 'web',
@@ -915,7 +997,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'garageline',
-    index: '14',
+    index: '15',
     name: 'GarageLine',
     category: 'Garage Website & Workshop Management',
     platform: 'web',
@@ -977,7 +1059,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'shoppilot',
-    index: '15',
+    index: '16',
     name: 'ShopPilot',
     category: 'Retail · AI Automation · WhatsApp & Telegram',
     platform: 'web',
@@ -1039,7 +1121,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'edunest',
-    index: '16',
+    index: '17',
     name: 'EduNest',
     category: 'Online School Platform',
     platform: 'web',
@@ -1101,7 +1183,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'herdbook',
-    index: '17',
+    index: '18',
     name: 'HerdBook',
     category: 'Livestock & Farm Management',
     platform: 'web',
@@ -1163,7 +1245,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'agrilink',
-    index: '18',
+    index: '19',
     name: 'AgriLink',
     category: 'Farm-to-City Marketplace & Logistics',
     platform: 'web',
@@ -1225,7 +1307,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'plantcore',
-    index: '19',
+    index: '20',
     name: 'PlantCore',
     category: 'Industrial ERP',
     platform: 'web',
@@ -1287,7 +1369,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'homefix',
-    index: '20',
+    index: '21',
     name: 'HomeFix',
     category: 'Hardware Store & Home Maintenance',
     platform: 'web',
@@ -1349,7 +1431,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'martcircle',
-    index: '21',
+    index: '22',
     name: 'MartCircle',
     category: 'Mini Supermarket CRM',
     platform: 'web',
@@ -1411,7 +1493,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'medlink',
-    index: '22',
+    index: '23',
     name: 'MedLink',
     category: 'Hospital, Telemedicine & Pharmacy',
     platform: 'web',
