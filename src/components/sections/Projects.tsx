@@ -26,6 +26,7 @@ function ProjectRow({ project, flip }: { project: Project; flip: boolean }) {
   const y = useTransform(scrollYProgress, [0, 1], desktop ? [50, -50] : [0, 0])
   const href = `/projects/${project.slug}`
   const live = project.kind === 'live'
+  const tpl = project.kind === 'template'
 
   return (
     <motion.article
@@ -49,7 +50,7 @@ function ProjectRow({ project, flip }: { project: Project; flip: boolean }) {
                 <span className="size-1.5 rounded-full bg-success" aria-hidden="true" /> Live
               </span>
             ) : (
-              <span className="rounded-full border border-line-strong px-2 py-0.5 text-[11px] text-muted">Concept</span>
+              <span className="rounded-full border border-line-strong px-2 py-0.5 text-[11px] text-muted">{tpl ? 'Concept · template' : 'Concept'}</span>
             )}
           </div>
           <h3 id={`p-${project.slug}`} className="mt-5 text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.045em]">
@@ -57,7 +58,7 @@ function ProjectRow({ project, flip }: { project: Project; flip: boolean }) {
           </h3>
           <p className="mt-3 text-lg text-fg/90">{project.tagline}</p>
           <p className="mt-4 leading-relaxed text-muted">{project.summary}</p>
-          <ul className="mt-6 flex flex-wrap gap-1.5" aria-label={live ? 'Technology stack' : 'Proposed technology stack'}>
+          <ul className="mt-6 flex flex-wrap gap-1.5" aria-label={live || tpl ? 'Technology stack' : 'Proposed technology stack'}>
             {project.stack.slice(0, 6).map((s) => (
               <li key={s}><Tag>{s}</Tag></li>
             ))}
@@ -67,7 +68,7 @@ function ProjectRow({ project, flip }: { project: Project; flip: boolean }) {
               View case study
               <Icon name="arrowRight" size={15} className="transition-transform duration-300 group-hover:translate-x-0.5" />
             </Link>
-            {!live && (
+            {!live && !tpl && (
               <Link to={`${href}#demo`} className="inline-flex items-center gap-1.5 text-sm text-muted transition hover:text-fg">
                 <Icon name="play" size={14} /> Interactive demo
               </Link>
@@ -125,7 +126,7 @@ export function Projects() {
             index="02"
             eyebrow="Selected projects"
             title="Products companies actually need."
-            description="Five live projects (RestaurantOS, the GUZO website, the GUZO customer and rider apps, the Shemeta marketplace and Evangadi Forum), followed by eighteen product concepts across ERP, industrial ERP, CRM, manufacturing, commerce, logistics, healthcare, education, agriculture, livestock, gyms, garages, retail and mobile. Every project has a full case study. Concepts are labelled as such: each has a working interactive demo built on realistic demo data, and none is a client engagement."
+            description="Five live projects (RestaurantOS, the GUZO website, the GUZO customer and rider apps, the Shemeta marketplace and Evangadi Forum), followed by eighteen product concepts across ERP, industrial ERP, CRM, manufacturing, commerce, logistics, healthcare, education, agriculture, livestock, gyms, garages, retail and mobile. Every project has a full case study. Then two website concepts (Adeyo real estate and Arada fashion) that I rebranded from licensed HorizonX templates. Concepts are labelled as such: the product concepts each have a working interactive demo built on realistic demo data, and none is a client engagement."
           />
           <Reveal delay={0.1}>
             <div role="tablist" aria-label="Filter projects" className="scrollbar-none -mx-1 flex max-w-full gap-1.5 overflow-x-auto rounded-full border border-line bg-fg/[0.02] p-1">

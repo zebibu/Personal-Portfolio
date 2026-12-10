@@ -59,6 +59,8 @@ export function CaseStudy() {
   const project = projects[idx]
   const entry = previews[slug]
   const live = project?.kind === 'live'
+  const tpl = project?.kind === 'template'
+  const shotsOnly = live || tpl
   const views = entry?.views ?? project?.shots?.map((s) => ({ id: s.id, label: s.label })) ?? []
   const cover = entry?.cover ?? views[0]?.id ?? ''
   const [demoView, setDemoView] = useState(cover)
@@ -97,7 +99,7 @@ export function CaseStudy() {
                 <span className="size-1.5 rounded-full bg-success" aria-hidden="true" /> Live project
               </span>
             ) : (
-              <span className="rounded-full border border-warning/30 bg-warning/[0.08] px-2.5 py-0.5 text-xs text-warning">Portfolio concept</span>
+              <span className="rounded-full border border-warning/30 bg-warning/[0.08] px-2.5 py-0.5 text-xs text-warning">{tpl ? 'Portfolio concept · built on a template' : 'Portfolio concept'}</span>
             )}
           </div>
           <SplitText as="h1" text={project.name} delay={0.1} className="mt-5 text-[clamp(3rem,9vw,7rem)] font-semibold leading-[0.95] tracking-[-0.055em]" />
@@ -121,7 +123,7 @@ export function CaseStudy() {
             <div>
               <dt className="eyebrow">Links</dt>
               <dd className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                {!live && (
+                {!shotsOnly && (
                   <a href="#demo" onClick={(e) => { e.preventDefault(); scrollTo('#demo') }} className="inline-flex items-center gap-1.5 underline decoration-line-strong underline-offset-4 hover:decoration-accent">
                     <Icon name="play" size={13} /> Demo
                   </a>
@@ -210,13 +212,13 @@ export function CaseStudy() {
             </Stagger>
           </Block>
 
-          <Block id="demo" num="05" title={live ? 'See it live' : 'Interactive demo'}>
+          <Block id="demo" num="05" title={live ? 'See it live' : tpl ? 'Screens' : 'Interactive demo'}>
             <Reveal>
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
-                  <h3 className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">{live ? (project.platform === 'mobile' ? 'Screens from the apps' : 'Screens from the live site') : 'Try it yourself'}</h3>
+                  <h3 className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">{live ? (project.platform === 'mobile' ? 'Screens from the apps' : 'Screens from the live site') : tpl ? 'Screens from the build' : 'Try it yourself'}</h3>
                   <p className="mt-2 max-w-xl text-muted">
-                    {live
+                    {shotsOnly
                       ? project.shotsIntro ?? 'Screenshots taken from the deployed site. Switch between them with the tabs, or open the live site to explore it yourself.'
                       : 'A working prototype with realistic demo data. Use the tabs or the in-app navigation, and click around: the filters, buttons and forms all work.'}
                   </p>
@@ -245,13 +247,13 @@ export function CaseStudy() {
               </div>
             </Reveal>
             <Reveal delay={0.08}>
-              <div id="demo-panel" role="tabpanel" aria-label={live ? `${project.name} screenshots` : `${project.name} interactive prototype`} className="mt-8">
+              <div id="demo-panel" role="tabpanel" aria-label={shotsOnly ? `${project.name} screenshots` : `${project.name} interactive prototype`} className="mt-8">
                 {entry ? (
                   <ProductPreview slug={project.slug} view={demoView} onViewChange={setDemoView} interactive />
                 ) : (
                   shotFor(demoView) && <ShotView shot={shotFor(demoView)!} name={project.name} eager />
                 )}
-                {project.platform === 'web' && !live && <p className="mt-3 flex items-center gap-2 text-xs text-subtle md:hidden">
+                {project.platform === 'web' && !shotsOnly && <p className="mt-3 flex items-center gap-2 text-xs text-subtle md:hidden">
                   <Icon name="layout" size={13} /> Designed for desktop. It still works here, but it's best viewed on a larger screen.
                 </p>}
               </div>
@@ -291,11 +293,11 @@ export function CaseStudy() {
                 </ul>
               </Reveal>
               <Reveal delay={0.06}>
-                <h3 id="stack" className="font-medium">{live ? 'Technology stack' : 'Proposed technology stack'}</h3>
+                <h3 id="stack" className="font-medium">{shotsOnly ? 'Technology stack' : 'Proposed technology stack'}</h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {project.stack.map((s) => <li key={s}><Tag className="px-3 py-1.5 text-xs">{s}</Tag></li>)}
                 </ul>
-                {!live && <p className="mt-4 text-xs text-subtle">The demo on this page is built with React, TypeScript and Tailwind CSS.</p>}
+                {!shotsOnly && <p className="mt-4 text-xs text-subtle">The demo on this page is built with React, TypeScript and Tailwind CSS.</p>}
               </Reveal>
             </div>
           </Block>
@@ -322,7 +324,7 @@ export function CaseStudy() {
                     <figcaption className="mt-3 flex items-center justify-between text-sm text-muted">
                       {v.label}
                       <button type="button" onClick={() => { setDemoView(v.id); scrollTo('#demo') }} className="inline-flex items-center gap-1 text-subtle transition hover:text-fg">
-                        {live ? 'Show above' : 'Open in demo'} <Icon name="arrowUp" size={13} />
+                        {shotsOnly ? 'Show above' : 'Open in demo'} <Icon name="arrowUp" size={13} />
                       </button>
                     </figcaption>
                   </figure>
