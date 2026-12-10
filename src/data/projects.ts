@@ -18,8 +18,8 @@ export type Shot = { id: string; label: string; src: string; width: number; heig
 export type Project = {
   slug: string
   index: string
-  /** 'live' = real, deployed work. Omitted = portfolio concept. */
-  kind?: 'live' | 'concept'
+  /** 'live' = real, deployed work. 'template' = a concept site built by customising a licensed template, shown with screenshots. Omitted = portfolio concept. */
+  kind?: 'live' | 'concept' | 'template'
   /** Screenshots, used for live projects in place of a built-in demo. */
   shots?: Shot[]
   /** Overrides for the case-study header (defaults suit concepts). */
@@ -1552,6 +1552,125 @@ export const projects: Project[] = [
       'Share of follow-ups done online instead of in person.',
       'Prescription errors and medicine stock-outs per month.',
     ],
+  },
+  {
+    slug: 'adeyo',
+    index: '24',
+    kind: 'template',
+    name: 'Adeyo',
+    category: 'Real estate website',
+    platform: 'web',
+    tagline: 'A villa listing in Addis Ababa, priced in birr, with a scroll-driven walkthrough.',
+    summary:
+      'A luxury real estate landing page for a fictional Addis Ababa agency, rebranded from the licensed HorizonX “Altura” template: layered depth hero, liquid-glass navigation, a featured villa card and a scroll-scrubbed walkthrough of the home.',
+    hue: '#2f5d8a',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    links: {},
+    role: 'Template customisation & rebrand',
+    status: 'Concept built on a licensed template',
+    note: 'This is a portfolio concept built on the HorizonX “Altura Coastal Residences” template, which I licensed. The layout, motion, code structure and imagery come from the template; my work was the rebrand, the local content and the checks. Adeyo, Villa Entoto and the listing are fictional, and nothing here is for sale.',
+    shotsIntro:
+      'Screenshots of the rebranded site running locally. It is not public yet, because the template licence does not allow sharing its source files.',
+    outcomesIntro: 'This concept has no users or sales, so there are no results to report. In a real agency site I would track:',
+    shots: [
+      { id: 'hero', label: 'Hero (desktop)', src: '/images/work/adeyo/hero.webp', width: 1800, height: 1125, url: 'adeyo (local preview)' },
+      { id: 'mobile', label: 'Hero (mobile)', src: '/images/work/adeyo/mobile.webp', width: 780, height: 1688, url: 'adeyo (local preview)', device: 'phone' },
+    ],
+    overview:
+      'Adeyo shows how a premium template can be turned into a believable local brand. The original template sells a beach house in California in dollars. I rebranded it as an Addis Ababa agency featuring Villa Entoto in Shiro Meda, with prices in birr, sizes in square metres, local copy for each room of the walkthrough, and a clear notice that the listing is fictional.',
+    problem:
+      'Premium real estate templates are written for the US market. Used as they are in Ethiopia, the brand, currency, units and copy all feel foreign.',
+    problemPoints: [
+      'Prices in dollars and sizes in square feet mean little to buyers in Addis Ababa.',
+      'Copy about the Pacific and pine trees does not match a home in the city.',
+      'A demo listing can be mistaken for a real one unless it says it is fictional.',
+    ],
+    solution:
+      'Keep the template’s layout, motion and accessibility work, and change everything a local buyer reads: brand and wordmark, featured home, location, price in birr, size in m², collections, and the captions of the walkthrough. Then add a visible concept notice and record the changes in the credits file.',
+    features: [
+      { title: 'Depth hero', body: 'A giant wordmark sits between the sky and the house, so the villa stands in front of the brand name.' },
+      { title: 'Liquid-glass navigation', body: 'Frosted nav, collection tags and a featured-villa card that stay readable over the photo.' },
+      { title: 'Featured villa card', body: 'Villa Entoto in Shiro Meda: 5 bed, 6 bath, 596 m², ETB 98,500,000.' },
+      { title: 'Scroll walkthrough', body: 'A camera move through the home, scrubbed by scroll, with a caption for each room.' },
+      { title: 'Reduced motion', body: 'Visitors who turn off animation get the same content without the camera move.' },
+      { title: 'Concept notice', body: 'A footer that says plainly the brand and listing are fictional.' },
+    ],
+    architecture: {
+      layers: [
+        { name: 'Page', items: ['Static HTML, no build step', 'CSS variables for colours, glass and spacing'] },
+        { name: 'Scripts', items: ['Hero geometry and wordmark placement', 'Glass refraction effect', 'Scroll-driven walkthrough on a canvas'] },
+      ],
+      notes: ['The site stays static, as the template’s own rules ask, so it can be hosted anywhere.'],
+    },
+    decisions: [
+      { title: 'Change the words, keep the craft', body: 'The template’s motion and layout already work; the value was in making the content feel local.' },
+      { title: 'Birr and m²', body: 'Prices and sizes use the units Ethiopian buyers use.' },
+      { title: 'Say it is fictional', body: 'A notice on the page and in the credits prevents the listing being taken as real.' },
+    ],
+    challenges: [
+      { title: 'Licence limits', body: 'The template’s source cannot be shared publicly, so the site stays private and only screenshots appear here.' },
+      { title: 'Captions versus footage', body: 'Room captions must match frames that were made for a different house.' },
+    ],
+    metrics: ['Viewing requests per listing.', 'Share of visitors who scroll through the whole walkthrough.', 'Time from first visit to a booked viewing.'],
+  },
+  {
+    slug: 'arada',
+    index: '25',
+    kind: 'template',
+    name: 'Arada',
+    category: 'Fashion e-commerce',
+    platform: 'web',
+    tagline: 'A shoppable runway for an Addis Ababa streetwear label, priced in birr.',
+    summary:
+      'A shoppable runway section for a fictional Addis Ababa streetwear label, rebranded from the licensed HorizonX “Meridian Runway” template: six looks, numbered pins on every piece, a camera push-in, an “In this look” panel with sizes, a full-look bundle and a bag.',
+    hue: '#2b3038',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    links: {},
+    role: 'Template customisation & rebrand',
+    status: 'Concept built on a licensed template',
+    note: 'This is a portfolio concept built on the HorizonX “Meridian Runway” template, which I licensed. The layout, interactions and code structure come from the template; my work was the rebrand, a new logo, birr pricing across the page, catalogue and bag, and the checks. Arada, Drop 01, the looks and the prices are fictional, and nothing here is for sale.',
+    shotsIntro:
+      'A screenshot of the rebranded section running locally. It is not public yet, because the template licence does not allow sharing its source files.',
+    outcomesIntro: 'This concept has no customers or sales, so there are no results to report. In a real store I would track:',
+    shots: [
+      { id: 'runway', label: 'Runway and “In this look” panel', src: '/images/work/arada/runway.webp', width: 1800, height: 1125, url: 'arada (local preview)' },
+    ],
+    overview:
+      'Arada turns a premium runway template into a local streetwear brand. The original is a fictional label priced in dollars. I renamed it Arada, after the old Addis Ababa district and the slang for street-smart, drew a new logo, renamed the collection Drop 01, and moved every price to birr: on the product cards, in the full-look bundle, in the catalogue data and in the bag totals.',
+    problem:
+      'Fashion templates are built for Western stores. An Ethiopian label needs its own name and identity, prices in birr, and totals that stay consistent everywhere they appear.',
+    problemPoints: [
+      'Prices appear in three places (page, catalogue file and bag) and must always agree.',
+      'The bundle discount has to recalculate correctly in the new currency.',
+      'A demo store can be mistaken for a real shop unless it says it is fictional.',
+    ],
+    solution:
+      'Rebrand the section as Arada with an original logo, convert all prices to birr in the page, the catalogue and the bag’s currency formatting, keep the template’s interactions and accessibility unchanged, and add a concept notice to the bag and the footer.',
+    features: [
+      { title: 'Runway of six looks', body: 'The active model stands in front while the others blur behind, with arrows, progress ticks and autoplay.' },
+      { title: 'Numbered pins', body: 'Each piece has a pin, and hovering a product card highlights its pin.' },
+      { title: 'Camera push-in', body: 'Tapping a pin zooms in on that piece, about 2.3× on desktop and 2× on phones.' },
+      { title: 'In this look', body: 'Each piece with colour, name, price in birr, size picker and add button.' },
+      { title: 'Full-look bundle', body: 'Add all three pieces with a 10% saving, for example ETB 49,000 down to ETB 44,100.' },
+      { title: 'Bag', body: 'A shortlist with a birr subtotal. It is a front-end demo: no order or payment is taken.' },
+    ],
+    architecture: {
+      layers: [
+        { name: 'Page', items: ['Static HTML with a runway-section custom element', 'Catalogue in a JSON file'] },
+        { name: 'Scripts', items: ['Look carousel, pins, size pickers, bundle and bag', 'Camera push-in add-on', 'Bag saved in the browser'] },
+      ],
+      notes: ['Pins, product cards and the catalogue stay in step, as the template requires.'],
+    },
+    decisions: [
+      { title: 'One currency everywhere', body: 'Birr formatting is set once in the script, and the page and catalogue use the same prices.' },
+      { title: 'An original mark', body: 'The diamond logo nods to woven tibeb borders and replaces the template’s brand.' },
+      { title: 'Say it is fictional', body: 'The bag and footer both state that the brand and products are not real.' },
+    ],
+    challenges: [
+      { title: 'Licence limits', body: 'The template’s source cannot be shared publicly, so the site stays private and only screenshots appear here.' },
+      { title: 'Keeping data in step', body: 'Every price change had to match across markup, catalogue and bag totals.' },
+    ],
+    metrics: ['Full-look bundle take-up.', 'Pins tapped per visit.', 'Bag-to-checkout rate in a real store.'],
   },
 ]
 
