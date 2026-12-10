@@ -20,18 +20,23 @@
   }
 
   /* ---------- text splitting ---------- */
+  // *phrase in stars* marks a highlighted run of words
+  const marked = (text) => {
+    let on = false
+    return text.split(/\s+/).map((w) => {
+      const starts = w.startsWith('*')
+      if (starts) on = true
+      const hl = on
+      if (w.replace(/^\*/, '').includes('*')) on = false
+      return [w.replace(/\*/g, ''), hl]
+    })
+  }
   $$('[data-split]').forEach((el) => {
     const text = el.textContent.trim()
-    el.setAttribute('aria-label', text)
+    el.setAttribute('aria-label', text.replace(/\*/g, ''))
     el.classList.add('split')
-    let i = 0
-    el.innerHTML = text
-      .split(/\s+/)
-      .map((w) => {
-        const hl = /^\*.*\*[.,!?]?$/.test(w)
-        const clean = w.replace(/\*/g, '')
-        return `<span class="w" aria-hidden="true"><span style="--i:${i++}"${hl ? ' class="accent"' : ''}>${clean}</span></span>`
-      })
+    el.innerHTML = marked(text)
+      .map(([w, hl], i) => `<span class="w" aria-hidden="true"><span style="--i:${i}"${hl ? ' class="accent"' : ''}>${w}</span></span>`)
       .join(' ')
   })
   $$('[data-chars]').forEach((el) => {
@@ -41,10 +46,7 @@
   })
   $$('[data-words]').forEach((el) => {
     const text = el.textContent.trim()
-    el.innerHTML = text
-      .split(/\s+/)
-      .map((w) => `<span class="wd${/\*/.test(w) ? ' hl' : ''}">${w.replace(/\*/g, '')}</span>`)
-      .join(' ')
+    el.innerHTML = marked(text).map(([w, hl]) => `<span class="wd${hl ? ' hl' : ''}">${w}</span>`).join(' ')
   })
 
   /* ---------- fit the hero wordmark to the viewport ---------- */
@@ -56,7 +58,7 @@
     rg.selectNodeContents(wm)
     const w = rg.getBoundingClientRect().width || 600
     const target = Math.min(window.innerWidth * 0.94, 1900)
-    wm.style.fontSize = `${Math.max(56, (100 * target) / w)}px`
+    wm.style.fontSize = `${Math.max(28, (100 * target) / w)}px`
     const stage = $('.hero-stage')
     if (stage) stage.style.marginTop = `${-parseFloat(wm.style.fontSize) * (innerWidth < 760 ? 0.12 : data.overlap ?? 0.34)}px`
   }
@@ -143,7 +145,8 @@
   }
 
   /* ---------- hero device: scroll flatten + pointer tilt ---------- */
-  const device = $('.hero .device')
+  const HERO = data.hero || 'wordmark'
+  const device = HERO === 'fullbleed' ? null : $(HERO === 'deck' ? '.hero .deck' : '.hero .device.main')
   let tiltX = 0, tiltY = 0, mtx = 0, mty = 0
   if (device && FINE && !RM) {
     $('.hero').addEventListener('pointermove', (e) => { mtx = (e.clientX / innerWidth - 0.5) * 2; mty = (e.clientY / innerHeight - 0.5) * 2 })
@@ -152,9 +155,86 @@
     if (!device) return
     const p = clamp(scrollY / (vh() * 0.75), 0, 1)
     tiltX = lerp(tiltX, mtx, 0.06); tiltY = lerp(tiltY, mty, 0.06)
-    const rx = RM ? 0 : lerp(data.heroTilt ?? 16, 0, ease(p)) - tiltY * 3
-    const s = RM ? 1 : lerp(0.94, 1.04, ease(p))
-    device.style.transform = `perspective(1700px) rotateX(${rx}deg) rotateY(${tiltX * 4}deg) scale(${s})`
+    const e = RM ? 1 : ease(p)
+    if (HERO === 'wordmark' || HERO === 'center' || HERO === 'bento') {
+      const rx = RM ? 0 : lerp(data.heroTilt ?? 16, 0, e) - tiltY * 3
+      const s = RM ? 1 : lerp(0.94, 1.04, e)
+      device.style.transform = `perspective(1700px) rotateX(${rx}deg) rotateY(${tiltX * 4}deg) scale(${s})`
+    } else if (HERO === 'deck') {
+      device.style.transform = RM ? '' : `perspective(1600px) rotateX(${lerp(8, 0, e) - tiltY * 3}deg) rotateY(${lerp(-14, 0, e) + tiltX * 5}deg)`
+      device.style.setProperty('--spread', RM ? '1' : String(1 - e * 0.6))
+    } else {
+      const ry = RM ? 0 : lerp(-(data.heroTilt ?? 14), -3, e) + tiltX * 5
+      const rx = RM ? 0 : lerp(6, 0, e) - tiltY * 3
+      device.style.transform = `perspective(1700px) rotateY(${ry}deg) rotateX(${rx}deg)`
+    }
+  }
+
+  /* ---------- hero: chat conversation ---------- */
+  const chat = $('.hero .chat')
+  if (chat) {
+    const msgs = $$('.msg', chat), typing = $('.typing', chat), box = $('.msgs', chat)
+    if (RM) msgs.forEach((m) => m.classList.add('in'))
+    else {
+      let k = 0
+      const step = () => {
+        if (k >= msgs.length) { setTimeout(() => { msgs.forEach((m) => m.classList.remove('in')); k = 0; step() }, 4200); return }
+        const m = msgs[k]
+        const me = m.classList.contains('me')
+        if (!me) typing.classList.add('on')
+        setTimeout(() => { typing.classList.remove('on'); m.classList.add('in'); k++; setTimeout(step, 650) }, me ? 800 : 1300)
+      }
+      setTimeout(step, 1600)
+    }
+  }
+
+  /* ---------- hero: printing receipt ---------- */
+  const receipt = $('.hero .receipt')
+  if (receipt) {
+    const parts = $$('.r-line, .r-total, .r-after, .r-stamp', receipt)
+    if (RM) { parts.forEach((p) => p.classList.add('in')); receipt.classList.add('printed') }
+    else {
+      const run = () => {
+        parts.forEach((p) => p.classList.remove('in')); receipt.classList.remove('printed')
+        parts.forEach((p, i) => setTimeout(() => p.classList.add('in'), 1500 + i * 360))
+        setTimeout(() => receipt.classList.add('printed'), 1500 + parts.length * 360)
+        setTimeout(run, 1500 + parts.length * 360 + 5200)
+      }
+      run()
+    }
+  }
+
+  /* ---------- hero: bento counters ---------- */
+  $$('.hero [data-count]').forEach((el) => {
+    const to = parseFloat(el.dataset.count), pre = el.dataset.prefix || '', fmt = (v) => pre + Math.round(v).toLocaleString('en-US')
+    if (RM) { el.textContent = fmt(to); return }
+    el.textContent = fmt(0)
+    const t0 = performance.now() + 900
+    const tick = (t) => { const p = clamp((t - t0) / 1600, 0, 1); el.textContent = fmt(to * ease(p)); if (p < 1) requestAnimationFrame(tick) }
+    requestAnimationFrame(tick)
+  })
+
+  /* ---------- hero: full-bleed clock ---------- */
+  const clock = $('.fb-clock')
+  if (clock) { const set = () => (clock.textContent = new Date().toTimeString().slice(0, 8) + ' LOCAL'); set(); setInterval(set, 1000) }
+
+  /* ---------- route drawing with a moving truck ---------- */
+  const route = $('.route')
+  let routeFrame = null
+  if (route) {
+    const path = $('.r-draw', route), truck = $('.truck', route), stops = $$('.stop', route)
+    const L = path.getTotalLength()
+    path.style.strokeDasharray = L
+    const xs = stops.map((s) => parseFloat(s.style.left) / 100)
+    routeFrame = (t) => {
+      const p = RM ? 1 : clamp(((t * 0.00007) % 1.3), 0, 1)
+      path.style.strokeDashoffset = L * (1 - p)
+      const pt = path.getPointAtLength(L * p), pt2 = path.getPointAtLength(Math.min(L, L * p + 4))
+      truck.style.left = `${pt.x / 10}%`; truck.style.top = `${(pt.y / 140) * 100}%`
+      const ang = Math.atan2((pt2.y - pt.y) * (route.clientHeight / 140), (pt2.x - pt.x) * (route.clientWidth / 1000))
+      if (p < 1) truck.style.setProperty('--r', `${ang}rad`)
+      stops.forEach((s, i) => s.classList.toggle('hit', pt.x / 1000 >= xs[i] - 0.005))
+    }
   }
 
   /* ---------- velocity marquee ---------- */
@@ -287,17 +367,31 @@
     show(0); icon(); requestAnimationFrame(tick)
   }
 
-  /* ---------- horizontal flow ---------- */
-  const flow = $('.flow')
-  const flowFrame = () => {
-    if (!flow || innerWidth <= 760) return
-    const track = $('.flow-track', flow)
-    const p = progress(flow)
-    const max = track.scrollWidth - innerWidth
-    track.style.transform = `translateX(${-max * ease(p)}px)`
-    $('.flow-bar i', flow).style.transform = `scaleX(${p})`
+  /* ---------- horizontal scroll sections ---------- */
+  const hs = $$('[data-hscroll]')
+  hs.forEach((h) => h.style.setProperty('--n', $$('.hs-track > *', h).length))
+  const hsFrame = () => {
+    if (innerWidth <= 760) return
+    hs.forEach((h) => {
+      const r = h.getBoundingClientRect()
+      if (r.bottom < -50 || r.top > vh() + 50) return
+      const track = $('.hs-track', h)
+      const p = progress(h)
+      const max = Math.max(0, track.scrollWidth - innerWidth + 48)
+      track.style.transform = `translateX(${-max * ease(p)}px)`
+      $('.hs-bar i', h).style.transform = `scaleX(${p})`
+    })
   }
-  if (flow) flow.style.setProperty('--n', $$('.step', flow).length)
+
+  /* ---------- vertical timeline that draws as you scroll ---------- */
+  const tlSec = $('.timeline')
+  const tlFrame = () => {
+    if (!tlSec) return
+    const list = $('.tl-list', tlSec), r = list.getBoundingClientRect()
+    const p = clamp((vh() * 0.6 - r.top) / r.height, 0, 1)
+    $('.tl-line i', tlSec).style.transform = `scaleY(${RM ? 1 : p})`
+    $$('li', list).forEach((li) => li.classList.toggle('lit', RM || li.getBoundingClientRect().top < vh() * 0.6))
+  }
 
   /* ---------- main loop ---------- */
   const frame = () => {
@@ -326,7 +420,9 @@
       stWords.forEach((w, i) => w.classList.toggle('lit', i < n))
     }
     tourState && tourState()
-    flowFrame()
+    hsFrame()
+    tlFrame()
+    routeFrame && routeFrame(performance.now())
     requestAnimationFrame(frame)
   }
   requestAnimationFrame(frame)
@@ -348,6 +444,7 @@
       return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`
     }
     const kind = data.bg || 'aurora'
+    const ADD = data.light ? 'source-over' : 'lighter'
     let pts = []
     const seed = () => {
       if (kind === 'beams') pts = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + 0.3, v: Math.random() * 0.0006 + 0.0002 }))
@@ -364,7 +461,7 @@
     const draw = (t) => {
       ctx.clearRect(0, 0, W, H)
       if (kind === 'beams') {
-        ctx.globalCompositeOperation = 'lighter'
+        ctx.globalCompositeOperation = ADD
         for (let i = 0; i < 6; i++) {
           const x = W * (0.12 + i * 0.16) + Math.sin(t * 0.00025 + i * 1.7) * W * 0.05
           const g = ctx.createLinearGradient(x, 0, x + W * 0.08, H)
@@ -379,7 +476,7 @@
           ctx.fillStyle = rgba(A, 0.5); ctx.beginPath(); ctx.arc(p.x * W, p.y * H, p.r, 0, 7); ctx.fill()
         })
       } else if (kind === 'aurora') {
-        ctx.globalCompositeOperation = 'lighter'
+        ctx.globalCompositeOperation = ADD
         const blobs = [[A, 0.55, 0.3, 0.5], [A2, 0.3, 0.6, 0.45], [A, 0.8, 0.7, 0.35]]
         blobs.forEach(([c, bx, by, r], i) => {
           const x = W * (bx + Math.sin(t * 0.0002 + i * 2) * 0.12), y = H * (by + Math.cos(t * 0.00017 + i) * 0.1)
@@ -408,6 +505,18 @@
           ctx.fillStyle = rgba(push > 0 ? A : FG, 0.12 + push * 0.6 + wave * 0.05)
           ctx.beginPath(); ctx.arc(x + (x - mx) * push * 0.15, y + (y - my) * push * 0.15, Math.max(0.4, r), 0, 7); ctx.fill()
         }
+      } else if (kind === 'grid') {
+        const s = 32
+        for (let x = 0; x < W; x += s) { ctx.strokeStyle = rgba(FG, x % (s * 4) ? 0.04 : 0.09); ctx.beginPath(); ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); ctx.stroke() }
+        for (let y = 0; y < H; y += s) { ctx.strokeStyle = rgba(FG, y % (s * 4) ? 0.04 : 0.09); ctx.beginPath(); ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); ctx.stroke() }
+        const sy = ((t * 0.06) % (H + 200)) - 100
+        const g = ctx.createLinearGradient(0, sy - 90, 0, sy + 2)
+        g.addColorStop(0, rgba(A, 0)); g.addColorStop(1, rgba(A, 0.16)); ctx.fillStyle = g; ctx.fillRect(0, sy - 90, W, 92)
+        ctx.fillStyle = rgba(A, 0.5); ctx.fillRect(0, sy, W, 1)
+        if (mx > 0) { ctx.strokeStyle = rgba(A, 0.5); ctx.beginPath(); ctx.moveTo(mx + 0.5, 0); ctx.lineTo(mx + 0.5, H); ctx.moveTo(0, my + 0.5); ctx.lineTo(W, my + 0.5); ctx.stroke()
+          ctx.fillStyle = rgba(A, 0.9); ctx.font = '11px ' + (css('--mono') || 'monospace'); ctx.fillText(`${Math.round(mx)} , ${Math.round(my)}`, mx + 8, my - 8) }
+        const g2 = ctx.createRadialGradient(W / 2, H * 0.4, 0, W / 2, H * 0.4, W * 0.55)
+        g2.addColorStop(0, rgba(A, 0.1)); g2.addColorStop(1, rgba(A, 0)); ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H)
       } else if (kind === 'routes') {
         ctx.lineWidth = 1
         pts.edges.forEach(([i, j, ph]) => {

@@ -1,0 +1,21 @@
+const i = (d) => `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`
+export const ic = {
+  check: i('<path d="M3 7.5l2.5 2.5L11 4.5"/>'),
+  bell: i('<path d="M7 2a3.5 3.5 0 00-3.5 3.5V8L2.5 10h9l-1-2V5.5A3.5 3.5 0 007 2zM5.8 11.5a1.3 1.3 0 002.4 0"/>'),
+  euro: i('<path d="M10.5 3.5a4 4 0 100 7M2.5 6h6M2.5 8h6"/>'),
+  coin: i('<circle cx="7" cy="7" r="4.8"/><path d="M7 4.5v5M5.5 6h2.3a1 1 0 010 2H6"/>'),
+  chat: i('<path d="M2.5 3.5h9v6H6l-2.5 2v-2h-1z"/>'),
+  spark: i('<path d="M7 1.8l1.3 3.4 3.4 1.3-3.4 1.3L7 11.2 5.7 7.8 2.3 6.5l3.4-1.3z"/>'),
+  truck: i('<path d="M1.5 4h7v5.5h-7zM8.5 6h2.5l1.5 2v1.5h-4"/><circle cx="4" cy="10.5" r="1.1"/><circle cx="10.5" cy="10.5" r="1.1"/>'),
+  box: i('<path d="M2 4.5L7 2l5 2.5v5L7 12 2 9.5zM2 4.5L7 7l5-2.5M7 7v5"/>'),
+  wrench: i('<path d="M9.5 2a2.5 2.5 0 00-2.3 3.4L2.5 10.1l1.4 1.4 4.7-4.7A2.5 2.5 0 0012 4.5l-1.5 1.5-1.4-.1-.1-1.4L10.5 3"/>'),
+  heart: i('<path d="M7 11.5S2 8.6 2 5.4A2.4 2.4 0 017 4a2.4 2.4 0 015 1.4c0 3.2-5 6.1-5 6.1z"/>'),
+  leaf: i('<path d="M2.5 11.5C2.5 6 6 2.5 11.5 2.5 11.5 8 8 11.5 2.5 11.5zM2.5 11.5L7 7"/>'),
+  pin: i('<path d="M7 12.5s4-3.6 4-6.7a4 4 0 00-8 0c0 3.1 4 6.7 4 6.7z"/><circle cx="7" cy="5.8" r="1.4"/>'),
+  cap: i('<path d="M1.5 5.5L7 3l5.5 2.5L7 8zM3.8 6.6v3c1.8 1.4 4.6 1.4 6.4 0v-3"/>'),
+  pill: i('<rect x="2" y="5" width="10" height="4.5" rx="2.25" transform="rotate(-35 7 7)"/><path d="M5.6 4.9l2.8 4"/>'),
+  gear: i('<circle cx="7" cy="7" r="1.8"/><path d="M7 1.8v1.5M7 10.7v1.5M1.8 7h1.5M10.7 7h1.5M3.3 3.3l1.1 1.1M9.6 9.6l1.1 1.1M3.3 10.7l1.1-1.1M9.6 4.4l1.1-1.1"/>'),
+  star: i('<path d="M7 2l1.5 3.2 3.5.4-2.6 2.4.7 3.5L7 9.8l-3.1 1.7.7-3.5L2 5.6l3.5-.4z"/>'),
+  card: i('<rect x="1.5" y="3.5" width="11" height="7.5" rx="1.5"/><path d="M1.5 6h11"/>'),
+  send: i('<path d="M12 2L6 8M12 2L8.5 12 6 8 2 5.5z"/>'),
+}
