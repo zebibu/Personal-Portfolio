@@ -222,7 +222,7 @@ export function CaseStudy() {
                       ? project.shotsIntro ?? 'Screenshots taken from the deployed site. Switch between them with the tabs, or open the live site to explore it yourself.'
                       : 'A working prototype with realistic demo data. Use the tabs or the in-app navigation, and click around: the filters, buttons and forms all work.'}
                   </p>
-                  {live && project.links.live && (
+                  {shotsOnly && project.links.live && (
                     <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full bg-fg px-4 py-2 text-sm font-medium text-bg transition hover:bg-fg/85">
                       {project.liveLabel ?? 'Open the live site'} <Icon name="arrowUpRight" size={14} />
                     </a>
