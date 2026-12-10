@@ -95,7 +95,7 @@ export function CaseStudy() {
             <span className="h-px w-8 bg-line-strong" aria-hidden="true" />
             <span className="eyebrow">{project.category}</span>
             {live ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/[0.08] px-2.5 py-0.5 text-xs text-[#0a6e45]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/[0.08] px-2.5 py-0.5 text-xs text-success-ink">
                 <span className="size-1.5 rounded-full bg-success" aria-hidden="true" /> Live project
               </span>
             ) : (

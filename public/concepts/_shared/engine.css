@@ -13,6 +13,7 @@
 @font-face { font-family: 'Bricolage Grotesque'; src: url('fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
 @font-face { font-family: 'Space Grotesk'; src: url('fonts/space-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: 'Syne'; src: url('fonts/syne-latin-wght-normal.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: 'Noto Sans Ethiopic'; src: url('fonts/noto-sans-ethiopic-ethiopic-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F; }
 @font-face { font-family: 'Geist Mono'; src: url('fonts/geist-mono-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
@@ -26,6 +27,13 @@
   color-scheme: dark;
 }
 .light { color-scheme: light; }
+html.dark { color-scheme: dark; }
+html.theme-anim, html.theme-anim body, html.theme-anim body * { transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease) !important; }
+/* Amharic: Ethiopic glyphs come from Noto Sans Ethiopic; Latin keeps each site's own typefaces. */
+html[lang="am"] body { font-family: var(--body), 'Noto Sans Ethiopic', sans-serif; line-height: 1.7; }
+html[lang="am"] .display, html[lang="am"] h1, html[lang="am"] h2, html[lang="am"] h3, html[lang="am"] .brand { font-family: var(--display), 'Noto Sans Ethiopic', sans-serif; letter-spacing: -0.01em; text-transform: none; }
+html[lang="am"] .hero-h1, html[lang="am"] .h2, html[lang="am"] .cta .display { line-height: 1.18; }
+html[lang="am"] .mono, html[lang="am"] .eyebrow { font-family: var(--mono), 'Noto Sans Ethiopic', monospace; letter-spacing: 0.02em; text-transform: none; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
@@ -40,7 +48,7 @@ button { font: inherit; color: inherit; }
 .skip:focus { top: 12px; }
 .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
-.display { font-family: var(--display); font-weight: var(--display-weight); letter-spacing: var(--display-track); text-transform: var(--display-case); line-height: .95; margin: 0; }
+.display { font-family: var(--display); font-weight: var(--display-weight); letter-spacing: var(--display-track); text-transform: var(--display-case); line-height: .95; margin: 0; overflow-wrap: break-word; hyphens: auto; }
 .accent { color: var(--accent); }
 .grain::after { content: ''; position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: var(--grain, .05); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grain 1.2s steps(6) infinite; }
 @keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-4%)} 60%{transform:translate(-4%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
@@ -79,7 +87,22 @@ button { font: inherit; color: inherit; }
 .pill.accent-pill .arw { background: var(--accent-ink); color: var(--accent); }
 .pill.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
 .pill.ghost .arw { background: var(--surface); }
-@media (max-width: 900px) { .links { display: none; } .nav .pill span.lbl-long { display: none; } }
+.tools { display: flex; align-items: center; gap: 8px; }
+.tool { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 46px; min-width: 46px; padding: 0 12px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); color: var(--fg); cursor: pointer; backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); font-size: 13px; font-weight: 600; letter-spacing: .02em; transition: background .25s, border-color .25s; }
+.tool:hover { border-color: color-mix(in srgb, var(--fg) 30%, transparent); }
+.theme-btn { padding: 0; }
+.theme-btn .i-sun { display: none; }
+html.dark .theme-btn .i-sun { display: block; }
+html.dark .theme-btn .i-moon { display: none; }
+.lang { position: relative; }
+.lang-list { position: absolute; right: 0; top: calc(100% + 8px); margin: 0; padding: 6px; list-style: none; min-width: 150px; border-radius: 16px; background: var(--bg-2); border: 1px solid var(--line); box-shadow: 0 18px 40px -18px var(--shadow); }
+.lang-list a { display: block; padding: 9px 12px; border-radius: 10px; text-decoration: none; font-size: 15px; color: var(--muted); font-family: var(--body), 'Noto Sans Ethiopic', sans-serif; }
+.lang-list a:hover { color: var(--fg); background: var(--surface); }
+.lang-list a[aria-current="page"] { color: var(--fg); font-weight: 700; }
+.lang-list a[aria-current="page"]::after { content: ' ✓'; color: var(--accent); }
+@media (max-width: 1100px) { .nav .pill span.lbl-long { display: none; } }
+@media (max-width: 900px) { .links { display: none; } }
+@media (max-width: 520px) { .nav .pill { display: none; } .tool { height: 42px; min-width: 42px; } }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; min-height: 100svh; overflow: hidden; padding-top: clamp(110px, 16vh, 150px); isolation: isolate; }

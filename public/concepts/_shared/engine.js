@@ -19,6 +19,36 @@
     return total <= 0 ? (r.top <= 0 ? 1 : 0) : clamp(-r.top / total, 0, 1)
   }
 
+  /* ---------- theme switch (light / dark, remembered across concept sites) ---------- */
+  const themeBtn = $('[data-theme-toggle]')
+  const isDark = () => doc.classList.contains('dark')
+  const syncTheme = () => {
+    if (!themeBtn) return
+    themeBtn.setAttribute('aria-label', isDark() ? (data.ui && data.ui.toLight) || 'Switch to light mode' : (data.ui && data.ui.toDark) || 'Switch to dark mode')
+    themeBtn.setAttribute('aria-pressed', String(isDark()))
+    const m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', css('--bg'))
+  }
+  if (themeBtn) themeBtn.addEventListener('click', () => {
+    const d = !isDark()
+    doc.classList.add('theme-anim')
+    doc.classList.toggle('dark', d); doc.classList.toggle('light', !d)
+    try { localStorage.setItem('concept-theme', d ? 'dark' : 'light') } catch (e) {}
+    syncTheme(); dispatchEvent(new Event('themechange'))
+    setTimeout(() => doc.classList.remove('theme-anim'), 450)
+  })
+  syncTheme()
+
+  /* ---------- language menu ---------- */
+  const lang = $('[data-lang]')
+  if (lang) {
+    const btn = $('.lang-btn', lang), list = $('.lang-list', lang)
+    const open = (o) => { list.hidden = !o; btn.setAttribute('aria-expanded', String(o)) }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); open(list.hidden) })
+    document.addEventListener('click', (e) => { if (!lang.contains(e.target)) open(false) })
+    lang.addEventListener('keydown', (e) => { if (e.key === 'Escape') { open(false); btn.focus() } })
+    $$('a', list).forEach((a) => a.addEventListener('click', () => { if (location.hash) a.href = a.getAttribute('href') + location.hash }))
+  }
+
   /* ---------- text splitting ---------- */
   // *phrase in stars* marks a highlighted run of words
   const marked = (text) => {
@@ -303,7 +333,7 @@
       play.innerHTML = playing
         ? '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="3" height="10" fill="currentColor"/><rect x="8" y="2" width="3" height="10" fill="currentColor"/></svg>'
         : '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2l8 5-8 5z" fill="currentColor"/></svg>'
-      play.setAttribute('aria-label', playing ? 'Pause the screen tour' : 'Play the screen tour')
+      play.setAttribute('aria-label', playing ? (data.ui && data.ui.pause) || 'Pause the screen tour' : (data.ui && data.ui.play) || 'Play the screen tour')
     }
     const select = (i) => {
       sel = i
@@ -437,14 +467,15 @@
     size(); addEventListener('resize', size)
     cv.parentElement.parentElement.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top })
     new IntersectionObserver((es) => (on = es[0].isIntersecting)).observe(cv)
-    const A = css('--accent') || '#c8f169', A2 = css('--accent-2') || A, BG = css('--bg') || '#000', FG = css('--fg') || '#fff'
+    let A, A2, BG, FG, ADD
+    const readTheme = () => { A = css('--accent') || '#c8f169'; A2 = css('--accent-2') || A; BG = css('--bg') || '#000'; FG = css('--fg') || '#fff'; ADD = isDark() ? 'lighter' : 'source-over' }
+    readTheme(); addEventListener('themechange', () => { readTheme(); if (RM) draw(0) })
     const rgba = (hex, a) => {
       const h = hex.replace('#', '')
       const n = parseInt(h.length === 3 ? h.replace(/./g, '$&$&') : h, 16)
       return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`
     }
     const kind = data.bg || 'aurora'
-    const ADD = data.light ? 'source-over' : 'lighter'
     let pts = []
     const seed = () => {
       if (kind === 'beams') pts = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + 0.3, v: Math.random() * 0.0006 + 0.0002 }))
