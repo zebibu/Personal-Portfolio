@@ -1,5 +1,6 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { Route, Routes, useLocation } from 'react-router'
+import { BackToTop } from '@/components/layout/BackToTop'
 import { Footer } from '@/components/layout/Footer'
 import { Navbar } from '@/components/layout/Navbar'
 import { ScrollProgress } from '@/components/layout/ScrollProgress'
@@ -50,6 +51,7 @@ export function App() {
           <AppRoutes />
         </main>
         <Footer />
+        <BackToTop />
       </SmoothScrollProvider>
     </MotionConfig>
   )
