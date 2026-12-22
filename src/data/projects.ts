@@ -451,8 +451,86 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'nexus-erp',
+    slug: 'kiray',
     index: '06',
+    kind: 'live',
+    name: 'Kiray (ኪራይ)',
+    category: 'Rental management platform',
+    platform: 'web',
+    tagline: 'Homes, cars and shops: every rental an owner has, in one calm place.',
+    summary:
+      'A rental management platform for Ethiopia, for property, vehicle and commercial rentals, with an owner app, a renter app and an admin console in English, Amharic, Afaan Oromo and Somali. The design foundation is approved and live as an interactive design preview with demo data; the remaining pages and the backend are still to be built.',
+    hue: '#0B5D63',
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Lucide icons'],
+    links: { live: 'https://kiray-design-preview.vercel.app/' },
+    liveLabel: 'Open the design preview',
+    role: 'Product design & frontend development',
+    status: 'In design · Stage 1 approved',
+    note: 'Kiray is being built design-first. What is live today is an interactive design preview: the brand, the design system, the landing page, the navigation map and the owner, renter and admin screens, all with demo data (Ethiopian names, cities and birr). There is no backend, sign-in or real payment yet; those start only once the full design has been approved.',
+    outcomesIntro:
+      'Kiray has no users yet, so there are no results to report, and I won’t invent any. These are the measures I would track once it launches:',
+    shotsIntro: 'Screenshots taken from the deployed design preview. Switch between them with the tabs, or open the preview to try the screens yourself.',
+    shots: [
+      { id: 'landing', label: 'Landing page', src: '/images/work/kiray/landing.webp', width: 1800, height: 1125, url: 'kiray-design-preview.vercel.app/#landing' },
+      { id: 'owner', label: 'Owner dashboard', src: '/images/work/kiray/owner.webp', width: 1800, height: 1125, url: 'kiray-design-preview.vercel.app/#owner' },
+      { id: 'renter', label: 'Renter app', src: '/images/work/kiray/renter.webp', width: 740, height: 1426, url: 'kiray-design-preview.vercel.app/#renter', device: 'phone' },
+      { id: 'admin', label: 'Admin console', src: '/images/work/kiray/admin.webp', width: 1800, height: 1125, url: 'kiray-design-preview.vercel.app/#admin' },
+      { id: 'brand', label: 'Brand & logo', src: '/images/work/kiray/brand.webp', width: 1800, height: 1125, url: 'kiray-design-preview.vercel.app/#brand' },
+      { id: 'design-system', label: 'Design system', src: '/images/work/kiray/design-system.webp', width: 1800, height: 1125, url: 'kiray-design-preview.vercel.app/#design-system' },
+    ],
+    overview:
+      'Kiray (ኪራይ, Amharic for “rent”) brings landlords, property managers, vehicle owners and renters onto one platform: listings, leases, rent, documents, repairs and messages. It is planned as three apps: an owner app and a renter app for phones, and a web console for platform staff. I am building it design-first, so the first milestone is a complete, clickable design of every screen with realistic demo data, reviewed and approved stage by stage before any backend work begins.',
+    problem:
+      'Owners in Ethiopia who rent out apartments, cars or shops usually manage them with phone calls, paper receipts and notebooks. Rent is chased by hand, deposits and documents are easy to lose track of, and renters have no single place to pay, see their lease or report a problem.',
+    problemPoints: [
+      'Rent is collected and recorded by hand, so late and partial payments are easy to miss.',
+      'Insurance, inspections and lease end dates are tracked from memory.',
+      'Repair requests arrive by phone, with no record of what was agreed.',
+      'Renters have no single place to see what they owe, pay it and keep the receipt.',
+    ],
+    solution:
+      'One product with a separate experience for each audience. Owners land on what needs attention today: rent due, overdue payments and expiring documents. Renters see their next payment and a single Pay button first. Admin staff get a verification queue, platform KPIs and an audit log. Everything is in four languages and shows money in birr, with other currencies alongside.',
+    features: [
+      { title: 'Owner dashboard', body: 'Rent collected, deposits held, occupancy and overdue totals; a rent-due list with Remind and Record payment actions; income for the last six months; expiring documents.' },
+      { title: 'Renter app', body: 'Next rent and a Pay button on the home screen, lease progress, messages from the landlord, an Explore tab to save listings, and repair requests. Paying, saving and reporting all work in the preview.' },
+      { title: 'Admin console', body: 'Platform KPIs, an identity verification queue with risk levels and Approve or Request info actions, bookings by country and an audit log.' },
+      { title: 'One platform for every rental type', body: 'Homes and apartments, cars and vans, and shops and offices share the same listings, leases and payment patterns.' },
+      { title: 'Four languages', body: 'English, Amharic, Afaan Oromo and Somali, with a language switch on the landing page and Amharic set in Noto Sans Ethiopic.' },
+      { title: 'Brand and design system', body: 'A logo, colour palette, type scale and a set of working components (buttons, fields, badges, tables, dialogs, toasts, empty states) with light and dark values.' },
+    ],
+    architecture: {
+      layers: [
+        { name: 'Design preview (built)', items: ['React 19 + TypeScript', 'Vite + Tailwind CSS v4', 'Static, hash-routed pages on Vercel'] },
+        { name: 'Shared design', items: ['Colour, spacing and radius tokens', 'Reusable UI components', 'Demo data and translations in one place'] },
+        { name: 'Planned apps', items: ['Owner and renter apps (Expo / React Native)', 'Admin console (Next.js)'] },
+      ],
+      notes: [
+        'The preview is a monorepo workspace, so the later owner, renter and admin apps can share its tokens and types.',
+        'It is a static site with hash routes, so it can be hosted anywhere and reviewed from a phone or a laptop with one link.',
+        'A review screen lists every page with a checklist, and each stage is recorded in an approval log in the repository.',
+        'The backend architecture is written up as a proposal only; nothing server-side has been built yet.',
+      ],
+    },
+    decisions: [
+      { title: 'Design first, then backend', body: 'Every screen is designed and approved with realistic demo data before any server code is written, so the data model follows the product rather than the other way round.' },
+      { title: 'Money first for renters', body: 'The next payment and one Pay button are the first thing a renter sees, and coral is reserved for that money moment across the product.' },
+      { title: 'Local by default', body: 'Ethiopian names, cities and birr in the demo data, four local languages, and a name that means “rent” in Amharic and is close to the word in Afaan Oromo and Somali.' },
+    ],
+    challenges: [
+      { title: 'Two scripts, one product', body: 'Amharic is written in Ge’ez script and the other three languages in Latin script, so Amharic text is set in Noto Sans Ethiopic automatically through the page language, while the rest uses Inter.' },
+      { title: 'Making a design review useful', body: 'Static mockups hide problems, so the preview is interactive: buttons, dialogs, payments and filters respond, and reviewers can tick off each screen as they go.' },
+      { title: 'One product for very different rentals', body: 'A car rented by the day and an office rented by the year need the same core flows (listing, lease, payment, documents) with different details, without three separate apps.' },
+    ],
+    metrics: [
+      'Share of rent paid on time.',
+      'Time from a repair request to the job being closed.',
+      'Documents renewed before they expire.',
+      'Owners who add a second rental.',
+    ],
+  },
+  {
+    slug: 'nexus-erp',
+    index: '07',
     name: 'NexusERP',
     category: 'Enterprise Resource Planning',
     platform: 'web',
@@ -517,7 +595,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'clientflow',
-    index: '07',
+    index: '08',
     name: 'ClientFlow',
     category: 'Customer Relationship Management',
     platform: 'web',
@@ -579,7 +657,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'factory-os',
-    index: '08',
+    index: '09',
     name: 'FactoryOS',
     category: 'Manufacturing & Production',
     platform: 'web',
@@ -642,7 +720,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'marketly',
-    index: '09',
+    index: '10',
     name: 'Marketly',
     category: 'E-commerce & Marketplace',
     platform: 'web',
@@ -706,7 +784,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'workspace',
-    index: '10',
+    index: '11',
     name: 'WorkSpace',
     category: 'Project & Workforce Management',
     platform: 'web',
@@ -768,7 +846,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'logitrack',
-    index: '11',
+    index: '12',
     name: 'LogiTrack',
     category: 'Logistics & Warehouse',
     platform: 'web',
@@ -830,7 +908,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'fittrack',
-    index: '12',
+    index: '13',
     name: 'FitTrack',
     category: 'Mobile Application',
     platform: 'mobile',
@@ -889,7 +967,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'buildora',
-    index: '13',
+    index: '14',
     name: 'Buildora',
     category: 'Corporate Website & Platform',
     platform: 'web',
@@ -949,7 +1027,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'gymdesk',
-    index: '14',
+    index: '15',
     name: 'GymDesk',
     category: 'Gym & Membership Management',
     platform: 'web',
@@ -1013,7 +1091,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'garageline',
-    index: '15',
+    index: '16',
     name: 'GarageLine',
     category: 'Garage Website & Workshop Management',
     platform: 'web',
@@ -1077,7 +1155,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'shoppilot',
-    index: '16',
+    index: '17',
     name: 'ShopPilot',
     category: 'Retail · AI Automation · WhatsApp & Telegram',
     platform: 'web',
@@ -1141,7 +1219,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'edunest',
-    index: '17',
+    index: '18',
     name: 'EduNest',
     category: 'Online School Platform',
     platform: 'web',
@@ -1205,7 +1283,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'herdbook',
-    index: '18',
+    index: '19',
     name: 'HerdBook',
     category: 'Livestock & Farm Management',
     platform: 'web',
@@ -1269,7 +1347,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'agrilink',
-    index: '19',
+    index: '20',
     name: 'AgriLink',
     category: 'Farm-to-City Marketplace & Logistics',
     platform: 'web',
@@ -1333,7 +1411,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'plantcore',
-    index: '20',
+    index: '21',
     name: 'PlantCore',
     category: 'Industrial ERP',
     platform: 'web',
@@ -1397,7 +1475,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'homefix',
-    index: '21',
+    index: '22',
     name: 'HomeFix',
     category: 'Hardware Store & Home Maintenance',
     platform: 'web',
@@ -1461,7 +1539,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'martcircle',
-    index: '22',
+    index: '23',
     name: 'MartCircle',
     category: 'Mini Supermarket CRM',
     platform: 'web',
@@ -1525,7 +1603,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'medlink',
-    index: '23',
+    index: '24',
     name: 'MedLink',
     category: 'Hospital, Telemedicine & Pharmacy',
     platform: 'web',
@@ -1589,7 +1667,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'adeyo',
-    index: '24',
+    index: '25',
     kind: 'template',
     name: 'Adeyo',
     category: 'Real estate website',
@@ -1651,7 +1729,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'arada',
-    index: '25',
+    index: '26',
     kind: 'template',
     name: 'Arada',
     category: 'Fashion e-commerce',
