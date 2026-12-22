@@ -8,7 +8,7 @@ import { strings, applyStrings } from './strings.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url))
 const out = join(root, '..', 'public', 'concepts')
-const PORTFOLIO = 'https://personal-portfolio-zebibus-projects.vercel.app'
+const PORTFOLIO = 'https://zebibub.com'
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const plain = (s) => esc(String(s).replace(/\*/g, ''))
 const pad = (n) => String(n).padStart(2, '0')

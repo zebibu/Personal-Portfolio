@@ -461,9 +461,9 @@ export const projects: Project[] = [
       'An ERP platform that unifies inventory, purchasing, sales, suppliers, people and finance behind role-based access and a live executive dashboard.',
     hue: '#7090ff',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'Docker'],
-    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/nexus-erp/' },
+    links: { live: 'https://zebibub.com/concepts/nexus-erp/' },
     liveLabel: 'Concept website',
-    site: { id: 'site', label: 'Concept website', src: '/images/work/nexus-erp/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/nexus-erp' },
+    site: { id: 'site', label: 'Concept website', src: '/images/work/nexus-erp/site.webp', width: 1800, height: 1125, url: 'zebibub.com/concepts/nexus-erp' },
     overview:
       'NexusERP is designed for small and mid-sized companies that have outgrown spreadsheets but find enterprise suites too heavy. It brings every operational module into one workspace with a consistent data model, so a purchase order, the stock it replenishes and the invoice it produces are all connected.',
     problem:
@@ -526,9 +526,9 @@ export const projects: Project[] = [
       'A CRM with a drag-and-drop pipeline, customer timelines, follow-up reminders and team performance analytics — built for speed of daily use.',
     hue: '#a78bff',
     stack: ['Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'dnd-kit'],
-    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/clientflow/' },
+    links: { live: 'https://zebibub.com/concepts/clientflow/' },
     liveLabel: 'Concept website',
-    site: { id: 'site', label: 'Concept website', src: '/images/work/clientflow/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/clientflow' },
+    site: { id: 'site', label: 'Concept website', src: '/images/work/clientflow/site.webp', width: 1800, height: 1125, url: 'zebibub.com/concepts/clientflow' },
     overview:
       'ClientFlow focuses on the moments that matter to a salesperson: knowing who to call today, seeing the full history of a customer in one place, and moving deals forward with as little data entry as possible.',
     problem:
@@ -588,9 +588,9 @@ export const projects: Project[] = [
       'A manufacturing execution dashboard for production planning, machine status, material tracking and quality control — informed by hands-on experience on a production line.',
     hue: '#f5b84b',
     stack: ['React', 'TypeScript', 'Node.js', 'WebSockets', 'PostgreSQL', 'TimescaleDB', 'Tailwind CSS'],
-    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/factory-os/' },
+    links: { live: 'https://zebibub.com/concepts/factory-os/' },
     liveLabel: 'Concept website',
-    site: { id: 'site', label: 'Concept website', src: '/images/work/factory-os/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/factory-os' },
+    site: { id: 'site', label: 'Concept website', src: '/images/work/factory-os/site.webp', width: 1800, height: 1125, url: 'zebibub.com/concepts/factory-os' },
     overview:
       'FactoryOS gives production managers and line supervisors a live view of the plant: what is being made, which machines are running, where materials are short, and how quality is trending.',
     problem:
@@ -651,9 +651,9 @@ export const projects: Project[] = [
       'A complete commerce platform — fast storefront, faceted search, cart and checkout, customer accounts and an admin dashboard with sales analytics.',
     hue: '#3ecf8e',
     stack: ['Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Stripe', 'Tailwind CSS', 'Redux Toolkit'],
-    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/marketly/' },
+    links: { live: 'https://zebibub.com/concepts/marketly/' },
     liveLabel: 'Concept website',
-    site: { id: 'site', label: 'Concept website', src: '/images/work/marketly/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/marketly' },
+    site: { id: 'site', label: 'Concept website', src: '/images/work/marketly/site.webp', width: 1800, height: 1125, url: 'zebibub.com/concepts/marketly' },
     overview:
       'Marketly builds on my earlier e-commerce clone work and takes it to product level: a storefront optimised for speed and conversion, plus the operational back office a real store needs.',
     problem:
@@ -715,9 +715,9 @@ export const projects: Project[] = [
       'A project management platform with Kanban boards, assignments, calendars, file attachments, notifications and team performance analytics.',
     hue: '#ff8a65',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Tailwind CSS'],
-    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/workspace/' },
+    links: { live: 'https://zebibub.com/concepts/workspace/' },
     liveLabel: 'Concept website',
-    site: { id: 'site', label: 'Concept website', src: '/images/work/workspace/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/workspace' },
+    site: { id: 'site', label: 'Concept website', src: '/images/work/workspace/site.webp', width: 1800, height: 1125, url: 'zebibub.com/concepts/workspace' },
     overview:
       'WorkSpace helps small teams keep projects on track without the configuration overhead of enterprise tools. Real-time collaboration means everyone sees the same board, instantly.',
     problem:
@@ -777,9 +777,9 @@ export const projects: Project[] = [
       'A logistics and warehouse management app with a live road map of vans, pickups and trucks, fleet records, loading docks, shipment tracking and delivery analytics.',
     hue: '#38c6e8',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'PostGIS', 'WebSockets', 'Mapbox GL'],
-    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/logitrack/' },
+    links: { live: 'https://zebibub.com/concepts/logitrack/' },
     liveLabel: 'Concept website',
-    site: { id: 'site', label: 'Concept website', src: '/images/work/logitrack/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/logitrack' },
+    site: { id: 'site', label: 'Concept website', src: '/images/work/logitrack/site.webp', width: 1800, height: 1125, url: 'zebibub.com/concepts/logitrack' },
     overview:
       'LogiTrack connects the warehouse floor with the road. Operators process orders and manage stock while dispatchers follow every vehicle and delivery from a single screen.',
     problem:
@@ -958,9 +958,9 @@ export const projects: Project[] = [
       'A gym management platform: member registration, plans and payments, automatic expiry control, QR check-in at the front desk and WhatsApp renewal reminders before a membership runs out.',
     hue: '#0f766e',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'WhatsApp Cloud API', 'Tailwind CSS'],
-    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/gymdesk/' },
+    links: { live: 'https://zebibub.com/concepts/gymdesk/' },
     liveLabel: 'Concept website',
-    site: { id: 'site', label: 'Concept website', src: '/images/work/gymdesk/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/gymdesk' },
+    site: { id: 'site', label: 'Concept website', src: '/images/work/gymdesk/site.webp', width: 1800, height: 1125, url: 'zebibub.com/concepts/gymdesk' },
     overview:
       'GymDesk is designed for independent gyms and fitness studios that still track memberships in a notebook or spreadsheet. Staff register a member in under a minute, the expiry date is set from the plan, and from then on the system watches every membership: it reminds members before they expire, blocks expired members at check-in and makes renewal one click.',
     problem:
@@ -1022,9 +1022,9 @@ export const projects: Project[] = [
       'A car repair garage website with online booking, connected to a workshop system: job board, digital inspection with photos, estimates approved on WhatsApp, and invoices.',
     hue: '#c2410c',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'WhatsApp Cloud API', 'Tailwind CSS'],
-    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/garageline/' },
+    links: { live: 'https://zebibub.com/concepts/garageline/' },
     liveLabel: 'Concept website',
-    site: { id: 'site', label: 'Concept website', src: '/images/work/garageline/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/garageline' },
+    site: { id: 'site', label: 'Concept website', src: '/images/work/garageline/site.webp', width: 1800, height: 1125, url: 'zebibub.com/concepts/garageline' },
     overview:
       'GarageLine combines the two things an independent garage needs: a website that turns visitors into bookings, and a simple system to run the work. A booking made online lands straight on the workshop board, every step sends the customer an update, and the estimate is approved from a WhatsApp link before any work starts.',
     problem:
@@ -1086,9 +1086,9 @@ export const projects: Project[] = [
       'A store platform with one inbox for WhatsApp and Telegram, an AI assistant that answers from the catalogue, stock and policies, orders and payment links created from chat, and automations for carts, order updates and stock alerts.',
     hue: '#4338ca',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'WhatsApp Cloud API', 'Telegram Bot API', 'LLM API'],
-    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/shoppilot/' },
+    links: { live: 'https://zebibub.com/concepts/shoppilot/' },
     liveLabel: 'Concept website',
-    site: { id: 'site', label: 'Concept website', src: '/images/work/shoppilot/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/shoppilot' },
+    site: { id: 'site', label: 'Concept website', src: '/images/work/shoppilot/site.webp', width: 1800, height: 1125, url: 'zebibub.com/concepts/shoppilot' },
     overview:
       'ShopPilot is designed for shops whose customers already message them on WhatsApp and Telegram. Every conversation arrives in one inbox, the AI assistant answers routine questions about products, stock, delivery and returns using the shop’s own data, and staff turn a conversation into an order with a payment link in one click. Automations take care of abandoned carts, order updates and low-stock alerts.',
     problem:
@@ -1150,9 +1150,9 @@ export const projects: Project[] = [
       'An online school platform: live and recorded lessons, assignments with grading, a weighted gradebook with report cards for parents, attendance, and term fees paid by mobile money with automatic reminders.',
     hue: '#6d28d9',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Socket.IO', 'Telegram Bot API', 'Tailwind CSS'],
-    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/edunest/' },
+    links: { live: 'https://zebibub.com/concepts/edunest/' },
     liveLabel: 'Concept website',
-    site: { id: 'site', label: 'Concept website', src: '/images/work/edunest/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/edunest' },
+    site: { id: 'site', label: 'Concept website', src: '/images/work/edunest/site.webp', width: 1800, height: 1125, url: 'zebibub.com/concepts/edunest' },
     overview:
       'EduNest is designed for private primary and secondary schools that run a mix of classroom and online teaching. Teachers run live lessons and set assignments in one place, grades flow straight into a weighted gradebook, and parents follow attendance, report cards and fees from their phone instead of waiting for a printed letter.',
     problem:
@@ -1214,9 +1214,9 @@ export const projects: Project[] = [
       'A farm management system for mixed livestock farms: animal and flock records, a vaccination and treatment schedule, daily milk and egg logs, and feed stock that warns before it runs out.',
     hue: '#3f6212',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'SMS gateway', 'Tailwind CSS'],
-    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/herdbook/' },
+    links: { live: 'https://zebibub.com/concepts/herdbook/' },
     liveLabel: 'Concept website',
-    site: { id: 'site', label: 'Concept website', src: '/images/work/herdbook/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/herdbook' },
+    site: { id: 'site', label: 'Concept website', src: '/images/work/herdbook/site.webp', width: 1800, height: 1125, url: 'zebibub.com/concepts/herdbook' },
     overview:
       'HerdBook is designed for small and medium mixed farms with dairy cattle, sheep and poultry. It replaces the exercise book and the farmer’s memory with one record of every animal or flock, a health calendar that tells the farm manager what is due today, and daily production logs that keep feed stock and sales in step.',
     problem:
@@ -1278,9 +1278,9 @@ export const projects: Project[] = [
       'An agricultural marketplace that connects rural farmers and cooperatives with shops, restaurants and households in the city: harvest offers, a city storefront, collection and delivery logistics, and mobile-money payouts to farmers.',
     hue: '#a16207',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Socket.IO', 'Telebirr / Chapa', 'SMS gateway', 'Tailwind CSS'],
-    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/agrilink/' },
+    links: { live: 'https://zebibub.com/concepts/agrilink/' },
     liveLabel: 'Concept website',
-    site: { id: 'site', label: 'Concept website', src: '/images/work/agrilink/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/agrilink' },
+    site: { id: 'site', label: 'Concept website', src: '/images/work/agrilink/site.webp', width: 1800, height: 1125, url: 'zebibub.com/concepts/agrilink' },
     overview:
       'AgriLink is designed for the journey food takes from a village to a city table. Farmers and cooperatives offer their harvest, AgriLink buys it at a transparent price, trucks collect it from rural hubs, and city customers order it from a storefront that shows exactly where each product comes from. Farmers are paid to their mobile wallet once the warehouse confirms the delivery.',
     problem:
@@ -1342,9 +1342,9 @@ export const projects: Project[] = [
       'An industrial ERP for a group with several plants: group operations overview, material requirements planning from the production plan, maintenance work orders and standard product costing.',
     hue: '#9f1239',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Tailwind CSS'],
-    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/plantcore/' },
+    links: { live: 'https://zebibub.com/concepts/plantcore/' },
     liveLabel: 'Concept website',
-    site: { id: 'site', label: 'Concept website', src: '/images/work/plantcore/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/plantcore' },
+    site: { id: 'site', label: 'Concept website', src: '/images/work/plantcore/site.webp', width: 1800, height: 1125, url: 'zebibub.com/concepts/plantcore' },
     overview:
       'PlantCore is designed for an industrial group running several plants, such as steel profiles, packaging and paints. Management sees every plant on one screen, planners know which materials will run short before the line stops, maintenance teams work from one list of work orders, and finance sees the real cost and margin of every product.',
     problem:
@@ -1406,9 +1406,9 @@ export const projects: Project[] = [
       'A system for a hardware and home-supplies store that also offers repair and maintenance services: counter sales with VAT, repair requests dispatched to technicians, and stock with reorder alerts.',
     hue: '#0f5f8a',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Telegram Bot API', 'Tailwind CSS'],
-    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/homefix/' },
+    links: { live: 'https://zebibub.com/concepts/homefix/' },
     liveLabel: 'Concept website',
-    site: { id: 'site', label: 'Concept website', src: '/images/work/homefix/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/homefix' },
+    site: { id: 'site', label: 'Concept website', src: '/images/work/homefix/site.webp', width: 1800, height: 1125, url: 'zebibub.com/concepts/homefix' },
     overview:
       'HomeFix is designed for a neighbourhood hardware store that sells paint, plumbing, electrical and building materials, and also sends plumbers, electricians, painters and carpenters to customers’ homes. The counter, the service team and the stock room share one system, so a repair job can use materials from the shelf and the shelf is restocked before it runs empty.',
     problem:
@@ -1470,9 +1470,9 @@ export const projects: Project[] = [
       'A CRM for mini supermarkets and neighbourhood shops: customer profiles and loyalty points by phone number, a checkout that earns points, customer credit with limits and reminders, and SMS or Telegram offers to customer groups.',
     hue: '#be185d',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Telegram Bot API', 'SMS gateway', 'Tailwind CSS'],
-    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/martcircle/' },
+    links: { live: 'https://zebibub.com/concepts/martcircle/' },
     liveLabel: 'Concept website',
-    site: { id: 'site', label: 'Concept website', src: '/images/work/martcircle/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/martcircle' },
+    site: { id: 'site', label: 'Concept website', src: '/images/work/martcircle/site.webp', width: 1800, height: 1125, url: 'zebibub.com/concepts/martcircle' },
     overview:
       'MartCircle is designed for mini markets where the owner knows many customers by name but has no record of what they buy or owe. Customers are identified by phone number at the till, earn points on every basket, can buy on credit up to a limit, and receive offers that match what they actually buy.',
     problem:
@@ -1534,9 +1534,9 @@ export const projects: Project[] = [
       'A healthcare platform for a hospital or clinic: appointment booking and a patient queue, online consultations by chat, voice or video, electronic patient records, and a pharmacy that receives e-prescriptions, dispenses them for pickup or delivery and tracks stock and expiry.',
     hue: '#0e7490',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Socket.IO', 'Telebirr / Chapa', 'SMS gateway', 'Tailwind CSS'],
-    links: { live: 'https://personal-portfolio-zebibus-projects.vercel.app/concepts/medlink/' },
+    links: { live: 'https://zebibub.com/concepts/medlink/' },
     liveLabel: 'Concept website',
-    site: { id: 'site', label: 'Concept website', src: '/images/work/medlink/site.webp', width: 1800, height: 1125, url: 'personal-portfolio-zebibus-projects.vercel.app/concepts/medlink' },
+    site: { id: 'site', label: 'Concept website', src: '/images/work/medlink/site.webp', width: 1800, height: 1125, url: 'zebibub.com/concepts/medlink' },
     overview:
       'MedLink is designed for a private hospital or a group of clinics with its own pharmacy. Patients book in person or online, reception runs the queue, doctors see the full record and can consult remotely, and every prescription goes straight to the pharmacy, which prepares it for pickup or sends it with a rider. One patient record ties the visit, the consultation, the lab results and the medicine together.',
     problem:
